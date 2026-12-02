@@ -81,6 +81,27 @@ MEAL_RE = re.compile("|".join(sorted(MEAL_WORDS, key=len, reverse=True)))
 SNACK_RE = re.compile("|".join(sorted(SNACK_WORDS, key=len, reverse=True)))
 FREE_RE = re.compile("|".join(sorted(FREE_FOOD_PATTERNS, key=len, reverse=True)))
 
+# The digest ranking threshold, defined once here so it is versioned
+# with the rest of the ranking recipe instead of floating as a bare
+# default in digest.rank.
+RANK_MIN_PROB = 0.5
+
+
+def _canonical_hash(value) -> str:
+    """SHA-256 of a canonical JSON encoding; the same value always hashes alike."""
+    import hashlib
+    import json
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, separators=(",", ":"), default=str).encode("utf8")
+    ).hexdigest()
+
+
+def ranking_config_hash(config=None) -> str:
+    """Immutable hash of the threshold and ranking recipe."""
+    if config is None:
+        config = RANKING_CONFIG
+    return _canonical_hash(config)
+
 
 def quality_score(text: str) -> tuple[float, list[str]]:
     """Return (score in [0, 1.5], matched keywords)."""
@@ -206,6 +227,23 @@ _LIKELIHOOD_ABSTAIN = 0.5
 # combined likelihood across the digest's 0.5 ranking threshold.
 _INSUFFICIENT_CAP = 0.45
 _EVIDENCE_WEIGHT = 0.65
+
+# The ranking recipe, frozen as data so its hash is immutable: changing
+# any value here changes the hash, and the hash recorded in a snapshot
+# always names the exact threshold and weights that ranked that snapshot.
+RANKING_CONFIG = {
+    "recipe": "heuristic ranking score = offer likelihood x food quality weight",
+    "min_prob": RANK_MIN_PROB,
+    "evidence_weight": _EVIDENCE_WEIGHT,
+    "insufficient_cap": _INSUFFICIENT_CAP,
+    "likelihoods": {"explicit": _LIKELIHOOD_EXPLICIT, "negated": _LIKELIHOOD_NEGATED,
+                    "mention_only": _LIKELIHOOD_MENTION_ONLY,
+                    "no_evidence": _LIKELIHOOD_NO_EVIDENCE,
+                    "abstain": _LIKELIHOOD_ABSTAIN},
+    "cuisine_weights": CUISINE_WEIGHTS,
+    "meal_words": MEAL_WORDS,
+    "snack_words": SNACK_WORDS,
+}
 
 
 @dataclass(frozen=True)

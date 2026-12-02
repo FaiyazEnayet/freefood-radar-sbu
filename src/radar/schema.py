@@ -159,6 +159,24 @@ def _validate_snapshot_v2(snapshot):
         for key in ("training_rows", "labeled_rows", "seed"):
             if key in model:
                 _nonnegative_int(model[key], f"model.{key}", errors)
+        provenance = model.get("provenance")
+        if provenance is not None:
+            if not isinstance(provenance, dict):
+                errors.append("model.provenance must be an object")
+            else:
+                provenance_id = provenance.get("provenance_id")
+                if provenance_id is not None and (not isinstance(provenance_id, str)
+                                                  or not HEX_64.fullmatch(provenance_id)):
+                    errors.append("model.provenance.provenance_id must be a SHA-256 hex digest or null")
+                for key in ("config_sha256", "labeled_sha256", "ranking_sha256",
+                            "model_artifact_sha256"):
+                    value = provenance.get(key)
+                    if value is not None and (not isinstance(value, str)
+                                              or not HEX_64.fullmatch(value)):
+                        errors.append(f"model.provenance.{key} must be a SHA-256 hex digest or null")
+                if (provenance.get("config_sha256") is not None and config_hash is not None
+                        and provenance["config_sha256"] != config_hash):
+                    errors.append("model.provenance.config_sha256 must match model.config_sha256")
     lineage = snapshot.get("lineage")
     _v2_record(lineage, "lineage", errors)
     if isinstance(lineage, dict):

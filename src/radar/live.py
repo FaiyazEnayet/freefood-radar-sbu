@@ -77,15 +77,19 @@ def model_cache_manifest(root: Path, config=MODEL_CONFIG, cache_dir=None) -> dic
     """The manifest a cached model must match to be reused.
 
     Names the exact inputs the fit depends on: the recipe hash, the
-    labeled file hash and row count, and the sklearn and Python versions
-    that produced the fitted artifact. A stored manifest that differs in
-    any field is a cache miss by construction.
+    labeled file hash and row count, the ranking hash, the dependency
+    versions, and the sklearn and Python versions that produced the
+    fitted artifact. A stored manifest that differs in any field is a
+    cache miss by construction.
     """
     import sklearn
+    from .features import ranking_config_hash
     path = _labeled_path(root)
     labeled_sha = hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
     return dict(config_sha256=model_config_hash(config),
                 labeled_sha256=labeled_sha,
+                ranking_sha256=ranking_config_hash(),
+                dependency_versions=_dependency_versions(),
                 sklearn_version=sklearn.__version__,
                 python_version="%d.%d.%d" % sys.version_info[:3])
 
@@ -126,7 +130,8 @@ def load_cached_model(root: Path, config=MODEL_CONFIG, cache_dir=None):
     except (OSError, ValueError):
         return None
     expected = model_cache_manifest(root, config, cache_dir)
-    for field in ("config_sha256", "labeled_sha256", "sklearn_version", "python_version"):
+    for field in ("config_sha256", "labeled_sha256", "ranking_sha256",
+                  "dependency_versions", "sklearn_version", "python_version"):
         if stored.get(field) != expected.get(field):
             return None
     if not stored.get("artifact_sha256") or not artifact_path.exists():
@@ -160,6 +165,232 @@ def save_cached_model(root: Path, model, config=MODEL_CONFIG, cache_dir=None) ->
     manifest["artifact_sha256"] = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
     atomic_json(directory / MODEL_CACHE_MANIFEST, manifest)
     return manifest
+
+
+# ---------------------------------------------------------------------------
+# Provenance manifest: one machine-readable record naming everything
+# behind a snapshot's scores.
+#
+# The manifest records the exact training-data hash, the feature-recipe
+# hash, the dependency versions, the threshold and ranking version, and
+# the fitted-model artifact hash, plus one provenance ID naming the
+# whole set and the historical evaluation record the scores rest on.
+# It is built by score_snapshot and carried in the snapshot's model
+# record, so any reader can check what trained the model that scored
+# a snapshot without trusting a comment or a filename.
+# ---------------------------------------------------------------------------
+
+# Runtime dependencies whose versions can change a fit. The manifest
+# records the installed version of each; a version change invalidates
+# the model cache and changes the provenance ID by construction.
+PROVENANCE_DEPENDENCIES = (
+    "requests", "beautifulsoup4", "lxml", "pandas", "numpy",
+    "scikit-learn", "joblib", "plotly", "matplotlib", "pillow",
+    "icalendar", "tzdata",
+)
+
+
+def _dependency_versions() -> dict:
+    """Installed versions of the dependencies that can change a fit."""
+    import importlib.metadata
+    versions = {}
+    for name in PROVENANCE_DEPENDENCIES:
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            versions[name] = None
+    return versions
+
+
+def _fitted_model_hash(model) -> str:
+    """SHA-256 of a freshly fitted model's artifact bytes (joblib dump).
+
+    Only valid for a model fitted in this process: a model loaded back
+    from disk and re-dumped does not reproduce the same bytes, so a
+    cached artifact's hash is always read from its manifest instead.
+    """
+    import io
+    import joblib
+    buf = io.BytesIO()
+    joblib.dump(model, buf)
+    return hashlib.sha256(buf.getvalue()).hexdigest()
+
+
+def _labeled_rows(root: Path) -> int | None:
+    """Data rows in the labeled training file, or None when it is missing."""
+    path = _labeled_path(root)
+    if not path.exists():
+        return None
+    lines = path.read_text(encoding="utf8").splitlines()
+    return sum(1 for line in lines[1:] if line.strip())
+
+
+def provenance_inputs(root: Path, config=MODEL_CONFIG) -> dict:
+    """The inputs a fit depends on, minus the fitted artifact itself."""
+    from .features import ranking_config_hash
+    root = Path(root)
+    path = _labeled_path(root)
+    labeled_sha = hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+    return dict(config_sha256=model_config_hash(config),
+                labeled_sha256=labeled_sha,
+                labeled_rows=_labeled_rows(root),
+                dependency_versions=_dependency_versions(),
+                python_version="%d.%d.%d" % sys.version_info[:3],
+                ranking_sha256=ranking_config_hash())
+
+
+def provenance_id(inputs: dict, model_artifact_sha256) -> str:
+    """One ID naming the whole provenance set: inputs plus fitted artifact."""
+    return _canonical_hash({**inputs, "model_artifact_sha256": model_artifact_sha256})
+
+
+def _historical_evaluation(root: Path):
+    """The committed evaluation record the scores rest on, if present.
+
+    The historical metrics file is never overwritten by a refresh; the
+    manifest names its hash and key figures so the evaluation behind a
+    snapshot stays explicit instead of implied.
+    """
+    path = Path(root) / "models" / "metrics.json"
+    try:
+        metrics = json.loads(path.read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        return None
+    return dict(metrics_file="models/metrics.json",
+                metrics_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                accuracy=metrics.get("accuracy"), f1=metrics.get("f1"),
+                seed=metrics.get("seed"), n_test=metrics.get("n_test"),
+                n_total=metrics.get("n_total"))
+
+
+def build_provenance_manifest(root: Path, model=None, config=MODEL_CONFIG,
+                              artifact_sha256=None, cache_dir=None) -> dict:
+    """Build the provenance manifest for one fitted model.
+
+    The artifact hash comes from the caller: the cache manifest after a
+    cache save, or the fitted-model hash for a fresh fit. Probe
+    predictions are recorded so a later verification can replay them
+    without the original snapshot events.
+    """
+    root = Path(root)
+    inputs = provenance_inputs(root, config)
+    if artifact_sha256 is None and model is not None:
+        artifact_sha256 = _fitted_model_hash(model)
+    manifest = dict(inputs)
+    manifest["model_artifact_sha256"] = artifact_sha256
+    manifest["provenance_id"] = provenance_id(inputs, artifact_sha256)
+    if model is not None:
+        try:
+            import numpy as np
+            proba = model.predict_proba(list(MODEL_CACHE_PROBE_TEXTS))
+            manifest["probe_predictions"] = {
+                text: [float(v) for v in row]
+                for text, row in zip(MODEL_CACHE_PROBE_TEXTS,
+                                     np.asarray(proba, dtype=float))
+            }
+        except Exception:
+            manifest["probe_predictions"] = None
+    else:
+        manifest["probe_predictions"] = None
+    manifest["evaluation"] = _historical_evaluation(root)
+    return manifest
+
+
+def _training_row_count(labeled, split) -> int:
+    """Training rows of the frozen split, without fitting."""
+    from sklearn.model_selection import train_test_split
+    train_idx, _ = train_test_split(range(len(labeled)), test_size=split["test_size"],
+                                    random_state=split["seed"],
+                                    stratify=labeled.label.tolist())
+    return len(train_idx)
+
+
+def _fit_model(root: Path, config=MODEL_CONFIG):
+    """Fit the frozen recipe on its seed-7 training split.
+
+    Returns (model, labeled frame, training-row count). Used by
+    score_snapshot and by provenance verification when no trusted
+    cached model exists.
+    """
+    from sklearn.model_selection import train_test_split
+    from .classifier import build_pipeline, load_labeled
+    path = root / "data/labeled.csv"
+    labeled = load_labeled(str(path))
+    split = config["training_split"]
+    texts, _, labels, _ = train_test_split(labeled.text.tolist(), labeled.label.tolist(),
+                                           test_size=split["test_size"], random_state=split["seed"],
+                                           stratify=labeled.label.tolist())
+    model = build_pipeline()
+    model.fit(texts, labels)
+    return model, labeled, len(texts)
+
+
+def verify_provenance(root: Path, manifest: dict, config=MODEL_CONFIG,
+                      cache_dir=None, tolerance: float = 1e-9) -> list[str]:
+    """Check a recorded manifest still describes the current environment.
+
+    Returns the problems found; an empty list means the manifest
+    verifies: the same inputs, the same fitted artifact, and the same
+    probe predictions within tolerance. Same-environment fits
+    reproduce predictions exactly, so the tolerance covers float
+    serialization only, not fit-to-fit drift. A changed dependency,
+    recipe, ranking, data file, artifact, or evaluation record is a
+    problem, not a silent pass.
+    """
+    problems = []
+    if not isinstance(manifest, dict):
+        return ["provenance manifest must be an object"]
+    root = Path(root)
+    expected_inputs = provenance_inputs(root, config)
+    for field in ("config_sha256", "labeled_sha256", "ranking_sha256"):
+        if manifest.get(field) != expected_inputs.get(field):
+            problems.append(f"provenance.{field} does not match the current {field}")
+    if manifest.get("labeled_rows") != expected_inputs.get("labeled_rows"):
+        problems.append("provenance.labeled_rows does not match the current labeled file")
+    if manifest.get("dependency_versions") != expected_inputs.get("dependency_versions"):
+        problems.append("provenance.dependency_versions do not match the installed versions")
+    if manifest.get("python_version") != expected_inputs.get("python_version"):
+        problems.append("provenance.python_version does not match the running Python")
+    recorded_artifact = manifest.get("model_artifact_sha256")
+    if manifest.get("provenance_id") != provenance_id(expected_inputs, recorded_artifact):
+        problems.append("provenance.provenance_id does not match the recorded inputs")
+    recorded_evaluation = manifest.get("evaluation")
+    if recorded_evaluation is not None:
+        current_evaluation = _historical_evaluation(root)
+        if current_evaluation is None:
+            problems.append("provenance.evaluation names a metrics file that is missing")
+        elif current_evaluation.get("metrics_sha256") != recorded_evaluation.get("metrics_sha256"):
+            problems.append("provenance.evaluation metrics file does not match the recorded hash")
+    if recorded_artifact is None:
+        return problems
+    model = None
+    artifact_hash = None
+    cached = load_cached_model(root, config=config, cache_dir=cache_dir)
+    if cached is not None:
+        artifact_path = model_cache_dir(root, cache_dir) / MODEL_CACHE_ARTIFACT
+        if artifact_path.exists():
+            artifact_hash = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
+            model = cached
+    if artifact_hash is None:
+        model, _, _ = _fit_model(root, config)
+        artifact_hash = _fitted_model_hash(model)
+    if artifact_hash != recorded_artifact:
+        problems.append("provenance.model_artifact_sha256 does not match the fitted model")
+    recorded_probes = manifest.get("probe_predictions")
+    if recorded_probes is not None and model is not None:
+        try:
+            import numpy as np
+            proba = np.asarray(model.predict_proba(list(MODEL_CACHE_PROBE_TEXTS)), dtype=float)
+            for index, text in enumerate(MODEL_CACHE_PROBE_TEXTS):
+                recorded = recorded_probes.get(text)
+                if recorded is None:
+                    problems.append(f"provenance.probe_predictions is missing {text!r}")
+                    continue
+                if np.abs(proba[index] - np.asarray(recorded, dtype=float)).max() > tolerance:
+                    problems.append(f"provenance.probe_predictions differ for {text!r}")
+        except Exception as exc:
+            problems.append(f"provenance.probe_predictions could not be replayed ({exc})")
+    return problems
 
 
 def _model_hash(model: dict) -> str:
@@ -199,28 +430,46 @@ def score_snapshot(events: list[dict], root: Path, use_cache: bool = True,
     versions), so with use_cache it is reused from the model cache when the
     manifest and the artifact verify against the current inputs; any miss
     or failed verification refits from scratch and repairs the cache. The
-    scores are identical either way: the cache only skips the refit.
+    scores are identical either way: the cache only skips the refit. The
+    returned model record carries the full provenance manifest: training
+    data hash, recipe hash, dependency versions, threshold and ranking
+    version, fitted-model artifact hash, one provenance ID naming the
+    whole set, and the historical evaluation record.
     """
     import sklearn
-    from sklearn.model_selection import train_test_split
-    from .classifier import build_pipeline, load_labeled
+    from .classifier import load_labeled
     from .models import Event
     from .digest import score_events
     config = config if config is not None else MODEL_CONFIG
     path = root / "data/labeled.csv"
     labeled = load_labeled(str(path))
     split = config["training_split"]
-    texts, _, labels, _ = train_test_split(labeled.text.tolist(), labeled.label.tolist(),
-                                           test_size=split["test_size"], random_state=split["seed"],
-                                           stratify=labeled.label.tolist())
     model = None
+    artifact_sha256 = None
+    training_rows = None
     if use_cache:
         model = load_cached_model(root, config=config, cache_dir=cache_dir)
+        if model is not None:
+            manifest_path = model_cache_dir(root, cache_dir) / MODEL_CACHE_MANIFEST
+            try:
+                artifact_sha256 = json.loads(
+                    manifest_path.read_text(encoding="utf8")).get("artifact_sha256")
+            except (OSError, ValueError):
+                artifact_sha256 = None
     if model is None:
-        model = build_pipeline()
-        model.fit(texts, labels)
+        model, _, training_rows = _fit_model(root, config)
         if use_cache:
-            save_cached_model(root, model, config=config, cache_dir=cache_dir)
+            cache_manifest = save_cached_model(root, model, config=config, cache_dir=cache_dir)
+            artifact_sha256 = cache_manifest.get("artifact_sha256")
+        else:
+            artifact_sha256 = _fitted_model_hash(model)
+    if training_rows is None:
+        # The cached model was fitted on the same frozen split; the
+        # training-row count comes from the split, not the artifact.
+        training_rows = _training_row_count(labeled, split)
+    provenance = build_provenance_manifest(root, model, config=config,
+                                           artifact_sha256=artifact_sha256,
+                                           cache_dir=cache_dir)
     scored = score_events([Event.from_dict(e) for e in events], model)
     for row, prediction in zip(events, scored):
         row.update(food_probability=prediction.food_probability, score=prediction.score,
@@ -231,9 +480,10 @@ def score_snapshot(events: list[dict], root: Path, use_cache: bool = True,
                    eligibility=prediction.eligibility,
                    evidence_status=prediction.evidence_status)
     return dict(recipe="Repository TF-IDF + logistic regression + sigmoid calibration, cv=3",
-                seed=split["seed"], training_rows=len(texts), labeled_rows=len(labeled),
+                seed=split["seed"], training_rows=training_rows, labeled_rows=len(labeled),
                 labeled_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), sklearn_version=sklearn.__version__,
                 config=config, config_sha256=model_config_hash(config),
+                provenance=provenance, provenance_id=provenance["provenance_id"],
                 validation="Historical labeled-text evaluation is not validated live-feed precision/recall",
                 estimate_notice="Snapshot scores are unverified model estimates (classifier signal combined with deterministic text evidence), not confirmed free-food listings")
 

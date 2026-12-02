@@ -2,6 +2,37 @@
 
 ## Unreleased
 
+### Added
+- P8: robust training/data versioning with artifact signatures
+  (`requirements.lock`, `src/radar/live.py`,
+  `src/radar/classifier.py`, `src/radar/features.py`,
+  `src/radar/digest.py`, `src/radar/schema.py`, `pyproject.toml`,
+  `requirements.txt`, `.github/workflows/sbengaged.yml`,
+  `.github/workflows/ci.yml`, `tests/test_model_provenance.py`):
+  - New `requirements.lock` pins the exact tested dependency
+    versions, and the scheduled refresh and CI install from it, so a
+    production refit runs against a reproducible environment instead
+    of broad lower-bounded dependencies.
+  - Every snapshot now carries a machine-readable provenance
+    manifest: the training-data hash, the feature-recipe hash, the
+    dependency versions, the threshold and ranking version, the
+    fitted-model artifact hash, one provenance ID naming the whole
+    set, and the historical evaluation record from
+    `models/metrics.json`.
+  - A new verifier replays the recorded probe predictions and
+    rechecks every recorded hash against the current environment, so
+    a manifest that no longer describes the model behind a snapshot
+    is reported instead of trusted.
+  - The model cache now also invalidates on ranking or dependency
+    changes, and loading a model artifact without its recorded hash
+    is refused.
+  - New tests (`tests/test_model_provenance.py`, 16 cases) pin the
+    acceptance criteria: two fixed-environment fits share
+    predictions and artifact hash exactly, changed data, recipe, or
+    ranking changes the provenance ID, mismatched model or schema
+    fixtures are rejected, and a training failure never replaces the
+    public snapshot.
+
 ### Fixed
 - P15: public claims now carry evidence provenance
   (`README.md`, `SBENGAGED-INTEGRATION.md`, `docs/EVIDENCE.md`,
