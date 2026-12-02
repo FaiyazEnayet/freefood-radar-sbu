@@ -109,8 +109,23 @@ def train(path: str | None = None, test_size: float = 0.25, seed: int = 7) -> di
     return {"metrics": metrics, "model": model}
 
 
-def load_model(path: str | None = None):
+def load_model(path: str | None = None, expected_sha256: str | None = None):
+    """Load a fitted classifier artifact.
+
+    Pass the artifact hash from the provenance manifest when loading a
+    model fitted elsewhere: the file hash is checked before anything
+    is unpickled, so a mismatched or tampered artifact is rejected
+    instead of loaded. A bare joblib load of an untrusted artifact is
+    unsafe by construction, so never load one without its recorded hash.
+    """
+    import hashlib
     path = path or os.path.join(MODEL_DIR, "classifier.joblib")
+    if expected_sha256 is not None:
+        actual = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        if actual != expected_sha256:
+            raise ValueError(
+                "Refusing to load model artifact: SHA-256 does not match "
+                "the recorded hash")
     return joblib.load(path)
 
 

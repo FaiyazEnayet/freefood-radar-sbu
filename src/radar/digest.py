@@ -6,6 +6,7 @@ import os
 from datetime import date, datetime
 
 from . import features
+from .features import RANK_MIN_PROB
 from .models import Event
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +41,7 @@ def score_events(events: list[Event], model) -> list[Event]:
     return events
 
 
-def rank(events: list[Event], min_prob: float = 0.5) -> list[Event]:
+def rank(events: list[Event], min_prob: float = RANK_MIN_PROB) -> list[Event]:
     """Keep likely free-food events, ranked by heuristic ranking score.
 
     Events whose evidence conflicts (status "uncertain") abstain: they
@@ -87,7 +88,7 @@ def render_digest(events: list[Event], day: date | None = None) -> str:
 
 
 def build_digest(events: list[Event], model, day: date | None = None,
-                 min_prob: float = 0.5) -> tuple[str, list[Event]]:
+                 min_prob: float = RANK_MIN_PROB) -> tuple[str, list[Event]]:
     scored = score_events(events, model)
     ranked = rank(scored, min_prob=min_prob)
     return render_digest(ranked, day=day), ranked

@@ -9,6 +9,8 @@ description = "Free-food finder for Stony Brook students: read the public SB Eng
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
+# Dependency versions are pinned in requirements.lock, which production
+# refresh and CI install. Keep these bounds in sync with the lock.
 dependencies = [
     "requests>=2.28",
     "beautifulsoup4>=4.11",

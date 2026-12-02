@@ -1,3 +1,7 @@
+# Loose lower bounds for development installs. Production refresh and CI
+# install requirements.lock, which pins the exact tested versions, so a
+# refit runs against a reproducible environment. Regenerate the lock
+# whenever a bound here changes.
 requests>=2.28
 beautifulsoup4>=4.11
 lxml>=4.9

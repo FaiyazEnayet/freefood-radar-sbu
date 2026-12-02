@@ -1,0 +1,39 @@
+# Pinned, tested dependency versions for freefood-radar.
+# Generated with: pip freeze (from an install of requirements.txt).
+# Production refresh (.github/workflows/sbengaged.yml) and CI install
+# this file, so a refit runs against exactly these versions. Regenerate
+# it whenever a dependency is added, removed, or upgraded, and keep it
+# in sync with the versions the test suite runs against.
+beautifulsoup4==4.15.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+cloudpickle==3.1.3
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+icalendar==7.3.2
+idna==3.20
+iniconfig==2.3.1
+joblib==1.6.0
+kiwisolver==1.5.1
+lxml==6.2.1
+matplotlib==3.11.2
+narwhals==2.30.0
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+plotly==7.2.0
+pluggy==1.7.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.18.1
+soupsieve==4.1.4
+threadpoolctl==3.8.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
