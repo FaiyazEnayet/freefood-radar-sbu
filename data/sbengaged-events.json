@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "classification": "public_source_snapshot",
-  "fetched_at": "2026-12-02T09:00:19.195381+00:00",
+  "fetched_at": "2026-12-02T11:37:59.763635+00:00",
   "source": {
     "name": "SB Engaged public calendar",
     "url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
     "listing_url": "https://sbengaged.stonybrook.edu/events",
     "final_url": "https://static-prod-us-east-1.campusgroups.com:443/ical/stonybrook/ical_stonybrook.ics",
-    "etag": "\"cdd67a9611ed523d657c5370fd100b98\"",
-    "last_modified": "Tue, 01 Dec 2026 13:43:50 GMT",
+    "etag": "\"14ad3976f7ff236a83a8f821182f4e51\"",
+    "last_modified": "Wed, 02 Dec 2026 05:17:46 GMT",
     "not_modified": false,
     "conditional_request": true,
     "attempts": 1
@@ -49,13 +49,56 @@
       }
     },
     "config_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
+    "provenance": {
+      "config_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
+      "labeled_sha256": "d98c22bae122721aa940826d90df4fd0d42880346de59c8d021a2cfc48ef75fe",
+      "labeled_rows": 160,
+      "dependency_versions": {
+        "requests": "2.34.2",
+        "beautifulsoup4": "4.15.0",
+        "lxml": "6.2.1",
+        "pandas": "3.1.2",
+        "numpy": "2.5.5",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0",
+        "plotly": "7.2.0",
+        "matplotlib": "3.11.2",
+        "pillow": "13.0.0",
+        "icalendar": "7.3.2",
+        "tzdata": "2026.6"
+      },
+      "python_version": "3.12.16",
+      "ranking_sha256": "a905dc6385b9a748a1601213a5d1b293de246f881c7abdc9591429f1415df80e",
+      "model_artifact_sha256": "b7fcc47ac97fd1c2b7490d06726706fdc4a6e17d5edaf3b6d51aece52e1ee32c",
+      "provenance_id": "a8add80b83ee8563c09e4e459fff7cd86831603a9a925a6d30c58272e65de976",
+      "probe_predictions": {
+        "Free pizza at the club meeting, all welcome.": [
+          0.4350355504390328,
+          0.5649644495609673
+        ],
+        "Midterm review session in the library, bring your notes.": [
+          0.9707344051776321,
+          0.029265594822367864
+        ]
+      },
+      "evaluation": {
+        "metrics_file": "models/metrics.json",
+        "metrics_sha256": "1e93673e06741bb6c53386d88cbb41db73aec314b3ce120326ec8a096daf3cb0",
+        "accuracy": 0.875,
+        "f1": 0.8717948717948718,
+        "seed": 7,
+        "n_test": 40,
+        "n_total": 160
+      }
+    },
+    "provenance_id": "a8add80b83ee8563c09e4e459fff7cd86831603a9a925a6d30c58272e65de976",
     "validation": "Historical labeled-text evaluation is not validated live-feed precision/recall",
     "estimate_notice": "Snapshot scores are unverified model estimates (classifier signal combined with deterministic text evidence), not confirmed free-food listings",
     "schema_version": 2
   },
   "diagnostics": {
-    "source_components": 8205,
-    "unique_uids": 8205,
+    "source_components": 8146,
+    "unique_uids": 8146,
     "cancelled": 0,
     "invalid_records": 0,
     "invalid_uid_records": 0,
@@ -63,14 +106,14 @@
     "unorderable_records": 0,
     "unsupported_recurrence": 0,
     "unknown_duration_events": 0,
-    "out_of_window": 7565,
-    "selected_events": 640,
-    "source_sha256": "0f8f6c6722d04fabad4f2a35bed81fbd4be24fb50f2eefcfcb0deadceaa67c15",
-    "window_start": "2026-12-02T09:00:19.195381+00:00",
-    "window_end": "2026-12-16T09:00:19.195381+00:00",
+    "out_of_window": 7488,
+    "selected_events": 658,
+    "source_sha256": "5aab0837d9b13aa2d8fcd884639c63ca7a7e3250b5313a9468ccbabd60531456",
+    "window_start": "2026-12-02T11:37:59.763635+00:00",
+    "window_end": "2026-12-16T11:37:59.763635+00:00",
     "schema_version": 2,
-    "count_change": "shrank",
-    "previous_selected_events": 768
+    "count_change": "grew",
+    "previous_selected_events": 640
   },
   "events": [
     {
@@ -1102,7 +1145,7 @@
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=393745",
       "source": "sbengaged",
-      "source_updated_at": "2026-12-01T04:48:07+00:00",
+      "source_updated_at": "2026-12-02T00:44:38+00:00",
       "food_probability": 0.177863,
       "score": 0.08003835,
       "food_keywords": [],
@@ -1138,6 +1181,36 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.110549,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "779fe6eb6ba2125fb27a",
+      "uid": "d3a332c5b2445da3719eecb65a935b8b1132026_9:54:27_AM@campusgroups.com",
+      "title": "ANZ Peer Review Workshop",
+      "description": "ANZ's guest speaker and Goldsmith's ghostwriter, Grace Sargent is speaking at our group session this Wednesday! Come to get group criticism on your final drafts, stay to hear industry secrets from someone who writes in someone else's voice.\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=391898",
+      "club": "Alpha Nu Zeta English Honor Society",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-02T18:00:00+00:00",
+      "ends_at": "2026-12-02T19:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=391898",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T17:28:02+00:00",
+      "food_probability": 0.09764,
+      "score": 0.043938000000000005,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.09764,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -1525,7 +1598,7 @@
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=393621",
       "source": "sbengaged",
-      "source_updated_at": "2026-11-25T19:11:23+00:00",
+      "source_updated_at": "2026-12-01T20:52:41+00:00",
       "food_probability": 0.212746,
       "score": 0.20210869999999997,
       "food_keywords": [
@@ -1533,39 +1606,6 @@
       ],
       "food_verified": false,
       "offer_likelihood": 0.212746,
-      "evidence_categories": [
-        "indirect_mention",
-        "insufficient_evidence"
-      ],
-      "access_caveats": [],
-      "eligibility": "unspecified",
-      "evidence_status": "insufficient_evidence",
-      "schema_version": 2
-    },
-    {
-      "id": "9ee7d68fd3f562b9709c",
-      "uid": "f6e0ce857ede575873c30956f701aad111302026_3:01:27_PM@campusgroups.com",
-      "title": "Community Dinner",
-      "description": "Join us for the evening of delicious food and murder mystery at West Side Dining in collaboration with Eleanor Roosevelt Residence Hall\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393715",
-      "club": "SBU Eats",
-      "location": "",
-      "location_visibility": "withheld_by_source",
-      "starts_at": "2026-12-02T21:00:00+00:00",
-      "ends_at": "2026-12-03T02:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393715",
-      "source": "sbengaged",
-      "source_updated_at": "2026-11-30T20:17:24+00:00",
-      "food_probability": 0.148141,
-      "score": 0.10369869999999999,
-      "food_keywords": [
-        "dinner"
-      ],
-      "food_verified": false,
-      "offer_likelihood": 0.148141,
       "evidence_categories": [
         "indirect_mention",
         "insufficient_evidence"
@@ -1690,6 +1730,36 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.167741,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "4553ef2b62efb0ac9bc9",
+      "uid": "297620b32b7ab38c05af143b9e03126f11162026_12:42:02_PM@campusgroups.com",
+      "title": "Christmas Party with Intervarsity Graduate Christian Fellowship",
+      "description": "A time to take a break, hang out with other graduate students, make a finals care pack for yourself and one for a friend, as we share the Christmas story, and think about the meaning of Christmas.\nDress Code: Casual (jeans ok)\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392868",
+      "club": "Intervarsity Graduate Christian Fellowship",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-02T22:00:00+00:00",
+      "ends_at": "2026-12-02T23:30:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392868",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T14:01:08+00:00",
+      "food_probability": 0.143815,
+      "score": 0.06471675,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.143815,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -1848,6 +1918,36 @@
       "offer_likelihood": 0.199898,
       "evidence_categories": [
         "indirect_mention",
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "a13cf89209c7c23d6cbc",
+      "uid": "b280e10a9bf1dc8c8c797771145471041212026_11:44:19_PM@campusgroups.com",
+      "title": "Mandatory Irving A1 End of Semester Meeting",
+      "description": "We will be having our Mandatory Closing Meeting on Wednesday, 12/2 at 5 PM in the lounge. Please be sure to attend; we will be going over important information.\nDress Code: Casual (jeans ok)\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393780",
+      "club": "Irving Residence Hall",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-02T22:00:00+00:00",
+      "ends_at": "2026-12-02T22:30:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393780",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-02T04:53:33+00:00",
+      "food_probability": 0.118952,
+      "score": 0.053528400000000004,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.118952,
+      "evidence_categories": [
         "insufficient_evidence"
       ],
       "access_caveats": [],
@@ -2520,36 +2620,6 @@
       "schema_version": 2
     },
     {
-      "id": "684ac0f1397fe4819334",
-      "uid": "1e32d0b02147b9fa0acd6c6f78ff266c10162026_12:47:33_AM@campusgroups.com",
-      "title": "Pagan Student Society GBM",
-      "description": "PSS GBM. Open to all!!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=388404",
-      "club": "Pagan Student Society",
-      "location": "",
-      "location_visibility": "withheld_by_source",
-      "starts_at": "2026-12-02T23:30:00+00:00",
-      "ends_at": "2026-12-03T00:30:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=388404",
-      "source": "sbengaged",
-      "source_updated_at": "2026-10-16T04:47:33+00:00",
-      "food_probability": 0.19431,
-      "score": 0.0874395,
-      "food_keywords": [],
-      "food_verified": false,
-      "offer_likelihood": 0.19431,
-      "evidence_categories": [
-        "insufficient_evidence"
-      ],
-      "access_caveats": [],
-      "eligibility": "unspecified",
-      "evidence_status": "insufficient_evidence",
-      "schema_version": 2
-    },
-    {
       "id": "ca2881b84e2097469942",
       "uid": "3b25a3e75564c58371525f1e6eeb68df842026_11:26:53_PM@campusgroups.com",
       "title": "Flow at SBU GBM",
@@ -2916,77 +2986,6 @@
       "access_caveats": [],
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
-      "schema_version": 2
-    },
-    {
-      "id": "35d3390db700c85ecb29",
-      "uid": "29e1715b145f36d6bc9f986d692d9de211102026_11:27:58_PM@campusgroups.com",
-      "title": "WiPA End of Year Party!",
-      "description": "Celebrate all of your achievements with WiPA at our EOY party! We will give out squishy toys, soda, and chips. After celebrating we will also do a study session as a final stretch before the finals.\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392497",
-      "club": "Women in Physics and Astronomy",
-      "location": "",
-      "location_visibility": "withheld_by_source",
-      "starts_at": "2026-12-03T00:00:00+00:00",
-      "ends_at": "2026-12-03T01:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392497",
-      "source": "sbengaged",
-      "source_updated_at": "2026-11-12T18:01:11+00:00",
-      "food_probability": 0.183592,
-      "score": 0.11795786000000001,
-      "food_keywords": [
-        "chips",
-        "soda"
-      ],
-      "food_verified": false,
-      "offer_likelihood": 0.183592,
-      "evidence_categories": [
-        "indirect_mention",
-        "insufficient_evidence"
-      ],
-      "access_caveats": [],
-      "eligibility": "unspecified",
-      "evidence_status": "insufficient_evidence",
-      "schema_version": 2
-    },
-    {
-      "id": "48d2b387ed42d7cfb6d8",
-      "uid": "9caf5fd5f2fb429da06af942d56040ec11102026_7:09:19_PM@campusgroups.com",
-      "title": "Boba and Wellness",
-      "description": "Join the Gray Hall Council for sweet treats and wellness planning! Come to O'neill Lounge on Wednesday Evening for FREE Boba, Pizza, and Planner Decorating! The first 60 people get a FREE planner, and a raffle will be held for three prizes! We know you want them 👀\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392481",
-      "club": "Gray Residence Hall",
-      "location": "O'Neill Lounge , United States",
-      "location_visibility": "public",
-      "starts_at": "2026-12-03T00:00:00+00:00",
-      "ends_at": "2026-12-03T01:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392481",
-      "source": "sbengaged",
-      "source_updated_at": "2026-11-19T21:57:49+00:00",
-      "food_probability": 0.800362,
-      "score": 0.800362,
-      "food_keywords": [
-        "boba",
-        "free boba",
-        "pizza"
-      ],
-      "food_verified": false,
-      "offer_likelihood": 0.800362,
-      "evidence_categories": [
-        "explicit_complimentary_offer",
-        "limited_quantity"
-      ],
-      "access_caveats": [
-        "limited_quantity"
-      ],
-      "eligibility": "general",
-      "evidence_status": "scored",
       "schema_version": 2
     },
     {
@@ -3631,28 +3630,32 @@
       "schema_version": 2
     },
     {
-      "id": "c2968070d7b89a752b17",
-      "uid": "f8510b16e379f068298f3a06e1c7c1c910162026_1:07:35_AM@campusgroups.com",
-      "title": "GWC- Women In Tech Movie Night",
-      "description": "Come enjoy a movie night about women in tech and conect with your peers!!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=386651",
-      "club": "Girls Who Code College Loops at Stony Brook University",
+      "id": "b8a28615bdbe6fc353aa",
+      "uid": "2a47b1e43c66a6b90ac55cc2a7cf0a0211162026_1:16:51_PM@campusgroups.com",
+      "title": "Meteorology Club Christmas FEAST and Movie Night",
+      "description": "Join us on the final Wednesday of the semester for a Christmas movie night! Movie TBD, but we'll be ordering pizzas from Dominoes and having a good time. Our final GBM of the semester, so we will make it a good one!!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392881",
+      "club": "Meteorology Club",
       "location": "",
       "location_visibility": "withheld_by_source",
       "starts_at": "2026-12-03T00:00:00+00:00",
-      "ends_at": "2026-12-03T01:00:00+00:00",
+      "ends_at": "2026-12-03T03:00:00+00:00",
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
       "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=386651",
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392881",
       "source": "sbengaged",
-      "source_updated_at": "2026-10-16T05:07:35+00:00",
-      "food_probability": 0.184726,
-      "score": 0.0831267,
-      "food_keywords": [],
+      "source_updated_at": "2026-12-01T17:43:59+00:00",
+      "food_probability": 0.222857,
+      "score": 0.27857125,
+      "food_keywords": [
+        "feast",
+        "pizza"
+      ],
       "food_verified": false,
-      "offer_likelihood": 0.184726,
+      "offer_likelihood": 0.222857,
       "evidence_categories": [
+        "indirect_mention",
         "insufficient_evidence"
       ],
       "access_caveats": [],
@@ -4884,41 +4887,6 @@
       "schema_version": 2
     },
     {
-      "id": "e9e5b2b7c416b2ad2248",
-      "uid": "865dfc80964da49a622a391516b3064c11102026_9:19:12_PM@campusgroups.com",
-      "title": "You Got This In The Bag!",
-      "description": "Always Dream Big!\n\nDon’t Worry, Be Happy!\n\nYou Got This In The Bag!\n\nJoin the West Apartments Residents Association (WARA) at the West E Multipurpose Room to destress, collect pins, decorate tote bags, and more! As good luck for the end of the semester and onto finals season, WARA wants to spread the love with our event!\n\nIf you have any questions, comments, or concerns, please contact the WARA E-Board Secretary: jarren.jacala@stonybrook.edu or the Assistant Coordinator Liaison: emaudjed.arador@stonybrook.edu.\n\nHosted by: \nGieselle Magboo\nFranz Vidaure\nGavin Bacalla\nJarren Jacala\nHailey De Guzman\nKari Levermann\n\nThere will be free food and tote bags provided at this event but it is first come first serve!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392490",
-      "club": "Schomburg West Apartments",
-      "location": "",
-      "location_visibility": "withheld_by_source",
-      "starts_at": "2026-12-03T02:00:00+00:00",
-      "ends_at": "2026-12-03T03:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392490",
-      "source": "sbengaged",
-      "source_updated_at": "2026-11-24T20:47:50+00:00",
-      "food_probability": 0.658151,
-      "score": 0.29616795,
-      "food_keywords": [
-        "free food"
-      ],
-      "food_verified": false,
-      "offer_likelihood": 0.658151,
-      "evidence_categories": [
-        "explicit_complimentary_offer",
-        "limited_quantity"
-      ],
-      "access_caveats": [
-        "limited_quantity"
-      ],
-      "eligibility": "general",
-      "evidence_status": "scored",
-      "schema_version": 2
-    },
-    {
       "id": "5fd8c94c809532bf9ed5",
       "uid": "ebdb371e73627e35a4f98c733e6c831e11182026_11:20:55_AM@campusgroups.com",
       "title": "Club Baseball Snap.Raise donation based fundraiser",
@@ -5288,6 +5256,36 @@
       "schema_version": 2
     },
     {
+      "id": "0c72bee34b124a0fc15f",
+      "uid": "29d6597444a9ca73f5be01d449ca4c3b11102026_11:47:10_PM@campusgroups.com",
+      "title": "CGSA Badminton Day",
+      "description": "Join the Chinese Graduate Student Association (CGSA) for CGSA Badminton Day at the Stony Brook University Campus Recreation Center!\n\nThis event is open to students of all skill levels, from beginners to experienced players. Participants can enjoy friendly singles and doubles matches, practice their badminton skills, and meet new friends.\n\nOur goal is to promote physical activity, encourage social interaction, and bring the Stony Brook community together through badminton.\n\nNo prior badminton experience is required!\nDress Code: Casual (jeans ok)\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392498",
+      "club": "Chinese Graduate Student Association",
+      "location": "Campus Recreation Center – Multi-Activity Court #1 (CRC - MAC 1), United States",
+      "location_visibility": "public",
+      "starts_at": "2026-12-03T18:00:00+00:00",
+      "ends_at": "2026-12-03T19:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392498",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T14:01:03+00:00",
+      "food_probability": 0.153969,
+      "score": 0.06928605,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.153969,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
       "id": "8e7ebc2cd673d9561105",
       "uid": "27b6c1edcb63f735d50b4274eb1a7fd811172026_4:16:19_PM@campusgroups.com",
       "title": "Stop the Bleed",
@@ -5468,36 +5466,6 @@
       "schema_version": 2
     },
     {
-      "id": "9e0319b89fc3c6f1d331",
-      "uid": "61ab4d6c4e1ea1934e96315b13662da51212026_2:40:47_AM@campusgroups.com",
-      "title": "Club Hub Game Room - Air Hockey Tournament!",
-      "description": "The Club Hub in the Union is the place to be if you’re looking for some fun! Come join us this Thursday, December 3rd, for our exclusive Air Hockey Tournament! Compete against other participants, head-to-head, to determine who will be crowned the overall champion!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393747",
-      "club": "Campus Life Centers",
-      "location": "Union Club Hub (L06-01), United States",
-      "location_visibility": "public",
-      "starts_at": "2026-12-03T21:00:00+00:00",
-      "ends_at": "2026-12-03T23:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393747",
-      "source": "sbengaged",
-      "source_updated_at": "2026-12-01T07:44:13+00:00",
-      "food_probability": 0.218168,
-      "score": 0.0981756,
-      "food_keywords": [],
-      "food_verified": false,
-      "offer_likelihood": 0.218168,
-      "evidence_categories": [
-        "insufficient_evidence"
-      ],
-      "access_caveats": [],
-      "eligibility": "unspecified",
-      "evidence_status": "insufficient_evidence",
-      "schema_version": 2
-    },
-    {
       "id": "c5b1e96f1cce0fcc2b55",
       "uid": "8419da9552b64c53bf32ad171b692cb310162026_1:04:23_AM@campusgroups.com",
       "title": "Mindful Moments",
@@ -5615,6 +5583,38 @@
       "access_caveats": [],
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "30dfc951d440d91aa8a6",
+      "uid": "1302d8721c763f6363bbc3329e74431e11252026_7:12:47_PM@campusgroups.com",
+      "title": "Jeopardy Night",
+      "description": "Join the Sports Medicine for a fun and relaxed Game Night on December 3rd from 5:00–6:00 PM in SAC 303! Come hang out with fellow students, play some fun jeopardy, enjoy free food, and meet members of the Sports Medicine Club. Whether you’re interested in sports medicine, looking to meet new people, or just want a break from classes, everyone is welcome. Bring your friends and come ready for a great time!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393623",
+      "club": "Sports Medicine",
+      "location": "Student Activities Center 303, United States",
+      "location_visibility": "public",
+      "starts_at": "2026-12-03T22:00:00+00:00",
+      "ends_at": "2026-12-03T23:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393623",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T17:51:13+00:00",
+      "food_probability": 0.637642,
+      "score": 0.28693890000000005,
+      "food_keywords": [
+        "free food"
+      ],
+      "food_verified": false,
+      "offer_likelihood": 0.637642,
+      "evidence_categories": [
+        "explicit_complimentary_offer"
+      ],
+      "access_caveats": [],
+      "eligibility": "general",
+      "evidence_status": "scored",
       "schema_version": 2
     },
     {
@@ -5883,6 +5883,39 @@
       "food_verified": false,
       "offer_likelihood": 0.121997,
       "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "f46ec5dd63ec3dc10932",
+      "uid": "add4e399cb93fc21d7427fb39328acaf11252026_12:46:22_PM@campusgroups.com",
+      "title": "Arts and Crafts night",
+      "description": "We are going to be having a destress night for the club where we will have painting drawing and snacks for members.\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393620",
+      "club": "Oncology Society",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-03T22:00:00+00:00",
+      "ends_at": "2026-12-03T23:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393620",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T16:57:13+00:00",
+      "food_probability": 0.248317,
+      "score": 0.07449510000000001,
+      "food_keywords": [
+        "snacks"
+      ],
+      "food_verified": false,
+      "offer_likelihood": 0.248317,
+      "evidence_categories": [
+        "indirect_mention",
         "insufficient_evidence"
       ],
       "access_caveats": [],
@@ -6532,7 +6565,7 @@
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=382112",
       "source": "sbengaged",
-      "source_updated_at": "2026-11-19T16:57:55+00:00",
+      "source_updated_at": "2026-12-02T02:46:50+00:00",
       "food_probability": 0.186122,
       "score": 0.08375490000000001,
       "food_keywords": [],
@@ -6697,6 +6730,36 @@
       ],
       "eligibility": "unspecified",
       "evidence_status": "scored",
+      "schema_version": 2
+    },
+    {
+      "id": "89d5ae4ecad259d801dc",
+      "uid": "488ddd7c0ca9555663ad229edc28e2c51212026_10:03:35_AM@campusgroups.com",
+      "title": "Scholarship Comes First: Final Countdown Study Session",
+      "description": "We are teaming up with Zeta Phi Beta Sorority, Inc to bring a study session for students with finals coming up.\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393752",
+      "club": "Zeta Phi Beta Sorority, Inc.",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-03T23:30:00+00:00",
+      "ends_at": "2026-12-04T00:30:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393752",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T15:49:31+00:00",
+      "food_probability": 0.088169,
+      "score": 0.03967605,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.088169,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
       "schema_version": 2
     },
     {
@@ -7098,6 +7161,36 @@
       "schema_version": 2
     },
     {
+      "id": "2cf40fd788427ee44277",
+      "uid": "0d9828e6774090088065e471f86a9da110152026_11:09:30_PM@campusgroups.com",
+      "title": "Stuff-a-Plush",
+      "description": "Join Women in Healthcare for our fun and relaxing \"Stuff-a-Plush\" GBM! Come spend some time with fellow members, get creative, and make a cute new plushie to take home. Whether you're looking to unwind, meet new people, or just enjoy a little crafting, we hope to see you there! \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=380228",
+      "club": "Women in Healthcare",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-04T00:00:00+00:00",
+      "ends_at": "2026-12-04T00:50:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=380228",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T16:56:14+00:00",
+      "food_probability": 0.13347,
+      "score": 0.060061500000000004,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.13347,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
       "id": "3f9b7f14aa00c6a310a9",
       "uid": "f048ce61f88705499a8cfc39c068f7d51172026_2:24:03_PM@campusgroups.com",
       "title": "HSA Goes Viral",
@@ -7418,7 +7511,7 @@
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=393563",
       "source": "sbengaged",
-      "source_updated_at": "2026-11-28T01:32:35+00:00",
+      "source_updated_at": "2026-12-01T16:25:30+00:00",
       "food_probability": 0.122744,
       "score": 0.0552348,
       "food_keywords": [],
@@ -7517,6 +7610,36 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.105631,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "ab70080cc932d6389390",
+      "uid": "48eec725b596c9f7ef570cbdeb74477311252026_11:34:47_PM@campusgroups.com",
+      "title": "Dental Impression Making Night",
+      "description": "Join for hands-on dental impression-making workshop! Learn how to mix alginate, prepare impression trays, and take dental impressions using typodonts. This is a great opportunity to develop practical dental skills, explore clinical techniques, and connect with fellow pre-dental students. \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393630",
+      "club": "Pre-Dental Society",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-04T00:00:00+00:00",
+      "ends_at": "2026-12-04T01:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393630",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T14:57:33+00:00",
+      "food_probability": 0.106725,
+      "score": 0.04802625,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.106725,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -8264,6 +8387,36 @@
       "schema_version": 2
     },
     {
+      "id": "d139da4ecd3c643d8afe",
+      "uid": "2d3b5ebedaa4d845e3744cc8d8ace3a91212026_2:24:11_PM@campusgroups.com",
+      "title": "Benny South B1 & A1 Mandatory Closing Meeting",
+      "description": "Hosted by RA Joseph and RA Leah\n\nAttendance is mandatory for all B1 and A1 residents of Benedict South.\n\nDate: Thursday, December 3rd\nTime: 8:00–8:30 PM\nLocation: Zoom (Your RA will email you the meeting link prior to the start of the event.)\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393764",
+      "club": "Benedict South Residence Hall",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-04T01:00:00+00:00",
+      "ends_at": "2026-12-04T01:30:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393764",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T19:34:45+00:00",
+      "food_probability": 0.125973,
+      "score": 0.056687850000000005,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.125973,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
       "id": "e2af6e14a3fe535eb859",
       "uid": "5b8fca52e0607e855d7d43856d37e3e511162026_12:53:54_PM@campusgroups.com",
       "title": "Benedict South B3 Floor meeting",
@@ -8549,7 +8702,7 @@
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=393406",
       "source": "sbengaged",
-      "source_updated_at": "2026-11-21T07:47:34+00:00",
+      "source_updated_at": "2026-12-02T03:39:24+00:00",
       "food_probability": 0.09518,
       "score": 0.042831,
       "food_keywords": [],
@@ -9000,36 +9153,6 @@
       "schema_version": 2
     },
     {
-      "id": "e2d3892b845c4232e2c1",
-      "uid": "e7b300e9c855d27395be224f2e3ff1d810162026_1:02:57_AM@campusgroups.com",
-      "title": "Coping & Connection - Stony Brook Union (West Campus)",
-      "description": "A non-clinical, drop-in space for those who have experienced sexual and/or relationship violence, hosted by CPO staff. \nConnect with others to learn about common impacts of violence as well as strategies survivors can use for coping & self-care, and explore on & off campus resources for support.\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=375847",
-      "club": "Center for Prevention and Outreach",
-      "location": "",
-      "location_visibility": "withheld_by_source",
-      "starts_at": "2026-12-04T16:00:00+00:00",
-      "ends_at": "2026-12-04T17:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=375847",
-      "source": "sbengaged",
-      "source_updated_at": "2026-10-16T05:02:57+00:00",
-      "food_probability": 0.204818,
-      "score": 0.0921681,
-      "food_keywords": [],
-      "food_verified": false,
-      "offer_likelihood": 0.204818,
-      "evidence_categories": [
-        "insufficient_evidence"
-      ],
-      "access_caveats": [],
-      "eligibility": "unspecified",
-      "evidence_status": "insufficient_evidence",
-      "schema_version": 2
-    },
-    {
       "id": "5fb6991046ba5baaffb0",
       "uid": "93f68f9e9b4514ca99dac2bed81ab19c1122026_9:42:03_AM@campusgroups.com",
       "title": "Winter Market",
@@ -9051,36 +9174,6 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.180638,
-      "evidence_categories": [
-        "insufficient_evidence"
-      ],
-      "access_caveats": [],
-      "eligibility": "unspecified",
-      "evidence_status": "insufficient_evidence",
-      "schema_version": 2
-    },
-    {
-      "id": "84c3d4096d5931a58256",
-      "uid": "7dae0df40dfd1ed7572324ee9370322211192026_2:19:02_PM@campusgroups.com",
-      "title": "Guiding with Compassion: SBSBA X AAMN X Guide Dog Foundation",
-      "description": "Join the Stony Brook Student Nurses' Association (SBSNA) and the American Association for Men in Nursing (AAMN) in collaboration with the Guide Dog Foundation for an educational presentation exploring the invaluable role guide dogs play in promoting independence, confidence, and safety for individuals who are blind or visually impaired. This event will provide student nurses with the opportunity to deepen their understanding of visual impairment, learn proper techniques for safely guiding individuals with vision loss, and explore appropriate etiquette when interacting with guide dogs and their handlers. As future healthcare professionals, understanding the unique needs of patients with visual impairments is essential to providing compassionate, accessible, and patient-centered care.\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393296",
-      "club": "Stony Brook Student Nurses' Association",
-      "location": "",
-      "location_visibility": "withheld_by_source",
-      "starts_at": "2026-12-04T17:00:00+00:00",
-      "ends_at": "2026-12-04T18:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393296",
-      "source": "sbengaged",
-      "source_updated_at": "2026-11-30T20:51:24+00:00",
-      "food_probability": 0.191789,
-      "score": 0.08630505,
-      "food_keywords": [],
-      "food_verified": false,
-      "offer_likelihood": 0.191789,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -9113,6 +9206,37 @@
       ],
       "food_verified": false,
       "offer_likelihood": 0.251864,
+      "evidence_categories": [
+        "indirect_mention",
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "a22081e810ba7f6af9cd",
+      "uid": "7b85ad6782849ed273be5cf202129c401212026_3:30:38_PM@campusgroups.com",
+      "title": "Take to SAC Food Court",
+      "description": "Join RA Joseph for a Take-To event at the SAC Food Court!\nDate: Friday, December 4th\nTime: 12:00 PM\nLocation: We will meet in front of the Benedict South RA Office and walk together to the SAC Food Court.\n\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393766",
+      "club": "Benedict South Residence Hall",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-04T17:00:00+00:00",
+      "ends_at": "2026-12-04T18:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393766",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T20:45:09+00:00",
+      "food_probability": 0.169824,
+      "score": 0.0764208,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.169824,
       "evidence_categories": [
         "indirect_mention",
         "insufficient_evidence"
@@ -9703,6 +9827,40 @@
       "schema_version": 2
     },
     {
+      "id": "35085531c00a14eabd7f",
+      "uid": "706fe30e4e582a390d80f3e82643dc8111232026_4:03:35_PM@campusgroups.com",
+      "title": "TFM Bake Sale",
+      "description": "🧁 The FLOW Movement Club Bake Sale! 🍪\n\nCome support our club at our upcoming bake sale! We’ll be selling a variety of delicious homemade treats, including cupcakes, brownies, and many other sweet desserts. Stop by, grab a treat, and show your support for our club! Every purchase makes a difference, and we can’t wait to see you there! 💗\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393547",
+      "club": "The Flow Movement",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-04T20:30:00+00:00",
+      "ends_at": "2026-12-04T22:30:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393547",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T18:03:19+00:00",
+      "food_probability": 0.194816,
+      "score": 0.13783232,
+      "food_keywords": [
+        "brownies",
+        "cupcakes"
+      ],
+      "food_verified": false,
+      "offer_likelihood": 0.194816,
+      "evidence_categories": [
+        "indirect_mention",
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
       "id": "3a23bca5be2b8767b174",
       "uid": "8f695f15fa2d0e2f1e54a98f6bdf355411222026_5:47:57_PM@campusgroups.com",
       "title": "Board Game Event",
@@ -10240,6 +10398,36 @@
       "offer_likelihood": 0.150751,
       "evidence_categories": [
         "indirect_mention",
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "e9ff2054720753cee08a",
+      "uid": "95af363cbd157788f92ffdcb7e3942821212026_10:12:23_PM@campusgroups.com",
+      "title": "Study Session",
+      "description": "Join Ra Alvin for a relaxed study session! Come prepare for finals, catch up on assignments, and get work done alongside fellow residents.\n\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393777",
+      "club": "Schomburg West Apartments",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-04T22:00:00+00:00",
+      "ends_at": "2026-12-04T23:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393777",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-02T03:34:30+00:00",
+      "food_probability": 0.108653,
+      "score": 0.04889385,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.108653,
+      "evidence_categories": [
         "insufficient_evidence"
       ],
       "access_caveats": [],
@@ -11210,40 +11398,6 @@
       "schema_version": 2
     },
     {
-      "id": "c2c8425c7a75c20c59e5",
-      "uid": "03e16e12371aae1749992c8fc21790981172026_9:56:18_PM@campusgroups.com",
-      "title": "Raaswalas Movie Night",
-      "description": "Join SBU Raaswalas as we watch How to Train Your Dragon! This movie is our theme for our upcoming competition year, so we are excited to watch it to prepare for the season! We will also have popcorn and snacks to enjoy as we watch the movie!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392285",
-      "club": "Raaswalas",
-      "location": "",
-      "location_visibility": "withheld_by_source",
-      "starts_at": "2026-12-05T00:00:00+00:00",
-      "ends_at": "2026-12-05T03:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392285",
-      "source": "sbengaged",
-      "source_updated_at": "2026-11-11T19:06:21+00:00",
-      "food_probability": 0.243554,
-      "score": 0.11995034500000001,
-      "food_keywords": [
-        "popcorn",
-        "snacks"
-      ],
-      "food_verified": false,
-      "offer_likelihood": 0.243554,
-      "evidence_categories": [
-        "indirect_mention",
-        "insufficient_evidence"
-      ],
-      "access_caveats": [],
-      "eligibility": "unspecified",
-      "evidence_status": "insufficient_evidence",
-      "schema_version": 2
-    },
-    {
       "id": "d31496a615af1ee2c20e",
       "uid": "d6697fc9780ef0a6e19728e053ce9b711112026_12:33:58_AM@campusgroups.com",
       "title": "Recharge Before Finals",
@@ -11259,7 +11413,7 @@
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=391703",
       "source": "sbengaged",
-      "source_updated_at": "2026-11-16T16:04:17+00:00",
+      "source_updated_at": "2026-12-01T22:21:43+00:00",
       "food_probability": 0.314014,
       "score": 0.09420420000000002,
       "food_keywords": [
@@ -12177,7 +12331,7 @@
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=393493",
       "source": "sbengaged",
-      "source_updated_at": "2026-11-23T08:28:55+00:00",
+      "source_updated_at": "2026-12-02T00:06:25+00:00",
       "food_probability": 0.143228,
       "score": 0.0644526,
       "food_keywords": [],
@@ -12430,6 +12584,36 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.268037,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "0d1858ddd0b9442bfdc5",
+      "uid": "ef36cc0edcd75f80ed150aaaf3710b0d1212026_1:47:21_PM@campusgroups.com",
+      "title": "Nothing But Net Tournament",
+      "description": "Join us for the Basketball Arcade Tournament Nothing But Net. December 5th at 5 PM in the Game room here in the Union. Compete against other students, put your shooting skills to the test, and battle for the top spot. Each player gets two attempts, and the highest scorers advance to the final round for a chance to win a new basketball hoop sport set.\n\n\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393762",
+      "club": "Campus Life Centers",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-05T22:00:00+00:00",
+      "ends_at": "2026-12-05T23:30:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393762",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T19:03:43+00:00",
+      "food_probability": 0.18366,
+      "score": 0.082647,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.18366,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -13520,7 +13704,7 @@
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=375079",
       "source": "sbengaged",
-      "source_updated_at": "2026-10-20T20:02:14+00:00",
+      "source_updated_at": "2026-12-01T20:42:39+00:00",
       "food_probability": 0.203077,
       "score": 0.09138465000000001,
       "food_keywords": [],
@@ -14030,6 +14214,41 @@
       "schema_version": 2
     },
     {
+      "id": "e9e5b2b7c416b2ad2248",
+      "uid": "865dfc80964da49a622a391516b3064c11102026_9:19:12_PM@campusgroups.com",
+      "title": "You Got This In The Bag!",
+      "description": "Always Dream Big!\n\nDon’t Worry, Be Happy!\n\nYou Got This In The Bag!\n\nJoin the West Apartments Residents Association (WARA) at the West E Multipurpose Room to destress, collect pins, decorate tote bags, and more! As good luck for the end of the semester and onto finals season, WARA wants to spread the love with our event!\n\nIf you have any questions, comments, or concerns, please contact the WARA E-Board Secretary: jarren.jacala@stonybrook.edu or the Assistant Coordinator Liaison: emaudjed.arador@stonybrook.edu.\n\nHosted by: \nGieselle Magboo\nFranz Vidaure\nGavin Bacalla\nJarren Jacala\nHailey De Guzman\nKari Levermann\n\nThere will be free food and tote bags provided at this event but it is first come first serve!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392490",
+      "club": "Schomburg West Apartments",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-06T23:00:00+00:00",
+      "ends_at": "2026-12-07T00:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392490",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T23:21:12+00:00",
+      "food_probability": 0.658151,
+      "score": 0.29616795,
+      "food_keywords": [
+        "free food"
+      ],
+      "food_verified": false,
+      "offer_likelihood": 0.658151,
+      "evidence_categories": [
+        "explicit_complimentary_offer",
+        "limited_quantity"
+      ],
+      "access_caveats": [
+        "limited_quantity"
+      ],
+      "eligibility": "general",
+      "evidence_status": "scored",
+      "schema_version": 2
+    },
+    {
       "id": "18eecddf1030a0f1ea22",
       "uid": "796438619763cf5e861731f9d31d31ce10162026_1:33:56_AM@campusgroups.com",
       "title": "SBU Men’s Volleyball Club Practice (Sunday)",
@@ -14081,6 +14300,36 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.137085,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "3fa63bb2ecebd6e79d17",
+      "uid": "3abe626a92290c2862128d023ea0ce651212026_11:32:27_PM@campusgroups.com",
+      "title": "Dewey Coloring Night",
+      "description": "Join RA Shade for a relaxing night of coloring before finals! Take a break from studying, get creative, and enjoy some time to socialize with your community!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393779",
+      "club": "Dewey Residence Hall",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-07T00:00:00+00:00",
+      "ends_at": "2026-12-07T01:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393779",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-02T04:40:25+00:00",
+      "food_probability": 0.184049,
+      "score": 0.08282205,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.184049,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -15018,6 +15267,39 @@
       "schema_version": 2
     },
     {
+      "id": "f99368eb4d5bcf498367",
+      "uid": "cf0e83337dc92c6773946bff07057d8b1212026_9:22:30_AM@campusgroups.com",
+      "title": "Unwind and Write with SEA",
+      "description": "Join Student Engagement and Activities for Unwind and Write on December 7th from 12:30-2 pm in the SAC Lobby.\n\nPick up a journal and make it yours! De-stress by decorating your new journal and enjoying snacks and drinks with your peers! \n\nThis event is open to all SBU students (Undergrads and Graduate) and guests and is free of charge!\n\nThis event is open/first-come.\n\nDay of the Event: When you arrive, staff will ask you to check in by scanning the QR Code through the Campus Groups app.\n\n For accessibility needs, please contact studentengagement@stonybrook.edu\n\nDress Code: Casual (jeans ok)\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393749",
+      "club": "Student Engagement and Activities",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-07T17:30:00+00:00",
+      "ends_at": "2026-12-07T19:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393749",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T14:45:37+00:00",
+      "food_probability": 0.323674,
+      "score": 0.09710220000000001,
+      "food_keywords": [
+        "snacks"
+      ],
+      "food_verified": false,
+      "offer_likelihood": 0.323674,
+      "evidence_categories": [
+        "indirect_mention",
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
       "id": "381017bc8296bdaa5b8e",
       "uid": "477a681720d44bc5e5c7b98e4feccca411182026_2:42:58_PM@campusgroups.com",
       "title": "ASA Presents: Banana Pudding Fundraiser",
@@ -15355,6 +15637,36 @@
       "schema_version": 2
     },
     {
+      "id": "2ff36123919319b5083f",
+      "uid": "e5b11f9c50c5526c871de765a47b457711302026_11:59:46_AM@campusgroups.com",
+      "title": "CIDT End of Year Celebration",
+      "description": "The CIDT end of year celebration honors our year of learning, collaboration, and achievements in digital dentistry. This event gives everyone a chance to relax, connect, and recognize everyone's hard work and contributions throughout the year. \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393700",
+      "club": "Club Center for Implant and Digital Technology",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-07T22:00:00+00:00",
+      "ends_at": "2026-12-08T00:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393700",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T19:00:58+00:00",
+      "food_probability": 0.227278,
+      "score": 0.10227510000000001,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.227278,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
       "id": "847d271c6d97acf06af3",
       "uid": "a67835344a4b3eb1c9d9e767c62d865d10162026_1:32:04_AM@campusgroups.com",
       "title": "Final Mahjong Club GBM",
@@ -15500,6 +15812,70 @@
       "food_verified": false,
       "offer_likelihood": 0.182487,
       "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "12c4f0f320d81d0868a0",
+      "uid": "262aea05b0e4afddc1ad47860fdd68fc11162026_3:38:13_PM@campusgroups.com",
+      "title": "Asian Extravaganza",
+      "description": "Join APAMSA for Asian Extravaganza: Where Our Stories Meet! Celebrate the richness and diversity of Asian cultures through an evening of community, culture, and connection. Enjoy live dance performances, music, and FREE multicultural Asian food while connecting with fellow students and celebrating the traditions that bring us together.\n\nWe are also excited to welcome two distinguished guest speakers: Dr. Helen Hsieh, Associate Professor of Pediatric Surgery, and Dr. Andrew Yang, Clinical Assistant Professor in the Department of Psychiatry and Behavioral Health. Hear from these accomplished physicians as they share their experiences and perspectives on their respective fields and journeys in medicine.\n\nWhether you're interested in exploring Asian cultures, learning from inspiring healthcare professionals, or simply enjoying a night of great food and entertainment, there's something for everyone!\n\nCome celebrate our cultures, share our stories, and build connections with us!\n\n📅 Date: December 7th\n⏰ Time: 6:00–8:00 PM\n📍 Location: HSC Galleria\n🍜 Food: FREE multicultural Asian food\n🎶 Featuring: Guest speakers, live dance, and music\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392918",
+      "club": "Asian Pacific American Medical Student Association",
+      "location": "HSC GALLERIA, United States",
+      "location_visibility": "public",
+      "starts_at": "2026-12-07T23:00:00+00:00",
+      "ends_at": "2026-12-08T01:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392918",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T15:25:43+00:00",
+      "food_probability": 0.162205,
+      "score": 0.07299225,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.162205,
+      "evidence_categories": [
+        "indirect_mention",
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "4b4a0d626bec019b8f3c",
+      "uid": "f727e41b197a6bcab49c5d268ad17cbb11232026_12:32:19_AM@campusgroups.com",
+      "title": "Pizza and Pride: Felt Pride Flag Making",
+      "description": "Join RA Vik in creating Felt Pride Flags in honor of World AIDs Day. Learn a bit about the 1980s epidemic and the community it fostered.\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393487",
+      "club": "Gershwin Residence Hall",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-07T23:00:00+00:00",
+      "ends_at": "2026-12-08T00:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393487",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T22:07:18+00:00",
+      "food_probability": 0.204909,
+      "score": 0.204909,
+      "food_keywords": [
+        "pizza"
+      ],
+      "food_verified": false,
+      "offer_likelihood": 0.204909,
+      "evidence_categories": [
+        "indirect_mention",
         "insufficient_evidence"
       ],
       "access_caveats": [],
@@ -16330,6 +16706,66 @@
       "schema_version": 2
     },
     {
+      "id": "3f0698823a3b50e5c878",
+      "uid": "356180b67f1abd9092e6ddf9f2ad898011252026_11:21:01_AM@campusgroups.com",
+      "title": "Best Buddies GBM #7Karaoke Night",
+      "description": "Join our inclusive, low-stress environment where students can unwind from classes, meet new people, and enjoy friendly competition over some board games and card games!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393617",
+      "club": "Best Buddies",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-08T01:00:00+00:00",
+      "ends_at": "2026-12-08T01:50:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393617",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T16:57:56+00:00",
+      "food_probability": 0.118587,
+      "score": 0.05336415,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.118587,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "4103c69b4720b073dc3b",
+      "uid": "f66e491f96a5472a1552b221c94d0f791212026_7:41:39_PM@campusgroups.com",
+      "title": "Board Game Night",
+      "description": "A night to relax from finals studying and engage in community games. A chance to socialize and collaborate with peers to play board games. \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393774",
+      "club": "Douglass Residence Hall",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-08T01:00:00+00:00",
+      "ends_at": "2026-12-08T02:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393774",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-02T00:53:01+00:00",
+      "food_probability": 0.138805,
+      "score": 0.062462250000000004,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.138805,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
       "id": "5d1fe12477886d8439bf",
       "uid": "af3f029f72cefe4bae90b3c38bfc7cf311222026_5:53:35_PM@campusgroups.com",
       "title": "Pizza and Professions: An HR and Insurance Career Crash Course",
@@ -16478,6 +16914,37 @@
       "food_verified": false,
       "offer_likelihood": 0.13121,
       "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "e05b184c83a47c896339",
+      "uid": "c2afac8e69887db45a3c2c7063c59b3c1212026_11:39:06_AM@campusgroups.com",
+      "title": "Take Too: Midnight Breakfast",
+      "description": "Join RA Anastasia to go to Midnight Breakfast together!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393755",
+      "club": "Benedict North Residence Hall",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-08T01:45:00+00:00",
+      "ends_at": "2026-12-08T03:45:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393755",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T16:41:28+00:00",
+      "food_probability": 0.230747,
+      "score": 0.10383615,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.230747,
+      "evidence_categories": [
+        "indirect_mention",
         "insufficient_evidence"
       ],
       "access_caveats": [],
@@ -16980,36 +17447,6 @@
       "schema_version": 2
     },
     {
-      "id": "6cbb952f0db510514a7b",
-      "uid": "7c749f8f86439e1cd37dc7c0ae9d7ea711252026_12:10:42_PM@campusgroups.com",
-      "title": "PHP Vision Board Making",
-      "description": "Join Pediatric Hope Project for a fun and creative vision board-making event! Create your own vision board using pictures, quotes, and inspiring words to represent your goals, dreams, and aspirations. Take some time to get creative, reflect on your future, and connect with other members!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393619",
-      "club": "Pediatric Hope Project at SBU",
-      "location": "",
-      "location_visibility": "withheld_by_source",
-      "starts_at": "2026-12-08T23:00:00+00:00",
-      "ends_at": "2026-12-09T00:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393619",
-      "source": "sbengaged",
-      "source_updated_at": "2026-11-25T17:53:03+00:00",
-      "food_probability": 0.098652,
-      "score": 0.0443934,
-      "food_keywords": [],
-      "food_verified": false,
-      "offer_likelihood": 0.098652,
-      "evidence_categories": [
-        "insufficient_evidence"
-      ],
-      "access_caveats": [],
-      "eligibility": "unspecified",
-      "evidence_status": "insufficient_evidence",
-      "schema_version": 2
-    },
-    {
       "id": "f073fcb2304a528a4e9c",
       "uid": "5c6532cc3d6d00a72ebe36260de69f8a11162026_11:15:48_PM@campusgroups.com",
       "title": "UNICEF at SBU's Fall Gala 2026!",
@@ -17101,6 +17538,43 @@
       "access_caveats": [],
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "48d2b387ed42d7cfb6d8",
+      "uid": "9caf5fd5f2fb429da06af942d56040ec11102026_7:09:19_PM@campusgroups.com",
+      "title": "Boba and Wellness",
+      "description": "Join the Gray Hall Council for sweet treats and wellness planning! Come to O'neill Lounge on Wednesday Evening for FREE Boba, Pizza, and Planner Decorating! The first 60 people get a FREE planner, and a raffle will be held for three prizes! We know you want them 👀\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=392481",
+      "club": "Gray Residence Hall",
+      "location": "O'Neill Lounge , United States",
+      "location_visibility": "public",
+      "starts_at": "2026-12-09T00:00:00+00:00",
+      "ends_at": "2026-12-09T01:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=392481",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-02T00:14:58+00:00",
+      "food_probability": 0.800362,
+      "score": 0.800362,
+      "food_keywords": [
+        "boba",
+        "free boba",
+        "pizza"
+      ],
+      "food_verified": false,
+      "offer_likelihood": 0.800362,
+      "evidence_categories": [
+        "explicit_complimentary_offer",
+        "limited_quantity"
+      ],
+      "access_caveats": [
+        "limited_quantity"
+      ],
+      "eligibility": "general",
+      "evidence_status": "scored",
       "schema_version": 2
     },
     {
@@ -17743,6 +18217,36 @@
       "schema_version": 2
     },
     {
+      "id": "9032ca92b2ab1fbaf013",
+      "uid": "2a1382d554589957eb1c0898e1cd5a4111302026_2:19:13_PM@campusgroups.com",
+      "title": "How To Be A Researcher",
+      "description": "The “How to Be a Researcher” event will feature Dr. Christina Chopra, who will provide medical students with practical advice and guidance on navigating research throughout medical school. The event will cover how to identify research interests, find research opportunities, approach faculty mentors, develop meaningful research questions, and become actively involved in research projects. Dr. Chopra will also discuss strategies for balancing research with academic responsibilities, developing research skills, and pursuing opportunities for publications and presentations. Students will have the opportunity to ask questions and receive advice on overcoming common challenges when getting started in research. The goal of this event is to make research more accessible to medical students, regardless of their prior research experience.\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393708",
+      "club": "Plastic and Reconstructive Surgery Interest Group",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-09T20:30:00+00:00",
+      "ends_at": "2026-12-09T22:30:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393708",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T15:30:00+00:00",
+      "food_probability": 0.138743,
+      "score": 0.062434350000000007,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.138743,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
       "id": "6ab1fed4fea48306c8f7",
       "uid": "3d70ea6ae4b24790c3909dae2b5e06e211232026_4:15:40_PM@campusgroups.com",
       "title": "Hanukkah Candle Lighting",
@@ -18077,6 +18581,37 @@
       "schema_version": 2
     },
     {
+      "id": "c15cf6122350a933151a",
+      "uid": "cd35084faabc1c200bf33114964d491f1212026_10:46:02_AM@campusgroups.com",
+      "title": "Holiday Tunes @ the HSC",
+      "description": "Join HSC Student Life and Music & Medicine for some early morning holiday cheer and hot refreshments!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393753",
+      "club": "Office of Student Life for the Health Sciences Center (HSC)",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-10T13:30:00+00:00",
+      "ends_at": "2026-12-10T14:30:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393753",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T16:58:38+00:00",
+      "food_probability": 0.29184,
+      "score": 0.131328,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.29184,
+      "evidence_categories": [
+        "indirect_mention",
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
       "id": "bfa50e6d27414a7ddd9e",
       "uid": "2ebd4ccd70d42298f30be9a3967235a11162026_10:34:48_AM@campusgroups.com",
       "title": "Holiday Fundraiser for Mental Health & Community Wellbeing",
@@ -18257,6 +18792,36 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.137085,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "9e0319b89fc3c6f1d331",
+      "uid": "61ab4d6c4e1ea1934e96315b13662da51212026_2:40:47_AM@campusgroups.com",
+      "title": "Club Hub Game Room - Air Hockey Tournament!",
+      "description": "The Club Hub in the Union is the place to be if you’re looking for some fun! Come join us this Thursday, December 3rd, for our exclusive Air Hockey Tournament! Compete against other participants, head-to-head, to determine who will be crowned the overall champion!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393747",
+      "club": "Campus Life Centers",
+      "location": "Union Club Hub (L06-01), United States",
+      "location_visibility": "public",
+      "starts_at": "2026-12-10T22:00:00+00:00",
+      "ends_at": "2026-12-11T00:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393747",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T18:57:45+00:00",
+      "food_probability": 0.218168,
+      "score": 0.0981756,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.218168,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -18752,6 +19317,36 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.101306,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "schema_version": 2
+    },
+    {
+      "id": "f2de78d20b257cc2ce7b",
+      "uid": "e7ed05362fac13716ce34a133e7af04b11262026_2:14:58_PM@campusgroups.com",
+      "title": "Sisterhood retreat",
+      "description": "To promote sisterhood through different workshops. We will also celebrate the holidays early with a potluck and gift exchange. \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393636",
+      "club": "Kappa Phi Lambda Sorority, Inc.",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2026-12-11T22:00:00+00:00",
+      "ends_at": "2026-12-12T03:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393636",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-01T18:04:17+00:00",
+      "food_probability": 0.156009,
+      "score": 0.07020405,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.156009,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -19713,9 +20308,9 @@
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
-    "source_sha256": "0f8f6c6722d04fabad4f2a35bed81fbd4be24fb50f2eefcfcb0deadceaa67c15",
-    "source_etag": "\"cdd67a9611ed523d657c5370fd100b98\"",
-    "source_last_modified": "Tue, 01 Dec 2026 13:43:50 GMT",
+    "source_sha256": "5aab0837d9b13aa2d8fcd884639c63ca7a7e3250b5313a9468ccbabd60531456",
+    "source_etag": "\"14ad3976f7ff236a83a8f821182f4e51\"",
+    "source_last_modified": "Wed, 02 Dec 2026 05:17:46 GMT",
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   }
 }
