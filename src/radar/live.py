@@ -478,7 +478,8 @@ def score_snapshot(events: list[dict], root: Path, use_cache: bool = True,
                    evidence_categories=prediction.evidence_categories,
                    access_caveats=prediction.access_caveats,
                    eligibility=prediction.eligibility,
-                   evidence_status=prediction.evidence_status)
+                   evidence_status=prediction.evidence_status,
+                   evidence_spans=prediction.evidence_spans)
     return dict(recipe="Repository TF-IDF + logistic regression + sigmoid calibration, cv=3",
                 seed=split["seed"], training_rows=training_rows, labeled_rows=len(labeled),
                 labeled_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), sklearn_version=sklearn.__version__,

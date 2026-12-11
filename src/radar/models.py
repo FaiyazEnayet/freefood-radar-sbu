@@ -27,6 +27,9 @@ class Event:
     access_caveats: list[str] = field(default_factory=list)
     eligibility: str = "unspecified"  # "general" | "restricted" | "unspecified"
     evidence_status: str = "unscored"  # "scored" | "uncertain" | "insufficient_evidence" | "unscored"
+    # Literal evidence spans (features.EvidenceSpan dicts) quoting the
+    # title/description at recorded character offsets; empty until scored.
+    evidence_spans: list[dict] = field(default_factory=list)
 
     def text(self) -> str:
         return f"{self.title}\n{self.description}".strip()
