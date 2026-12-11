@@ -3,6 +3,30 @@
 ## Unreleased
 
 ### Added
+- P6: conservative evidence-span extraction
+  (`src/radar/features.py`, `src/radar/digest.py`, `src/radar/live.py`,
+  `src/radar/models.py`, `tests/test_evidence_spans.py`):
+  - New span extraction quotes the exact source text behind each
+    evidence call: every span records its label (offer, negation,
+    payment, restriction, uncertainty), the evidence category it
+    supports, and its character offsets into the title or
+    description, so the quoted text round-trips into the original
+    UTF-8 source instead of being paraphrased.
+  - Negation scope is now honored: "no free pizza" is a negated
+    offer, not an offer, and an offer phrased as a question
+    ("Free food?") states nothing. "Free to attend, food sold"
+    never produces a complimentary-offer span.
+  - Repeated or overlapping keyword matches collapse to one span
+    each, while separate occurrences stay separate; empty source
+    text yields no affirmative evidence.
+  - Scored events carry their spans in the digest and in snapshot
+    rows, so the evidence shown for an event is the text the event
+    actually contains.
+  - New tests (`tests/test_evidence_spans.py`, 28 cases) pin the
+    acceptance criteria: 20 explicit text fixtures covering paid,
+    negated, limited, ambiguous, and affirmative food statements,
+    with 0 negated or paid statements ranked as confirmed
+    free-food events even against a maximally confident classifier.
 - P8: robust training/data versioning with artifact signatures
   (`requirements.lock`, `src/radar/live.py`,
   `src/radar/classifier.py`, `src/radar/features.py`,

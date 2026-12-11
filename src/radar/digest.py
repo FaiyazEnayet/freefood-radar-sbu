@@ -34,6 +34,8 @@ def score_events(events: list[Event], model) -> list[Event]:
         ev.access_caveats = list(assessment.caveats)
         ev.eligibility = assessment.eligibility
         ev.evidence_status = assessment.status
+        ev.evidence_spans = [s.to_dict() for s in features.extract_evidence_spans(
+            ev.title, ev.description)]
         ev_value, quality, kw = features.heuristic_ranking_score(likelihood, ev.text())
         ev.score = float(ev_value)
         ev.food_keywords = kw + features.free_food_keywords(ev.text())

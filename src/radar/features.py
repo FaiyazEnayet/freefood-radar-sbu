@@ -215,6 +215,87 @@ GENERIC_FOOD_RE = re.compile(
     r"drinks?|beverages|coffee)\b",
 )
 
+# Case-insensitive copies of the evidence patterns, for span
+# extraction over the original text: a span quotes the source
+# exactly, so matching must not lowercase it first.
+_FREE_SPAN_RE = re.compile(FREE_RE.pattern, re.IGNORECASE)
+_EXPLICIT_OFFER_SPAN_RE = re.compile(EXPLICIT_OFFER_RE.pattern, re.IGNORECASE)
+_PRICED_SALE_SPAN_RE = re.compile(PRICED_SALE_RE.pattern, re.IGNORECASE)
+_BRING_YOUR_OWN_SPAN_RE = re.compile(BRING_YOUR_OWN_RE.pattern, re.IGNORECASE)
+_NEGATED_OFFER_SPAN_RE = re.compile(NEGATED_OFFER_RE.pattern, re.IGNORECASE)
+_RESTRICTED_SPAN_RE = re.compile(RESTRICTED_ELIGIBILITY_RE.pattern, re.IGNORECASE)
+_RSVP_SPAN_RE = re.compile(RSVP_PREREQUISITE_RE.pattern, re.IGNORECASE)
+_LIMITED_SPAN_RE = re.compile(LIMITED_QUANTITY_RE.pattern, re.IGNORECASE)
+
+# Hedged or idiomatic phrasing that mentions food without stating an
+# offer. These spans flag ambiguity for review; they never count as
+# an offer on their own.
+_UNCERTAIN_SPAN_RE = re.compile(
+    r"\bfood for thought\b|\bmaybe\b|\bpossibly\b|\bmight\b|\bcould be\b"
+    r"|\bnot sure\b|\bTBD\b|\bto be determined\b|\bto be confirmed\b"
+    r"|\bstill confirming\b|\btentative\b|\bwe hope\b",
+    re.IGNORECASE,
+)
+
+_NEGATION_WORD_RE = re.compile(
+    r"\b(no|not|never|none|without|no longer|don't|doesn't|didn't|"
+    r"isn't|aren't|wasn't|weren't|can't)\b",
+    re.IGNORECASE,
+)
+_CLAUSE_BOUNDARIES = ".;!?,\n"
+
+
+def _negation_start(text: str, start: int, window: int = 16) -> int | None:
+    """Start of a negation word scoping over the match at `start`.
+
+    Looks back at most `window` characters, stopping at a clause
+    boundary, so "no" in one clause never negates an offer in the
+    next ("No cover charge, free pizza" stays an offer). Returns None
+    when no negation word scopes over the match.
+    """
+    begin = max(0, start - window)
+    segment = text[begin:start]
+    cut = max(segment.rfind(c) for c in _CLAUSE_BOUNDARIES)
+    if cut >= 0:
+        begin += cut + 1
+        segment = segment[cut + 1:]
+    found = list(_NEGATION_WORD_RE.finditer(segment))
+    if not found:
+        return None
+    return begin + found[-1].start()
+
+
+def _question_end(text: str, end: int) -> int | None:
+    """End offset just past a "?" questioning the match, or None.
+
+    Only a question mark in the same clause counts: the next
+    non-space character after the match must be "?".
+    """
+    tail = text[end:end + 3]
+    stripped = tail.lstrip(" ")
+    if stripped.startswith("?"):
+        return end + (len(tail) - len(stripped)) + 1
+    return None
+
+
+def _offer_match_kinds(text: str) -> tuple[bool, bool, bool]:
+    """Classify offer-pattern matches as genuine, negated, or questioned.
+
+    A match scoped by a negation word ("no free pizza") is negated
+    evidence, not an offer. A match phrased as a question ("Free
+    food?") states nothing, so it counts as neither.
+    """
+    genuine = negated = questioned = False
+    for regex in (FREE_RE, EXPLICIT_OFFER_RE):
+        for m in regex.finditer(text):
+            if _negation_start(text, m.start()) is not None:
+                negated = True
+            elif _question_end(text, m.end()) is not None:
+                questioned = True
+            else:
+                genuine = True
+    return genuine, negated, questioned
+
 # Evidence-only likelihoods. An explicit offer is strong evidence but
 # never 1.0: the text alone cannot guarantee food is complimentary or
 # still available when a student arrives.
@@ -267,8 +348,11 @@ def analyze_evidence(text: str) -> EvidenceAssessment:
     """
     t = text.lower()
     found: list[str] = []
-    if FREE_RE.search(t) or EXPLICIT_OFFER_RE.search(t):
+    genuine_offer, negated_offer, _ = _offer_match_kinds(t)
+    if genuine_offer:
         found.append(EXPLICIT_COMPLIMENTARY)
+    if negated_offer:
+        found.append(NEGATED_OFFER)
     if PRICED_SALE_RE.search(t):
         found.append(PRICED_SALE)
     if BRING_YOUR_OWN_RE.search(t):
@@ -334,3 +418,111 @@ def combine_offer_likelihood(ml_probability: float,
     if assessment.status == "insufficient_evidence":
         combined = min(combined, _INSUFFICIENT_CAP)
     return round(min(max(combined, 0.01), 0.99), 6)
+
+
+# ---------------------------------------------------------------------------
+# Conservative evidence-span extraction.
+#
+# A category says what the text claims; a span shows where it claims
+# it. Each span quotes its source field exactly at recorded character
+# offsets, so a reader can check the quote against the event instead
+# of trusting the label. Offsets are character offsets into the
+# Python string, which round-trip through UTF-8 unchanged as text.
+# A span is matched evidence, never a model explanation: it says only
+# that these words appear here. Hedged phrasing ("maybe", "food for
+# thought") is surfaced as an uncertainty span for review; it does not
+# change the offer verdict on its own.
+# ---------------------------------------------------------------------------
+
+SPAN_LABELS = ("offer", "negation", "payment", "restriction", "uncertainty")
+
+
+@dataclass(frozen=True)
+class EvidenceSpan:
+    """One literal quote from an event title or description."""
+
+    label: str  # "offer" | "negation" | "payment" | "restriction" | "uncertainty"
+    category: str  # the evidence category this quote supports
+    text: str  # exact source substring, never paraphrased
+    start: int  # character offset into the source field, inclusive
+    end: int  # character offset into the source field, exclusive
+    field: str  # "title" | "description" | "text"
+
+    def to_dict(self) -> dict:
+        return {"label": self.label, "category": self.category,
+                "text": self.text, "start": self.start, "end": self.end,
+                "field": self.field}
+
+    @classmethod
+    def from_dict(cls, value: dict) -> "EvidenceSpan":
+        return cls(label=value["label"], category=value["category"],
+                   text=value["text"], start=int(value["start"]),
+                   end=int(value["end"]), field=value["field"])
+
+
+def _spans_for_field(text: str, field: str) -> tuple[EvidenceSpan, ...]:
+    """All evidence spans in one source field, deduplicated."""
+    candidates: list[EvidenceSpan] = []
+    for regex in (_FREE_SPAN_RE, _EXPLICIT_OFFER_SPAN_RE):
+        for m in regex.finditer(text):
+            neg = _negation_start(text, m.start())
+            if neg is not None:
+                candidates.append(EvidenceSpan(
+                    "negation", NEGATED_OFFER, text[neg:m.end()],
+                    neg, m.end(), field))
+                continue
+            qend = _question_end(text, m.end())
+            if qend is not None:
+                candidates.append(EvidenceSpan(
+                    "uncertainty", INSUFFICIENT_EVIDENCE,
+                    text[m.start():qend], m.start(), qend, field))
+                continue
+            candidates.append(EvidenceSpan(
+                "offer", EXPLICIT_COMPLIMENTARY, m.group(0),
+                m.start(), m.end(), field))
+    for regex, label, category in (
+            (_PRICED_SALE_SPAN_RE, "payment", PRICED_SALE),
+            (_BRING_YOUR_OWN_SPAN_RE, "negation", BRING_YOUR_OWN),
+            (_NEGATED_OFFER_SPAN_RE, "negation", NEGATED_OFFER),
+            (_RESTRICTED_SPAN_RE, "restriction", RESTRICTED_ELIGIBILITY),
+            (_RSVP_SPAN_RE, "restriction", RSVP_PREREQUISITE),
+            (_LIMITED_SPAN_RE, "restriction", LIMITED_QUANTITY),
+            (_UNCERTAIN_SPAN_RE, "uncertainty", INSUFFICIENT_EVIDENCE)):
+        for m in regex.finditer(text):
+            candidates.append(EvidenceSpan(label, category, m.group(0),
+                                           m.start(), m.end(), field))
+    return _dedupe_spans(candidates)
+
+
+def _dedupe_spans(candidates: list[EvidenceSpan]) -> tuple[EvidenceSpan, ...]:
+    """Collapse repeated and overlapping matches to one span each.
+
+    Matches are ordered by start, longest first at the same start;
+    a match that overlaps one already kept is dropped. Two separate
+    occurrences of the same words are two spans: they point at
+    different source text. Only the same span twice, or two patterns
+    matching the same words, collapse to one.
+    """
+    ordered = sorted(candidates,
+                     key=lambda s: (s.start, -(s.end - s.start),
+                                    s.label, s.category))
+    kept: list[EvidenceSpan] = []
+    for span in ordered:
+        if any(span.start < other.end and other.start < span.end
+               for other in kept):
+            continue
+        kept.append(span)
+    return tuple(sorted(kept, key=lambda s: (s.start, s.end)))
+
+
+def extract_evidence_spans(title: str, description: str) -> tuple[EvidenceSpan, ...]:
+    """Literal evidence spans in an event title and description.
+
+    Returns spans in field order (title first), each quoting its
+    source field exactly at recorded character offsets. An empty
+    source yields no spans, and no span is ever invented: every span
+    text is a literal slice of the title or description given.
+    """
+    spans = list(_spans_for_field(title or "", "title"))
+    spans.extend(_spans_for_field(description or "", "description"))
+    return tuple(spans)
