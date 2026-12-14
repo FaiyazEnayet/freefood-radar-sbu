@@ -9,6 +9,7 @@ from pathlib import Path
 import os
 import sys
 
+from .deltas import compute_event_delta
 from .scrapers.sbengaged import FEED_URL, LISTING_URL, fetch_calendar, parse_calendar
 from .schema import SCHEMA_VERSION, validate_snapshot, validate_status
 
@@ -689,8 +690,24 @@ def refresh(root: Path, days: int = 14, now=None, fetcher=fetch_calendar, scorer
         for event in events:
             event["schema_version"] = SCHEMA_VERSION
         model_hash = _model_hash(model)
+        # Change-impact analysis runs only here, on an accepted
+        # snapshot, against the last good snapshot on disk. A suspect
+        # result returned above and a failed fetch never reaches this
+        # point, so no delta is ever measured from an unaccepted
+        # suspect snapshot and a cancelled event cannot be reanimated
+        # by a later failure. The raw cancelled-id list is folded into
+        # the delta and not stored separately in diagnostics.
+        event_delta = compute_event_delta(
+            previous.get("events") if previous is not None else None,
+            events,
+            cancelled_event_ids=diagnostics.get("cancelled_event_ids", ()),
+            out_of_window_event_ids=diagnostics.get("out_of_window_event_ids", ()))
+        diagnostics = {key: value for key, value in diagnostics.items()
+                       if key not in ("cancelled_event_ids",
+                                      "out_of_window_event_ids")}
         diagnostics = {**diagnostics, "count_change": state,
-                       "previous_selected_events": previous_count}
+                       "previous_selected_events": previous_count,
+                       "event_delta": event_delta}
         lineage = _lineage(diagnostics["source_sha256"], http.get("etag"),
                            http.get("last_modified"), model_hash)
         payload = dict(schema_version=SCHEMA_VERSION, classification="public_source_snapshot",

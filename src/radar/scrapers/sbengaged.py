@@ -131,13 +131,20 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
                         f"needs review ({prop} on {where})")
     events = []
     cancelled = 0
+    cancelled_event_ids = []
+    out_of_window_event_ids = []
     out_of_window = 0
     invalid_uid = 0
     unknown_duration = 0
     until = now + timedelta(days=days)
-    for (uid, _instance), (_, item) in newest.items():
+    for (uid, _instance), ((sequence, _modified), item) in newest.items():
         if str(item.get("STATUS", "")).upper() == "CANCELLED":
             cancelled += 1
+            # Record which identity the source explicitly cancelled, as
+            # its canonical hashed id, so change analysis can tell an
+            # explicit cancellation from a plain disappearance without
+            # copying raw feed identifiers into diagnostics.
+            cancelled_event_ids.append(sha256(uid.encode()).hexdigest()[:20])
             continue
         try:
             start, all_day, floating = _date(item.decoded("DTSTART"))
@@ -176,6 +183,7 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
                 raise ValueError("negative duration")
             if start >= until or (end or start) <= now:
                 out_of_window += 1
+                out_of_window_event_ids.append(sha256(uid.encode()).hexdigest()[:20])
                 continue
         except (ValueError, TypeError, KeyError):
             invalid_uid += 1
@@ -193,7 +201,8 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
         club = _plain(organizer.params.get("CN", "")) if organizer is not None else ""
         updated = item.decoded("LAST-MODIFIED", None)
         events.append(dict(
-            id=sha256(uid.encode()).hexdigest()[:20], uid=uid, title=title,
+            id=sha256(uid.encode()).hexdigest()[:20], uid=uid, sequence=sequence,
+            title=title,
             description=_plain(item.get("DESCRIPTION")), club=club,
             location="" if withheld else location,
             location_visibility="withheld_by_source" if withheld else ("public" if location else "not_listed"),
@@ -215,6 +224,8 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
         raise FeedError(f"Too many invalid events ({invalid_records}); keeping the last good snapshot")
     return sorted(events, key=lambda x: (datetime.fromisoformat(x["starts_at"]).timestamp(), x["id"])), dict(
         source_components=len(components), unique_uids=len({u for u, _ in newest}), cancelled=cancelled,
+        cancelled_event_ids=sorted(cancelled_event_ids),
+        out_of_window_event_ids=sorted(out_of_window_event_ids),
         invalid_records=invalid_records, invalid_uid_records=invalid_uid,
         no_uid_records=no_uid, unorderable_records=unorderable,
         unsupported_recurrence=0, unknown_duration_events=unknown_duration,
