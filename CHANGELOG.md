@@ -3,6 +3,49 @@
 ## Unreleased
 
 ### Added
+- P7: event-identity and change-impact analysis from the same public
+  feed (`src/radar/deltas.py`, `src/radar/live.py`,
+  `src/radar/scrapers/sbengaged.py`, `tests/test_deltas.py`):
+  - New `compute_event_delta` compares two accepted snapshots and
+    classifies every event identity into one deterministic
+    transition: added, removed, cancelled, out of window, or updated
+    with time-rescheduled, venue-disclosed, venue-withheld,
+    venue-changed, title-updated, description-updated, and
+    score-changed categories. Identity is the canonical UID and its
+    stable hashed id, so edits keep the same id; a content
+    fingerprint over the public fields distinguishes an edit from no
+    change, and scores are compared separately so a refit alone
+    never rewrites a fingerprint.
+  - Explicit cancellation is distinguished from plain disappearance:
+    the parser records the canonical ids the source cancelled (and
+    those it placed outside the selection window), and event rows
+    now carry the winning revision SEQUENCE. A disappeared identity
+    is cancelled only on that explicit record, with no inferred
+    event, reason, or location.
+  - `refresh` records the delta in snapshot diagnostics only for an
+    accepted snapshot, measured from the last good snapshot. A
+    suspect or failed fetch produces no delta, a cancelled event is
+    not reanimated by a later failure, and no comparison is made
+    against an unaccepted suspect snapshot. Duplicate UID records
+    collapse to a single deterministic transition per identity,
+    regardless of arrival order.
+  - Measured on real committed snapshots (Dec 6, 2026, 264 events,
+    to Dec 8, 2026, 186 events): 10 added, 88 removed, 1 updated
+    (time rescheduled with a description update), 175 unchanged, 0
+    score-changed. Those historical snapshots predate the
+    cancelled and out-of-window id records, so their 88
+    disappearances cannot be split by reason retrospectively; from
+    this change on, each accepted refresh records that split.
+  - New tests (`tests/test_deltas.py`, 10 cases) pin the acceptance
+    criteria: stable ids across edits, every change category,
+    cancellation only on an explicit source record, one
+    deterministic transition for duplicate UID sequence conflicts in
+    either order, refusal to compare against an unaccepted suspect,
+    a cancelled event staying gone after a failed fetch, the suspect
+    shrink delta measured from the last good snapshot, and a zero
+    self-delta on the committed real snapshot. Full suite: 259 tests
+    passing.
+
 - P6: conservative evidence-span extraction
   (`src/radar/features.py`, `src/radar/digest.py`, `src/radar/live.py`,
   `src/radar/models.py`, `tests/test_evidence_spans.py`):
