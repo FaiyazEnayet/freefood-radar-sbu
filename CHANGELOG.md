@@ -3,6 +3,51 @@
 ## Unreleased
 
 ### Added
+- P4: reproducible comparative research harness and cost-aware
+  ranking ablations (`src/radar/experiments.py`,
+  `scripts/run_experiments.py`, `docs/EXPERIMENTS.md`,
+  `tests/test_stage3_freefood_radar_p4.py`):
+  - New experiment runner independent of production refresh: it reads
+    no live snapshot, writes only to an explicitly passed output
+    directory, and activates nothing by default. The dataset is
+    frozen into a manifest of per-example hashes, and the dataset
+    version names every artifact, so runs compare by dataset version
+    and scores across versions are refused as not comparable.
+  - Grouped train/validation/test separation with near-duplicate and
+    templated-description detection, so a repeated template cannot
+    cross a split boundary; a temporal split orders whole groups by
+    time when timestamps exist. Package versions, seeds, and the full
+    fixed config are logged with per-example out-of-sample
+    predictions. There is no grid search on held-out evidence:
+    comparators fit on train only, validation is reported but never
+    used for tuning, and the test split is scored once.
+  - Always-on baselines (pure explicit evidence rules, unigram/bigram
+    TF-IDF logistic uncalibrated, calibrated TF-IDF logistic, and
+    transparent P x quality) plus ablation flags for cuisine, meal,
+    scarcity, negation, and eligibility signals. The comparator
+    decision uses the predeclared primary metric, precision@10 on
+    the constructed-text test split, with a false-recommendation
+    cost of 1.0 per false positive; every metric names its
+    numerator, denominator, sampling scope, threshold, and a 95%
+    interval when estimable.
+  - Measured on the 160 constructed labeled examples (dataset
+    version 3dc6d2a5123c, grouped split 96/32/32, seed 7): evidence
+    rules, uncalibrated logistic, and calibrated logistic tie at
+    precision@10 1.000 (10/10) with zero false-recommendation cost,
+    while P x quality scores 0.900 (9/10) with cost 1.0. Calibration
+    raises test precision to 0.938 (15/16) from 0.789 (15/19) at the
+    same recall and lowers Brier from 0.117 to 0.078. No ablation
+    moves test precision@10; removing scarcity or eligibility
+    changes scores by exactly zero, matching their neutral-flag
+    design. These are constructed-text metrics, labelled as such;
+    live precision, recall, and calibration remain null /
+    not_measured until confirmed live outcomes are supplied.
+  - New tests (12 cases) pin determinism under identical manifest
+    and config, template grouping across split boundaries, metric
+    field completeness, the predeclared decision rule, live fields
+    staying null without confirmed outcomes, artifact comparison by
+    dataset version without touching the live snapshot, and the
+    temporal split. Full suite: 271 tests passing.
 - P7: event-identity and change-impact analysis from the same public
   feed (`src/radar/deltas.py`, `src/radar/live.py`,
   `src/radar/scrapers/sbengaged.py`, `tests/test_deltas.py`):
