@@ -185,6 +185,27 @@ renders `docs/dashboard.html` from those two files;
 `scripts/build_digest.py` writes the offline demo `digest.md` from the
 fixed fixture only. See docs/EVIDENCE.md for the full artifact map.
 
+Revision identity: every refresh attempt carries a `refresh_attempt_id`,
+and every accepted snapshot carries an `accepted_snapshot_id` derived from
+its source hash, coverage window, and model recipe. The status pairs the
+two IDs with the snapshot file checksum in its `publication` block, and
+the rendered dashboard embeds a `publication_manifest` naming the same
+IDs and the checksums of both JSON files. `scripts/validate_publication.py`
+checks those links before generated artifacts are committed and in CI, so
+a status, snapshot, and dashboard from different generations are rejected
+instead of published. Counts are three distinct fields:
+`selected_at_last_success` and `selected_in_last_attempt` (null when the
+attempt never observed a count) in the status, plus
+`active_right_now_derived_from_snapshot` computed from the snapshot at
+render time. Each attempt appends one metadata-only entry to the bounded
+`refresh_history` in the status file (newest 180 kept), recording the
+outcome, observed counts, source hash, state, rejection reasons, and the
+accepted snapshot ID, with unobserved values left null.
+`summarize_refresh_history` in `src/radar/live.py` reports rolling-window
+count changes by weekday and guard false alarms from that recorded
+history only, and proposes no adaptive threshold until at least 30
+attempts are recorded.
+
 ### Source schema changes
 
 The parser is deliberately strict about schema surprises. A component

@@ -12,6 +12,7 @@ see scripts/make_dashboard.py --demo for the explicit offline demo path.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -47,11 +48,20 @@ def run_refresh(root, days, fetcher=None, scorer=None, now=None):
             print("REJECTED publication artifact data/sbengaged-events.json: "
                   + "; ".join(problems))
             return 1
+    # Render beside the published dashboard and replace it only after a
+    # successful render, so a renderer failure leaves the previous
+    # dashboard generation intact. The publication validator then
+    # rejects pairing that older generation with a newer snapshot and
+    # status, which is what stops a mismatched set being committed.
+    dashboard_path = root / "docs/dashboard.html"
+    render_path = root / "docs/dashboard.html.render-tmp"
     try:
         render(root, "freefood-radar",
                root / "portfolio_ui/original-dashboard-snapshot.html",
-               root / "docs/dashboard.html", mode="production")
+               render_path, mode="production")
+        os.replace(render_path, dashboard_path)
     except Exception as exc:
+        render_path.unlink(missing_ok=True)
         print(f"Render failed: {type(exc).__name__}: {exc}")
         return 1
     if succeeded:

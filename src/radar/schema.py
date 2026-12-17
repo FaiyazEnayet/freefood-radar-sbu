@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime
 import hashlib
+import json
 import math
 import re
 from copy import deepcopy
@@ -19,6 +20,107 @@ COUNT_STATES = {
 }
 LOCATION_VISIBILITY = {"public", "not_listed", "withheld_by_source"}
 HEX_64 = re.compile(r"^[0-9a-f]{64}$")
+
+# Bounded metadata-only refresh history carried in the status record. One
+# entry per attempt, newest last; at the daily refresh cadence the limit
+# keeps roughly six months of outcomes, which is the evidence base for
+# rolling-window change by weekday and guard false-alarm inspection.
+REFRESH_HISTORY_LIMIT = 180
+HISTORY_OUTCOMES = {"success", "not_modified", "suspect", "failed"}
+
+
+def _canonical_hash(value) -> str:
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, separators=(",", ":"),
+                   default=str).encode("utf8")).hexdigest()
+
+
+def accepted_snapshot_id(source_sha256, window_start, window_end, model_sha256):
+    """ID naming one accepted snapshot revision.
+
+    Derived from the source hash, the coverage window, and the model
+    recipe hash, so the same source scored by the same recipe over the
+    same window is the same revision, and any change to those inputs is
+    a different revision. Returns None when an input is missing, rather
+    than minting an ID from partial evidence.
+    """
+    if not all(isinstance(v, str) and v for v in
+               (source_sha256, window_start, window_end, model_sha256)):
+        return None
+    return _canonical_hash({
+        "schema_version": SCHEMA_VERSION,
+        "source_sha256": source_sha256,
+        "window_start": window_start,
+        "window_end": window_end,
+        "model_sha256": model_sha256,
+    })
+
+
+def snapshot_accepted_id(snapshot):
+    """The accepted revision ID of a snapshot, stored or derived.
+
+    Snapshots written before revision IDs existed carry every input the
+    ID is derived from (diagnostics source hash and window, lineage
+    model hash), so their identity migrates deterministically instead
+    of being invented.
+    """
+    if not isinstance(snapshot, dict):
+        return None
+    stored = snapshot.get("accepted_snapshot_id")
+    if isinstance(stored, str) and HEX_64.fullmatch(stored):
+        return stored
+    diagnostics = snapshot.get("diagnostics") or {}
+    lineage = snapshot.get("lineage") or {}
+    model = snapshot.get("model") or {}
+    return accepted_snapshot_id(
+        diagnostics.get("source_sha256"), diagnostics.get("window_start"),
+        diagnostics.get("window_end"),
+        lineage.get("model_sha256") or model.get("config_sha256"))
+
+
+def truncate_refresh_history(history):
+    """Deterministic retention: keep the newest entries, in order."""
+    if not isinstance(history, list):
+        return []
+    return history[-REFRESH_HISTORY_LIMIT:]
+
+
+def _validate_history_entry(entry, index, errors):
+    label = f"status.refresh_history[{index}]"
+    if not isinstance(entry, dict):
+        errors.append(f"{label} must be an object")
+        return
+    for key in ("refresh_attempt_id", "accepted_snapshot_id"):
+        value = entry.get(key)
+        if value is not None and (not isinstance(value, str)
+                                  or not HEX_64.fullmatch(value)):
+            errors.append(f"{label}.{key} must be a SHA-256 hex digest or null")
+    if not isinstance(entry.get("refresh_attempt_id"), str):
+        errors.append(f"{label}.refresh_attempt_id must be a SHA-256 hex digest")
+    _date(entry.get("attempted_at"), f"{label}.attempted_at", errors)
+    if entry.get("outcome") not in HISTORY_OUTCOMES:
+        errors.append(f"{label}.outcome is not recognized")
+    if entry.get("state") not in STATUS_STATES:
+        errors.append(f"{label}.state is not recognized")
+    if entry.get("count_change") is not None and \
+            entry.get("count_change") not in COUNT_STATES:
+        errors.append(f"{label}.count_change is not recognized")
+    for key in ("selected_events", "previous_selected_events"):
+        _nonnegative_int(entry.get(key), f"{label}.{key}", errors, nullable=True)
+    source = entry.get("source_sha256")
+    if source is not None and (not isinstance(source, str)
+                               or not HEX_64.fullmatch(source)):
+        errors.append(f"{label}.source_sha256 must be a SHA-256 hex digest or null")
+    reasons = entry.get("rejection_reasons")
+    if not isinstance(reasons, list) or \
+            any(not isinstance(r, str) for r in reasons):
+        errors.append(f"{label}.rejection_reasons must be an array of strings")
+    # An accepted attempt observed a count by construction; a suspect hold
+    # observed one too. Only failures may leave the count unobserved.
+    if entry.get("outcome") in ("success", "not_modified", "suspect") and \
+            entry.get("selected_events") is None:
+        errors.append(f"{label}.selected_events must be observed for "
+                      f"a {entry.get('outcome')} outcome")
 
 
 def _date(value, label, errors, *, nullable=False):
@@ -188,6 +290,21 @@ def _validate_snapshot_v2(snapshot):
             errors.append("lineage.source_sha256 must match diagnostics.source_sha256")
         if isinstance(model, dict) and model.get("config_sha256") is not None and lineage.get("model_sha256") != model.get("config_sha256"):
             errors.append("lineage.model_sha256 must match model.config_sha256")
+    stored_id = snapshot.get("accepted_snapshot_id")
+    if stored_id is not None:
+        if not isinstance(stored_id, str) or not HEX_64.fullmatch(stored_id):
+            errors.append("snapshot.accepted_snapshot_id must be a SHA-256 hex digest")
+        elif isinstance(diagnostics, dict) and isinstance(lineage, dict):
+            derived = accepted_snapshot_id(
+                diagnostics.get("source_sha256"), diagnostics.get("window_start"),
+                diagnostics.get("window_end"), lineage.get("model_sha256"))
+            if derived is not None and stored_id != derived:
+                errors.append("snapshot.accepted_snapshot_id does not match the "
+                              "source, window, and model recipe it names")
+    attempt_id = snapshot.get("refresh_attempt_id")
+    if attempt_id is not None and (not isinstance(attempt_id, str)
+                                   or not HEX_64.fullmatch(attempt_id)):
+        errors.append("snapshot.refresh_attempt_id must be a SHA-256 hex digest")
     events = snapshot.get("events")
     if not isinstance(events, list):
         errors.append("snapshot.events must be an array")
@@ -258,4 +375,43 @@ def _validate_status_v2(status, *, previous_last_success=None):
             lineage_hash = status["lineage"].get("model_sha256")
             if status.get("model_sha256") is not None and lineage_hash != status.get("model_sha256"):
                 errors.append("status.model_sha256 must match status.lineage.model_sha256")
+    # Revision identity and the three distinct counts. Absent fields are
+    # the pre-P5 legacy record and migrate on the next refresh; present
+    # fields must be well formed.
+    for key in ("refresh_attempt_id", "accepted_snapshot_id"):
+        value = status.get(key)
+        if value is not None and (not isinstance(value, str)
+                                  or not HEX_64.fullmatch(value)):
+            errors.append(f"status.{key} must be a SHA-256 hex digest or null")
+    for key in ("selected_at_last_success", "selected_in_last_attempt"):
+        if key in status:
+            _nonnegative_int(status.get(key), f"status.{key}", errors, nullable=True)
+    if "refresh_history" in status:
+        history = status.get("refresh_history")
+        if not isinstance(history, list):
+            errors.append("status.refresh_history must be an array")
+        else:
+            if len(history) > REFRESH_HISTORY_LIMIT:
+                errors.append("status.refresh_history exceeds the retention "
+                              f"limit of {REFRESH_HISTORY_LIMIT} entries")
+            for index, entry in enumerate(history):
+                _validate_history_entry(entry, index, errors)
+    if "publication" in status and status.get("publication") is not None:
+        publication = status["publication"]
+        if not isinstance(publication, dict):
+            errors.append("status.publication must be an object or null")
+        else:
+            for key in ("refresh_attempt_id", "accepted_snapshot_id",
+                        "snapshot_sha256"):
+                value = publication.get(key)
+                if value is not None and (not isinstance(value, str)
+                                          or not HEX_64.fullmatch(value)):
+                    errors.append(f"status.publication.{key} must be a SHA-256 "
+                                  "hex digest or null")
+            if publication.get("refresh_attempt_id") != status.get("refresh_attempt_id"):
+                errors.append("status.publication.refresh_attempt_id must match "
+                              "status.refresh_attempt_id")
+            if publication.get("accepted_snapshot_id") != status.get("accepted_snapshot_id"):
+                errors.append("status.publication.accepted_snapshot_id must match "
+                              "status.accepted_snapshot_id")
     return errors
