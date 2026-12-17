@@ -1,6 +1,6 @@
 """P11: versioned JSON contracts shared by refresh and dashboard consumers."""
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import sys
@@ -192,3 +192,55 @@ def test_stage3_freefood_radar_11_failed_and_stale_statuses_round_trip(tmp_path,
     status = json.loads((tmp_path / "data/sbengaged-status.json").read_text())
     assert status["state"] == ("stale" if has_previous else "failed")
     assert validate_status(json.loads(json.dumps(status))) == []
+
+
+def test_shrink_after_not_modified_records_pending_and_confirms(tmp_path):
+    """Regression: a 304 advances the status last-good time past the
+    snapshot's fetched_at. The next refresh, if it observes a severe
+    shrink, must still persist the suspect status (carrying the newer
+    last-good time forward) so a second identical observation can
+    confirm it, instead of the monotonic check rejecting the health
+    record and deadlocking every later refresh."""
+    published(tmp_path)
+    not_modified_at = NOW + timedelta(hours=22)
+    assert refresh(tmp_path, now=not_modified_at,
+                   fetcher=lambda previous=None: (None, {"not_modified": True}),
+                   scorer=SCORER)
+    status = json.loads((tmp_path / "data/sbengaged-status.json").read_text())
+    assert status["last_successful_fetch_at"] == not_modified_at.isoformat()
+
+    shrunk = fixture("sbengaged_shrunk.ics")
+    assert not refresh(tmp_path, now=NOW + timedelta(days=1),
+                       fetcher=lambda: (shrunk, {}), scorer=SCORER)
+    status = json.loads((tmp_path / "data/sbengaged-status.json").read_text())
+    assert status["count_change"] == "severe_shrink_suspect"
+    assert status["pending_count_change"]["state"] == "severe_shrink_suspect"
+    assert status["last_successful_fetch_at"] == not_modified_at.isoformat()
+    assert validate_status(status) == []
+
+    assert refresh(tmp_path, now=NOW + timedelta(days=1, hours=1),
+                   fetcher=lambda: (shrunk, {}), scorer=SCORER)
+    status = json.loads((tmp_path / "data/sbengaged-status.json").read_text())
+    assert status["count_change"] == "severe_shrink_confirmed"
+    assert status["pending_count_change"] is None
+    assert validate_status(status) == []
+
+
+def test_fetch_failure_after_not_modified_writes_stale_status(tmp_path):
+    """Same last-good seeding on the plain failure path: after a 304,
+    a failed fetch writes a stale status instead of raising."""
+    published(tmp_path)
+    not_modified_at = NOW + timedelta(hours=22)
+    assert refresh(tmp_path, now=not_modified_at,
+                   fetcher=lambda previous=None: (None, {"not_modified": True}),
+                   scorer=SCORER)
+
+    def fail():
+        raise RuntimeError("fixture failure")
+
+    assert not refresh(tmp_path, now=NOW + timedelta(days=1),
+                       fetcher=fail, scorer=SCORER)
+    status = json.loads((tmp_path / "data/sbengaged-status.json").read_text())
+    assert status["state"] == "stale"
+    assert status["last_successful_fetch_at"] == not_modified_at.isoformat()
+    assert validate_status(status) == []

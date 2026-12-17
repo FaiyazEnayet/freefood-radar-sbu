@@ -530,6 +530,31 @@ def _previous_source_http(previous) -> dict:
     return http
 
 
+def _previous_last_good(previous, previous_status):
+    """Latest time the source was confirmed good, from either record.
+
+    A not-modified response advances the status record's
+    last_successful_fetch_at without rewriting the snapshot, so after a
+    304 the status time is newer than the snapshot's fetched_at. A
+    later failed or suspect refresh must carry that newer time
+    forward: seeding it from the snapshot alone moves the last-good
+    time backwards, the monotonic check in validate_status rejects
+    the health record, and the pending suspect observation is never
+    persisted, so it can never be confirmed.
+    """
+    candidates = []
+    for value in ((previous_status or {}).get("last_successful_fetch_at"),
+                  (previous or {}).get("fetched_at")):
+        if isinstance(value, str) and value:
+            try:
+                candidates.append((datetime.fromisoformat(value), value))
+            except ValueError:
+                continue
+    if not candidates:
+        return None
+    return max(candidates)[1]
+
+
 def _previous_model_hash(previous):
     lineage = (previous or {}).get("lineage") or {}
     if lineage.get("model_sha256"):
@@ -786,7 +811,7 @@ def refresh(root: Path, days: int = 14, now=None, fetcher=fetch_calendar, scorer
     # Status etag / last_modified always describe the snapshot on disk
     # (the last good one), never a suspect or failed fetch.
     status = dict(schema_version=SCHEMA_VERSION, last_attempt_at=now.isoformat(), success=False,
-                  last_successful_fetch_at=previous.get("fetched_at") if previous else None,
+                  last_successful_fetch_at=_previous_last_good(previous, previous_status),
                   count_change=None, previous_selected_events=previous_count,
                   selected_events=None,
                   pending_count_change=previous_status.get("pending_count_change"),
