@@ -23,10 +23,20 @@ Checks, all offline and read-only:
 - The status and the snapshot agree: a fresh or stale status needs
   the snapshot it describes, and a status model hash must match the
   snapshot lineage model hash.
+- Revision links agree across the generation: the status accepted
+  snapshot ID matches the snapshot revision it names, the status
+  publication checksum matches the snapshot file, the selected count
+  at last success matches the snapshot, and the bounded refresh
+  history satisfies its schema. Artifacts from before revision IDs
+  existed carry none of these fields and stay valid until the next
+  refresh regenerates them; a half-migrated generation, where some
+  artifacts name a revision and others do not, is divergent.
 - docs/dashboard.html exists, carries a production-mode evidence
   payload with no seeded records, and names the same snapshot the
   JSON files name: same fetch time, same event IDs, and the same
   SHA-256 for the snapshot and status files it lists as provenance.
+  Its publication manifest must pair the same status and snapshot
+  revision, by ID and checksum, as the JSON files beside it.
 
 Source-file hashes in the dashboard provenance are deliberately not
 checked here: editing source code must not invalidate an already
@@ -44,7 +54,11 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "portfolio_ui"))
 
-from radar.schema import validate_snapshot, validate_status  # noqa: E402
+from radar.schema import (  # noqa: E402
+    snapshot_accepted_id,
+    validate_snapshot,
+    validate_status,
+)
 from radar.scrapers.sbengaged import FEED_URL  # noqa: E402
 from renderer import validate_publication_snapshot  # noqa: E402
 
@@ -128,6 +142,32 @@ def validate(root):
         if status_model is not None and isinstance(lineage, dict):
             if lineage.get("model_sha256") != status_model:
                 problems.append("refresh status: model_sha256 does not match snapshot lineage.model_sha256")
+    # Revision-consistency links. Each check fires only when the newer
+    # field is present, so the committed pre-revision generation stays
+    # valid; mixing generations trips at least one of them.
+    if status is not None:
+        publication = status.get("publication") or {}
+        if snapshot is not None:
+            accepted = snapshot_accepted_id(snapshot)
+            if status.get("accepted_snapshot_id") is not None and \
+                    status.get("accepted_snapshot_id") != accepted:
+                problems.append("refresh status: accepted_snapshot_id does not "
+                                "match the publication snapshot revision")
+            if publication.get("snapshot_sha256") is not None and \
+                    snapshot_path.exists() and \
+                    publication["snapshot_sha256"] != _sha256(snapshot_path):
+                problems.append("refresh status: publication snapshot_sha256 "
+                                "checksum does not match the snapshot file")
+            selected = (snapshot.get("diagnostics") or {}).get("selected_events") \
+                if isinstance(snapshot, dict) else None
+            if status.get("selected_at_last_success") is not None and \
+                    selected is not None and \
+                    status["selected_at_last_success"] != selected:
+                problems.append("refresh status: selected_at_last_success does "
+                                "not match the publication snapshot")
+        elif status.get("accepted_snapshot_id") is not None:
+            problems.append("refresh status: accepted_snapshot_id names a "
+                            "snapshot that does not exist")
 
     if not dashboard_path.exists():
         problems.append("missing rendered dashboard docs/dashboard.html")
@@ -140,6 +180,34 @@ def validate(root):
         if evidence.get("production_mode") is not True:
             problems.append("rendered dashboard is not a production-mode artifact")
         provenance = evidence.get("provenance") or {}
+        manifest = evidence.get("publication_manifest")
+        status_attempt = (status or {}).get("refresh_attempt_id")
+        if status_attempt is not None and not isinstance(manifest, dict):
+            problems.append("rendered dashboard carries no publication manifest "
+                            "for the current status revision")
+        if isinstance(manifest, dict):
+            if manifest.get("refresh_attempt_id") != status_attempt:
+                problems.append("rendered dashboard publication manifest "
+                                "refresh_attempt_id does not match the refresh status")
+            accepted = snapshot_accepted_id(snapshot) if snapshot is not None \
+                else (status or {}).get("accepted_snapshot_id")
+            if manifest.get("accepted_snapshot_id") != accepted:
+                problems.append("rendered dashboard publication manifest "
+                                "accepted_snapshot_id does not match the "
+                                "publication snapshot revision")
+            for key, path in (("snapshot", snapshot_path), ("status", status_path)):
+                artifact = manifest.get(key)
+                if isinstance(artifact, dict) and artifact.get("sha256") is not None:
+                    if not path.exists() or artifact["sha256"] != _sha256(path):
+                        problems.append(
+                            f"rendered dashboard publication manifest {key} "
+                            "sha256 checksum does not match the file")
+            counts = manifest.get("counts") or {}
+            for key in ("selected_at_last_success", "selected_in_last_attempt"):
+                if status is not None and key in status and \
+                        counts.get(key) != status.get(key):
+                    problems.append(f"rendered dashboard publication manifest "
+                                    f"counts.{key} does not match the refresh status")
         if snapshot is None:
             if evidence.get("no_snapshot") is not True:
                 problems.append("rendered dashboard names no snapshot but no status-only state is marked")

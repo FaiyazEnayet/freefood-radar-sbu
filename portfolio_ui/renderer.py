@@ -101,7 +101,46 @@ def extract(raw,repo):
   d['formula_data'].pop('cse214',None);d['formula_order']=[k for k in d['formula_order'] if k!='cse214']
  return d,soup
 def jsonfile(root,p):return json.loads((root/p).read_text(encoding='utf8'))
-def enrich(d,soup,root,mode='production'):
+def _sbengaged_counts(payload,status,now=None):
+ """Three distinct counts for downstream display, never conflated.
+
+ selected_at_last_success and selected_in_last_attempt come from the
+ status revision being rendered (the attempt count is null when the
+ attempt never observed one); active_right_now is derived from the
+ snapshot events at render time and is neither of the status counts."""
+ now=now or datetime.datetime.now(datetime.timezone.utc)
+ active=0
+ for e in (payload or {}).get('events',[]):
+  end=e.get('ends_at') or e.get('starts_at')
+  try:when=datetime.datetime.fromisoformat(str(end).replace('Z','+00:00'))
+  except ValueError:continue
+  if when.tzinfo is None:when=when.replace(tzinfo=datetime.timezone.utc)
+  if when>now:active+=1
+ last_success=status.get('selected_at_last_success')
+ if last_success is None and payload is not None:
+  last_success=(payload.get('diagnostics') or {}).get('selected_events',len(payload.get('events',[])))
+ last_attempt=status.get('selected_in_last_attempt',status.get('selected_events'))
+ return dict(selected_at_last_success=last_success,selected_in_last_attempt=last_attempt,active_right_now_derived_from_snapshot=active)
+def _publication_manifest(root,payload,status,counts):
+ """Pair the status, snapshot, and this renderer output by revision.
+
+ The manifest embedded in the rendered evidence names both artifact
+ files with their SHA-256 checksums and the linked attempt and
+ accepted-snapshot IDs, so the publication validator can reject a
+ dashboard rendered from a different generation than the JSON files
+ it is committed beside. A status naming a different accepted
+ snapshot than the snapshot on disk refuses to render at all."""
+ sys.path.insert(0,str(HERE.parent/'src'))
+ from radar.schema import snapshot_accepted_id
+ snapshot_id=snapshot_accepted_id(payload) if payload is not None else None
+ status_id=status.get('accepted_snapshot_id')
+ if payload is not None and status_id is not None and status_id!=snapshot_id:
+  raise ValueError('Refusing to render the production dashboard: status accepted_snapshot_id %s does not match snapshot accepted_snapshot_id %s'%(status_id,snapshot_id))
+ def artifact(path):
+  p=Path(root)/path
+  return dict(path=path,sha256=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None)
+ return dict(accepted_snapshot_id=snapshot_id if payload is not None else status_id,refresh_attempt_id=status.get('refresh_attempt_id'),snapshot=artifact('data/sbengaged-events.json') if payload is not None else None,status=artifact('data/sbengaged-status.json'),counts=counts)
+def enrich(d,soup,root,mode='production',now=None):
  repo=d['repo'];c=copy.deepcopy(CONFIGS[repo]);d['design']=c;d['metrics']=[]
  if repo=='neural-cppi':
   # The committed HTML and the original generator use different table treatments.
@@ -175,12 +214,16 @@ def enrich(d,soup,root,mode='production'):
   if payload is None:
    d['no_snapshot']=True
    d['sbengaged_status']=_production_status(root)
+   d['sbengaged_counts']=_sbengaged_counts(None,d['sbengaged_status'],now)
+   d['publication_manifest']=_publication_manifest(root,None,d['sbengaged_status'],d['sbengaged_counts'])
    d['figures']=[]
   else:
    problems=validate_publication_snapshot(payload)
    if problems:raise ValueError('Refusing to render the production dashboard: '+'; '.join(problems))
    d['sbengaged']=payload
    d['sbengaged_status']=_production_status(root)
+   d['sbengaged_counts']=_sbengaged_counts(payload,d['sbengaged_status'],now)
+   d['publication_manifest']=_publication_manifest(root,payload,d['sbengaged_status'],d['sbengaged_counts'])
    c['classification']='Public SB Engaged source snapshot; separate historical labeled-text model evaluation'
    c['brief']='SB Engaged public calendar / food predictions'
    c['limits']=['Public calendar coverage only; private events and withheld locations are unavailable.', 'Event facts come from SB Engaged; food probabilities are model estimates and food availability is unverified.', 'Historical classifier evaluation does not establish accuracy or calibration on the live public feed.', 'The HTML is a dated offline snapshot. Refresh occurs through the supplied daily workflow or manual refresh script, not in the browser.', 'On refresh failure the last successful public snapshot is retained with an explicit error status. No demonstration events replace real source data.']

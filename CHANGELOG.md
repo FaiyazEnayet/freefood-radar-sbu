@@ -3,6 +3,50 @@
 ## Unreleased
 
 ### Added
+- P5: status-driven, revision-consistent publication and historical
+  refresh evidence (`src/radar/live.py`, `src/radar/schema.py`,
+  `portfolio_ui/renderer.py`, `scripts/refresh_sbengaged.py`,
+  `scripts/validate_publication.py`, `SBENGAGED-INTEGRATION.md`,
+  `tests/test_stage3_freefood_radar_5.py`):
+  - Every refresh attempt carries a `refresh_attempt_id` chained to
+    the attempt before it, and every accepted snapshot carries an
+    `accepted_snapshot_id` derived from its source hash, coverage
+    window, and model recipe. The status pairs both IDs with the
+    snapshot file checksum, and the rendered dashboard embeds a
+    publication manifest naming the same IDs and the checksums of
+    both JSON files. Snapshot and success status publish as one
+    revision: both are built and validated before either file is
+    replaced, and a status-write failure rolls the snapshot back, so
+    a mismatched success revision is never published.
+  - Counts are three distinct fields for downstream display, with no
+    dashboard design change: `selected_at_last_success`,
+    `selected_in_last_attempt` (null when the attempt never observed
+    a count), and `active_right_now_derived_from_snapshot` computed
+    at render time. Header fields source from the status revision
+    being rendered, and the renderer refuses a status naming a
+    different accepted snapshot than the one on disk.
+  - Each attempt appends one bounded, metadata-only entry to the
+    `refresh_history` carried in the status file (newest 180 kept,
+    deterministic truncation, legacy records migrate without
+    backfilled observations): timestamp, outcome, observed counts,
+    source hash, state, rejection reasons, and accepted snapshot ID.
+    `summarize_refresh_history` reports rolling-window count changes
+    by weekday and guard false alarms from recorded history only and
+    proposes no adaptive threshold until at least 30 attempts are
+    recorded; the committed history starts accumulating with the
+    next refresh, so no threshold change is proposed here.
+  - The publication validator, already run before generated
+    artifacts are committed and in CI, now checks the revision links
+    and checksums across status, snapshot, and dashboard and rejects
+    divergent generations, including half-migrated ones. The
+    committed pre-revision artifacts stay valid until the next
+    refresh regenerates them.
+  - Failure injection covers fetch, parse, scorer, snapshot write,
+    status write, and renderer: the snapshot stays byte-identical on
+    suspect and failure, cancelled listings are not reanimated, and
+    a renderer failure leaves the previous dashboard generation for
+    the validator gate to reject. New tests: 24 cases. Full suite:
+    295 tests passing.
 - P4: reproducible comparative research harness and cost-aware
   ranking ablations (`src/radar/experiments.py`,
   `scripts/run_experiments.py`, `docs/EXPERIMENTS.md`,

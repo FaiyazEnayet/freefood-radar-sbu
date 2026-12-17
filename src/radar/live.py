@@ -1,6 +1,7 @@
 """Refresh a public-source snapshot; never replace a failed fetch with demo data."""
 from __future__ import annotations
 
+from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import inspect
@@ -11,7 +12,15 @@ import sys
 
 from .deltas import compute_event_delta
 from .scrapers.sbengaged import FEED_URL, LISTING_URL, fetch_calendar, parse_calendar
-from .schema import SCHEMA_VERSION, validate_snapshot, validate_status
+from .schema import (
+    REFRESH_HISTORY_LIMIT,
+    SCHEMA_VERSION,
+    accepted_snapshot_id,
+    snapshot_accepted_id,
+    truncate_refresh_history,
+    validate_snapshot,
+    validate_status,
+)
 
 # A count drop is "severe" only against a snapshot with enough events for
 # the ratio to mean something; below that, small absolute changes dominate.
@@ -413,11 +422,20 @@ def _lineage(source_sha256, source_etag, source_last_modified, model_sha256) -> 
                 source_last_modified=source_last_modified, model_sha256=model_sha256)
 
 
-def atomic_json(path: Path, value):
+def _json_bytes(value) -> bytes:
+    """The exact bytes atomic_json writes, so checksums name the file."""
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf8")
+
+
+def atomic_bytes(path: Path, data: bytes):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + ".tmp")
-    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    temp.write_bytes(data)
     os.replace(temp, path)
+
+
+def atomic_json(path: Path, value):
+    atomic_bytes(path, _json_bytes(value))
 
 
 def score_snapshot(events: list[dict], root: Path, use_cache: bool = True,
@@ -588,6 +606,144 @@ def _call_fetcher(fetcher, previous_http) -> tuple[bool, object]:
     return False, fetcher()
 
 
+def _refresh_attempt_id(attempted_at: str, previous_attempt_id,
+                        previous_accepted_id) -> str:
+    """ID naming one refresh attempt, chained to the attempt before it.
+
+    Deterministic given the recorded state, so replaying the same
+    sequence of attempts from the same starting record reproduces the
+    same IDs, while two attempts at the same timestamp still differ
+    because the chain has moved.
+    """
+    return _canonical_hash({
+        "schema_version": SCHEMA_VERSION,
+        "attempted_at": attempted_at,
+        "previous_refresh_attempt_id": previous_attempt_id,
+        "previous_accepted_snapshot_id": previous_accepted_id,
+    })
+
+
+def _previous_attempt_id(previous_status: dict, previous_history: list):
+    if previous_status.get("refresh_attempt_id"):
+        return previous_status["refresh_attempt_id"]
+    if previous_history:
+        return previous_history[-1].get("refresh_attempt_id")
+    return None
+
+
+def _finalize_status(status: dict, previous_history: list, outcome: str,
+                     source_sha256, rejection_reasons: list,
+                     snapshot_path: Path, snapshot_sha256=None) -> dict:
+    """Attach the publication link and history entry to a status record.
+
+    The publication block pairs this status revision with the snapshot
+    revision it describes: both IDs plus the snapshot file checksum.
+    The history entry is metadata only; values the attempt never
+    observed (a count or source hash from a failed fetch) stay null
+    instead of being filled in from the last good snapshot.
+    """
+    if snapshot_sha256 is None and snapshot_path.exists():
+        snapshot_sha256 = hashlib.sha256(snapshot_path.read_bytes()).hexdigest()
+    status["publication"] = dict(
+        snapshot_path="data/sbengaged-events.json",
+        snapshot_sha256=snapshot_sha256,
+        accepted_snapshot_id=status.get("accepted_snapshot_id"),
+        refresh_attempt_id=status.get("refresh_attempt_id"))
+    entry = dict(
+        refresh_attempt_id=status.get("refresh_attempt_id"),
+        attempted_at=status.get("last_attempt_at"),
+        outcome=outcome,
+        state=status.get("state"),
+        count_change=status.get("count_change"),
+        selected_events=status.get("selected_in_last_attempt"),
+        previous_selected_events=status.get("previous_selected_events"),
+        source_sha256=source_sha256,
+        rejection_reasons=list(rejection_reasons),
+        accepted_snapshot_id=status.get("accepted_snapshot_id"))
+    status["refresh_history"] = truncate_refresh_history(
+        [*previous_history, entry])
+    return status
+
+
+def _write_finalized_status(status_path, status, previous_status,
+                            previous_history, outcome, source_sha256,
+                            rejection_reasons, snapshot_path):
+    _finalize_status(status, previous_history, outcome, source_sha256,
+                     rejection_reasons, snapshot_path)
+    _write_status(status_path, status, previous_status)
+
+
+# Recorded attempts needed before an adaptive guard threshold could even
+# be discussed. Below this, the summary reports the evidence and
+# proposes nothing.
+HISTORY_EVIDENCE_MINIMUM = 30
+
+
+def summarize_refresh_history(history: list) -> dict:
+    """Summarize recorded refresh outcomes; propose nothing unsupported.
+
+    Rolling-window change is measured only between consecutive accepted
+    snapshots in the recorded history, grouped by the weekday of the
+    later attempt. A suspect hold counts as confirmed when a later
+    accepted attempt carries the confirmed transition, and as
+    unconfirmed when the next accepted refresh simply moved on, which
+    is the guard false-alarm signal. No observation is synthesized:
+    failed attempts with no observed count contribute no delta, and an
+    adaptive threshold is never proposed from this summary alone.
+    """
+    entries = [e for e in (history or []) if isinstance(e, dict)]
+    outcomes = {name: 0 for name in ("success", "not_modified", "suspect", "failed")}
+    for entry in entries:
+        if entry.get("outcome") in outcomes:
+            outcomes[entry["outcome"]] += 1
+    by_weekday: dict = {}
+    accepted = [e for e in entries
+                if e.get("outcome") in ("success", "not_modified")
+                and isinstance(e.get("selected_events"), int)]
+    for earlier, later in zip(accepted, accepted[1:]):
+        try:
+            weekday = datetime.fromisoformat(
+                later["attempted_at"].replace("Z", "+00:00")).strftime("%A")
+        except (KeyError, ValueError, AttributeError):
+            continue
+        bucket = by_weekday.setdefault(
+            weekday, {"accepted_transitions": 0, "total_selected_change": 0})
+        bucket["accepted_transitions"] += 1
+        bucket["total_selected_change"] += (
+            later["selected_events"] - earlier["selected_events"])
+    for bucket in by_weekday.values():
+        bucket["mean_selected_change"] = (
+            bucket["total_selected_change"] / bucket["accepted_transitions"])
+    suspect_holds = confirmed = unconfirmed = 0
+    for index, entry in enumerate(entries):
+        if entry.get("outcome") != "suspect":
+            continue
+        suspect_holds += 1
+        following = [e for e in entries[index + 1:]
+                     if e.get("outcome") in ("success", "not_modified")]
+        if following and str(following[0].get("count_change") or "").endswith(
+                "_confirmed"):
+            confirmed += 1
+        elif following:
+            unconfirmed += 1
+    if len(entries) < HISTORY_EVIDENCE_MINIMUM:
+        basis = (f"insufficient recorded history: {len(entries)} recorded "
+                 f"attempts, {HISTORY_EVIDENCE_MINIMUM} needed before an "
+                 "adaptive threshold can be assessed")
+    else:
+        basis = (f"{len(entries)} recorded attempts summarized; any threshold "
+                 "change still requires owner review of this evidence")
+    return dict(
+        recorded_attempts=len(entries),
+        outcomes=outcomes,
+        rolling_window_change_by_weekday=by_weekday,
+        guard=dict(suspect_holds=suspect_holds, confirmed=confirmed,
+                   unconfirmed=unconfirmed),
+        history_retention_limit=REFRESH_HISTORY_LIMIT,
+        adaptive_threshold_proposal=None,
+        adaptive_threshold_basis=basis)
+
+
 def refresh(root: Path, days: int = 14, now=None, fetcher=fetch_calendar, scorer=score_snapshot) -> bool:
     root = Path(root)
     now = now or datetime.now(timezone.utc)
@@ -605,11 +761,25 @@ def refresh(root: Path, days: int = 14, now=None, fetcher=fetch_calendar, scorer
         problems = validate_snapshot(previous)
         if problems:
             raise ValueError("Invalid previous public snapshot: " + "; ".join(problems))
+    # Schema migration: a pre-P5 status has no history or revision IDs,
+    # and an over-long history truncates deterministically to the newest
+    # entries before validation. Nothing is backfilled: attempts that
+    # were never recorded stay unrecorded.
+    previous_history = truncate_refresh_history(
+        previous_status.get("refresh_history"))
     if status_path.exists():
-        problems = validate_status(previous_status)
+        migrated = dict(previous_status)
+        if "refresh_history" in migrated:
+            migrated["refresh_history"] = previous_history
+        problems = validate_status(migrated)
         if problems:
             raise ValueError("Invalid previous refresh status: " + "; ".join(problems))
     previous_count = _previous_selected(previous)
+    previous_accepted_id = snapshot_accepted_id(previous)
+    attempt_id = _refresh_attempt_id(
+        now.isoformat(), _previous_attempt_id(previous_status, previous_history),
+        previous_accepted_id)
+    observed_source_sha256 = None
     previous_http = _previous_source_http(previous)
     previous_lineage = dict((previous or {}).get("lineage") or {})
     previous_lineage["schema_version"] = SCHEMA_VERSION
@@ -624,7 +794,12 @@ def refresh(root: Path, days: int = 14, now=None, fetcher=fetch_calendar, scorer
                   not_modified=False, conditional_request=False,
                   etag=previous_http.get("etag"), last_modified=previous_http.get("last_modified"),
                   attempts=None, lineage=previous_lineage,
-                  model_sha256=_previous_model_hash(previous))
+                  model_sha256=_previous_model_hash(previous),
+                  refresh_attempt_id=attempt_id,
+                  accepted_snapshot_id=previous_accepted_id,
+                  selected_at_last_success=previous_count,
+                  selected_in_last_attempt=None,
+                  refresh_history=previous_history)
     try:
         accepted_previous, fetched = _call_fetcher(fetcher, previous_http)
         raw, http = fetched
@@ -641,11 +816,15 @@ def refresh(root: Path, days: int = 14, now=None, fetcher=fetch_calendar, scorer
             if previous is None:
                 status.update(success=False, state="failed", not_modified=True,
                               error="Not-modified response with no previous snapshot to preserve")
-                _write_status(status_path, status, previous_status)
+                _write_finalized_status(
+                    status_path, status, previous_status, previous_history,
+                    "failed", None, [status["error"]], snapshot_path)
                 return False
             status.update(success=True, state="fresh", not_modified=True,
                           last_successful_fetch_at=now.isoformat(),
-                          selected_events=previous_count, count_change="not_modified",
+                          selected_events=previous_count,
+                          selected_in_last_attempt=previous_count,
+                          count_change="not_modified",
                           pending_count_change=None, error=None,
                           etag=http.get("etag") or previous_http.get("etag"),
                           last_modified=http.get("last_modified") or previous_http.get("last_modified"),
@@ -655,11 +834,17 @@ def refresh(root: Path, days: int = 14, now=None, fetcher=fetch_calendar, scorer
                               http.get("last_modified") or previous_http.get("last_modified"),
                               _previous_model_hash(previous)),
                           model_sha256=_previous_model_hash(previous))
-            _write_status(status_path, status, previous_status)
+            _write_finalized_status(
+                status_path, status, previous_status, previous_history,
+                "not_modified",
+                (previous.get("diagnostics") or {}).get("source_sha256"),
+                [], snapshot_path)
             return True
         events, diagnostics = parse_calendar(raw, now, days)
         diagnostics["schema_version"] = SCHEMA_VERSION
+        observed_source_sha256 = diagnostics["source_sha256"]
         status["selected_events"] = diagnostics["selected_events"]
+        status["selected_in_last_attempt"] = diagnostics["selected_events"]
         state, suspect = _count_change(previous_count, diagnostics)
         if suspect:
             pending = dict(state=state, selected_events=diagnostics["selected_events"],
@@ -682,7 +867,9 @@ def refresh(root: Path, days: int = 14, now=None, fetcher=fetch_calendar, scorer
                     count_change=state, pending_count_change=pending,
                     state="stale" if previous is not None else "failed",
                     error=error)
-                _write_status(status_path, status, previous_status)
+                _write_finalized_status(
+                    status_path, status, previous_status, previous_history,
+                    "suspect", observed_source_sha256, [error], snapshot_path)
                 return False
         model = scorer(events, root)
         model = dict(model)
@@ -710,28 +897,63 @@ def refresh(root: Path, days: int = 14, now=None, fetcher=fetch_calendar, scorer
                        "event_delta": event_delta}
         lineage = _lineage(diagnostics["source_sha256"], http.get("etag"),
                            http.get("last_modified"), model_hash)
+        new_accepted_id = accepted_snapshot_id(
+            diagnostics["source_sha256"], diagnostics["window_start"],
+            diagnostics["window_end"], model_hash)
         payload = dict(schema_version=SCHEMA_VERSION, classification="public_source_snapshot",
                        fetched_at=now.isoformat(),
+                       accepted_snapshot_id=new_accepted_id,
+                       refresh_attempt_id=attempt_id,
                        source={"name": "SB Engaged public calendar", "url": FEED_URL, "listing_url": LISTING_URL, **http},
                        coverage="Public calendar only; private events and withheld locations are unavailable",
                        model=model, diagnostics=diagnostics, events=events, lineage=lineage)
         problems = validate_snapshot(payload)
         if problems:
             raise ValueError("Invalid public snapshot: " + "; ".join(problems))
-        status.update(success=True, state="fresh", last_successful_fetch_at=now.isoformat(), error=None,
-                      count_change=state, pending_count_change=None,
-                      etag=http.get("etag"), last_modified=http.get("last_modified"),
-                      lineage=lineage, model_sha256=model_hash)
-        problems = validate_status(status, previous_last_success=previous_status.get(
+        # Publish the snapshot and its success status as one revision:
+        # both records are fully built and validated, with linked IDs
+        # and the snapshot checksum, before either file is replaced. If
+        # the status write fails after the snapshot lands, the snapshot
+        # rolls back to the previous revision so a success status can
+        # never describe a snapshot that is not on disk, or the reverse.
+        success_status = deepcopy(status)
+        success_status.update(
+            success=True, state="fresh", last_successful_fetch_at=now.isoformat(),
+            error=None, count_change=state, pending_count_change=None,
+            etag=http.get("etag"), last_modified=http.get("last_modified"),
+            lineage=lineage, model_sha256=model_hash,
+            accepted_snapshot_id=new_accepted_id,
+            selected_at_last_success=diagnostics["selected_events"],
+            selected_in_last_attempt=diagnostics["selected_events"])
+        _finalize_status(success_status, previous_history, "success",
+                         observed_source_sha256, [], snapshot_path,
+                         snapshot_sha256=hashlib.sha256(
+                             _json_bytes(payload)).hexdigest())
+        problems = validate_status(success_status, previous_last_success=previous_status.get(
             "last_successful_fetch_at"))
         if problems:
             raise ValueError("Invalid refresh status: " + "; ".join(problems))
+        previous_snapshot_bytes = (snapshot_path.read_bytes()
+                                   if snapshot_path.exists() else None)
         atomic_json(snapshot_path, payload)
+        try:
+            _write_status(status_path, success_status, previous_status)
+        except Exception:
+            if previous_snapshot_bytes is None:
+                snapshot_path.unlink(missing_ok=True)
+            else:
+                atomic_bytes(snapshot_path, previous_snapshot_bytes)
+            raise
+        return True
     except Exception as exc:
         # Deliberately keep the last good source data, with explicit failed status.
         status["error"] = f"{type(exc).__name__}: {exc}"
         status["state"] = "stale" if previous is not None else "failed"
-    _write_status(status_path, status, previous_status)
+        status["success"] = False
+    _write_finalized_status(status_path, status, previous_status,
+                            previous_history, "failed",
+                            observed_source_sha256, [status["error"]],
+                            snapshot_path)
     return status["success"]
 
 
