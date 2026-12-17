@@ -190,6 +190,19 @@
     public snapshot.
 
 ### Fixed
+- Refresh deadlock after a not-modified response
+  (`src/radar/live.py`, `tests/test_stage3_freefood_radar_11.py`): a
+  304 advances the status record's last-good time without rewriting
+  the snapshot, and a later failed or suspect refresh seeded its
+  last-good time from the snapshot alone, moving it backwards. The
+  monotonic check rejected that health record, so the pending
+  suspect observation was never persisted and could never be
+  confirmed; every refresh after the 2026-12-08 not-modified
+  response failed the same way once the selected count dropped with
+  the semester break. The refresh now carries forward the latest
+  last-good time from either record. The fail-closed publication
+  gate, last-good retention, and identical-observation confirmation
+  are unchanged.
 - P15: public claims now carry evidence provenance
   (`README.md`, `SBENGAGED-INTEGRATION.md`, `docs/EVIDENCE.md`,
   `pyproject.toml`, `src/radar/classifier.py`,
