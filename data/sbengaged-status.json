@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "last_attempt_at": "2026-12-17T13:03:59.308386+00:00",
+  "last_attempt_at": "2026-12-17T13:22:00.324084+00:00",
   "success": false,
   "last_successful_fetch_at": "2026-12-08T22:23:38.967485+00:00",
-  "count_change": "severe_shrink_suspect",
+  "count_change": null,
   "previous_selected_events": 186,
-  "selected_events": 15,
+  "selected_events": null,
   "pending_count_change": {
     "state": "severe_shrink_suspect",
     "selected_events": 15,
@@ -13,10 +13,10 @@
   },
   "state": "stale",
   "not_modified": false,
-  "conditional_request": true,
+  "conditional_request": false,
   "etag": "\"20aace2f37a3e32bd72de0690e47e7a0\"",
   "last_modified": "Mon, 07 Dec 2026 23:23:40 GMT",
-  "attempts": 1,
+  "attempts": null,
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
@@ -26,10 +26,10 @@
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   },
   "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
-  "refresh_attempt_id": "610f87fa79f96ac67ccbab3486d0b76df1aafc671655559335609be12ca3fe66",
+  "refresh_attempt_id": "1830ec36cb24c46d04140d5e3cc4a0cc906cf7f6fc475ba37879407facaede79",
   "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586",
   "selected_at_last_success": 186,
-  "selected_in_last_attempt": 15,
+  "selected_in_last_attempt": null,
   "refresh_history": [
     {
       "refresh_attempt_id": "2dd736f1af2c0b95c87a3ef699f510466184700622ce05ea6676312af8add071",
@@ -86,13 +86,27 @@
         "Suspected source problem: severe_shrink_suspect (186 -> 15 selected events); keeping the last good snapshot until a repeat observation confirms it"
       ],
       "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586"
+    },
+    {
+      "refresh_attempt_id": "1830ec36cb24c46d04140d5e3cc4a0cc906cf7f6fc475ba37879407facaede79",
+      "attempted_at": "2026-12-17T13:22:00.324084+00:00",
+      "outcome": "failed",
+      "state": "stale",
+      "count_change": null,
+      "selected_events": null,
+      "previous_selected_events": 186,
+      "source_sha256": null,
+      "rejection_reasons": [
+        "FeedError: Could not verify public-source robots policy"
+      ],
+      "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586"
     }
   ],
-  "error": "Suspected source problem: severe_shrink_suspect (186 -> 15 selected events); keeping the last good snapshot until a repeat observation confirms it",
+  "error": "FeedError: Could not verify public-source robots policy",
   "publication": {
     "snapshot_path": "data/sbengaged-events.json",
     "snapshot_sha256": "cd3ed5b7076ca1f9fad0516df61a97b7c433290e7d9f8278c4f365424ec3932f",
     "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586",
-    "refresh_attempt_id": "610f87fa79f96ac67ccbab3486d0b76df1aafc671655559335609be12ca3fe66"
+    "refresh_attempt_id": "1830ec36cb24c46d04140d5e3cc4a0cc906cf7f6fc475ba37879407facaede79"
   }
 }
