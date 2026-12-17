@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
-  "last_attempt_at": "2026-12-17T13:01:35.980960+00:00",
+  "last_attempt_at": "2026-12-17T13:02:44.575415+00:00",
   "success": false,
   "last_successful_fetch_at": "2026-12-08T22:23:38.967485+00:00",
   "count_change": "severe_shrink_suspect",
   "previous_selected_events": 186,
-  "selected_events": 15,
+  "selected_events": 16,
   "pending_count_change": {
     "state": "severe_shrink_suspect",
-    "selected_events": 15,
-    "source_sha256": "c1501f3e70207b6005af674fc1dbd149159a983873ccf5226d5cd4a2f70c313a"
+    "selected_events": 16,
+    "source_sha256": "3cbd808c9a5e28fb916edd40ae64a551854f05816bf41d9e2c49e6b91d7fbd96"
   },
   "state": "stale",
   "not_modified": false,
@@ -26,10 +26,10 @@
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   },
   "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
-  "refresh_attempt_id": "0a0e8190539c05568e4cea39f4f115b6f98eda05ac05bc8ba5cc56ba7e412ce3",
+  "refresh_attempt_id": "9589e86ae5ebad4aa0f3e39f6e7722569c035c8c73058448ccd007d45287d031",
   "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586",
   "selected_at_last_success": 186,
-  "selected_in_last_attempt": 15,
+  "selected_in_last_attempt": 16,
   "refresh_history": [
     {
       "refresh_attempt_id": "2dd736f1af2c0b95c87a3ef699f510466184700622ce05ea6676312af8add071",
@@ -58,13 +58,27 @@
         "Suspected source problem: severe_shrink_suspect (186 -> 15 selected events); keeping the last good snapshot until a repeat observation confirms it"
       ],
       "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586"
+    },
+    {
+      "refresh_attempt_id": "9589e86ae5ebad4aa0f3e39f6e7722569c035c8c73058448ccd007d45287d031",
+      "attempted_at": "2026-12-17T13:02:44.575415+00:00",
+      "outcome": "suspect",
+      "state": "stale",
+      "count_change": "severe_shrink_suspect",
+      "selected_events": 16,
+      "previous_selected_events": 186,
+      "source_sha256": "3cbd808c9a5e28fb916edd40ae64a551854f05816bf41d9e2c49e6b91d7fbd96",
+      "rejection_reasons": [
+        "Suspected source problem: severe_shrink_suspect (186 -> 16 selected events); keeping the last good snapshot until a repeat observation confirms it"
+      ],
+      "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586"
     }
   ],
-  "error": "Suspected source problem: severe_shrink_suspect (186 -> 15 selected events); keeping the last good snapshot until a repeat observation confirms it",
+  "error": "Suspected source problem: severe_shrink_suspect (186 -> 16 selected events); keeping the last good snapshot until a repeat observation confirms it",
   "publication": {
     "snapshot_path": "data/sbengaged-events.json",
     "snapshot_sha256": "cd3ed5b7076ca1f9fad0516df61a97b7c433290e7d9f8278c4f365424ec3932f",
     "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586",
-    "refresh_attempt_id": "0a0e8190539c05568e4cea39f4f115b6f98eda05ac05bc8ba5cc56ba7e412ce3"
+    "refresh_attempt_id": "9589e86ae5ebad4aa0f3e39f6e7722569c035c8c73058448ccd007d45287d031"
   }
 }
