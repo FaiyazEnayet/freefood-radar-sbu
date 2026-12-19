@@ -190,6 +190,16 @@
     public snapshot.
 
 ### Fixed
+- Watchlist alerts match whole words, not substrings
+  (`src/radar/watchlist.py`, `tests/test_watchlist_matching.py`): a
+  favorite used to match anywhere inside a longer word, so "tea"
+  alerted on team meetings, "rice" on price talks, and the default
+  favorite "wings" on swings. Matching is now token based, so whole
+  words and phrases match across punctuation and hyphens, a singular
+  favorite finds its plural and the other way round, and duplicate
+  favorites in any case never produce duplicate alerts. Favorites
+  files also skip comment lines with leading spaces and deduplicate
+  entries on load.
 - Refresh deadlock after a not-modified response
   (`src/radar/live.py`, `tests/test_stage3_freefood_radar_11.py`): a
   304 advances the status record's last-good time without rewriting
