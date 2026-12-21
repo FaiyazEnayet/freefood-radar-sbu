@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "last_attempt_at": "2026-12-20T16:08:30.845669+00:00",
+  "last_attempt_at": "2026-12-21T20:13:59.944981+00:00",
   "success": true,
-  "last_successful_fetch_at": "2026-12-20T16:08:30.845669+00:00",
-  "count_change": "shrank",
-  "previous_selected_events": 8,
+  "last_successful_fetch_at": "2026-12-21T20:13:59.944981+00:00",
+  "count_change": "not_modified",
+  "previous_selected_events": 6,
   "selected_events": 6,
   "pending_count_change": null,
   "state": "fresh",
-  "not_modified": false,
+  "not_modified": true,
   "conditional_request": true,
   "etag": "\"3ce8871cb1684be0933ecdba908cad4f\"",
   "last_modified": "Sun, 20 Dec 2026 01:03:00 GMT",
@@ -22,7 +22,7 @@
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   },
   "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
-  "refresh_attempt_id": "fd753054220a1ff4ce08230071d7a6ed1becb5586ca0a7ee954b4259debd75d9",
+  "refresh_attempt_id": "a21163f12f1a30c3f33146e7f0e00b7d5f7a319d3ca92f532c38225b257a98b5",
   "accepted_snapshot_id": "844bdbba101d8194b1ae89d96250532ac78a2aaf58b35b9283609e821efa25a4",
   "selected_at_last_success": 6,
   "selected_in_last_attempt": 6,
@@ -156,6 +156,18 @@
       "source_sha256": "7918974882d8eaa61dc57216185b0d03e10805000e15083501c760fc79913171",
       "rejection_reasons": [],
       "accepted_snapshot_id": "844bdbba101d8194b1ae89d96250532ac78a2aaf58b35b9283609e821efa25a4"
+    },
+    {
+      "refresh_attempt_id": "a21163f12f1a30c3f33146e7f0e00b7d5f7a319d3ca92f532c38225b257a98b5",
+      "attempted_at": "2026-12-21T20:13:59.944981+00:00",
+      "outcome": "not_modified",
+      "state": "fresh",
+      "count_change": "not_modified",
+      "selected_events": 6,
+      "previous_selected_events": 6,
+      "source_sha256": "7918974882d8eaa61dc57216185b0d03e10805000e15083501c760fc79913171",
+      "rejection_reasons": [],
+      "accepted_snapshot_id": "844bdbba101d8194b1ae89d96250532ac78a2aaf58b35b9283609e821efa25a4"
     }
   ],
   "error": null,
@@ -163,6 +175,6 @@
     "snapshot_path": "data/sbengaged-events.json",
     "snapshot_sha256": "599580c6fb7d08b561d8a0392408e02ab19385ee3442ff5cbb27bb0a40a8a591",
     "accepted_snapshot_id": "844bdbba101d8194b1ae89d96250532ac78a2aaf58b35b9283609e821efa25a4",
-    "refresh_attempt_id": "fd753054220a1ff4ce08230071d7a6ed1becb5586ca0a7ee954b4259debd75d9"
+    "refresh_attempt_id": "a21163f12f1a30c3f33146e7f0e00b7d5f7a319d3ca92f532c38225b257a98b5"
   }
 }
