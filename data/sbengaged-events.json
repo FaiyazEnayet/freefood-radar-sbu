@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "classification": "public_source_snapshot",
-  "fetched_at": "2026-12-20T16:08:30.845669+00:00",
-  "accepted_snapshot_id": "844bdbba101d8194b1ae89d96250532ac78a2aaf58b35b9283609e821efa25a4",
-  "refresh_attempt_id": "fd753054220a1ff4ce08230071d7a6ed1becb5586ca0a7ee954b4259debd75d9",
+  "fetched_at": "2026-12-22T17:58:24.838493+00:00",
+  "accepted_snapshot_id": "ce50ae9d528579bc37c61e71a20c98f5716b8c9fa26efe95e766056469e4a18a",
+  "refresh_attempt_id": "f67b6c17b7c4eadce5e33f54a5b2f4dab59c87a19a7c6627ccc822a3fc842a1b",
   "source": {
     "name": "SB Engaged public calendar",
     "url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
     "listing_url": "https://sbengaged.stonybrook.edu/events",
     "final_url": "https://static-prod-us-east-1.campusgroups.com:443/ical/stonybrook/ical_stonybrook.ics",
-    "etag": "\"3ce8871cb1684be0933ecdba908cad4f\"",
-    "last_modified": "Sun, 20 Dec 2026 01:03:00 GMT",
+    "etag": "\"e3b52a60ab2b42fce6707171fb21722b\"",
+    "last_modified": "Tue, 22 Dec 2026 01:05:05 GMT",
     "not_modified": false,
     "conditional_request": true,
     "attempts": 1
@@ -71,8 +71,8 @@
       },
       "python_version": "3.12.16",
       "ranking_sha256": "a905dc6385b9a748a1601213a5d1b293de246f881c7abdc9591429f1415df80e",
-      "model_artifact_sha256": "d39b5f0a29369078426f69397c139b63e56a54591e142c80232a96cafb9a38c5",
-      "provenance_id": "aa97436be93e0e5828d06ecf62fcb644f75183deec966f57503a455e48d5ce97",
+      "model_artifact_sha256": "f9e4cc80e3a8b581e5151b10d1452090d14e6cd253964a971ddbd126510a7448",
+      "provenance_id": "181c8028f195f3dc75577854434048472118dcd2dacc2d8c5112d90c8b663933",
       "probe_predictions": {
         "Free pizza at the club meeting, all welcome.": [
           0.4350355504390328,
@@ -93,14 +93,14 @@
         "n_total": 160
       }
     },
-    "provenance_id": "aa97436be93e0e5828d06ecf62fcb644f75183deec966f57503a455e48d5ce97",
+    "provenance_id": "181c8028f195f3dc75577854434048472118dcd2dacc2d8c5112d90c8b663933",
     "validation": "Historical labeled-text evaluation is not validated live-feed precision/recall",
     "estimate_notice": "Snapshot scores are unverified model estimates (classifier signal combined with deterministic text evidence), not confirmed free-food listings",
     "schema_version": 2
   },
   "diagnostics": {
-    "source_components": 7240,
-    "unique_uids": 7240,
+    "source_components": 7087,
+    "unique_uids": 7087,
     "cancelled": 0,
     "invalid_records": 0,
     "invalid_uid_records": 0,
@@ -108,21 +108,21 @@
     "unorderable_records": 0,
     "unsupported_recurrence": 0,
     "unknown_duration_events": 0,
-    "out_of_window": 7234,
-    "selected_events": 6,
-    "source_sha256": "7918974882d8eaa61dc57216185b0d03e10805000e15083501c760fc79913171",
-    "window_start": "2026-12-20T16:08:30.845669+00:00",
-    "window_end": "2027-01-03T16:08:30.845669+00:00",
+    "out_of_window": 7078,
+    "selected_events": 9,
+    "source_sha256": "4eea45a943b8de26e7270c47dd1af8863184364ea440eec7028b5483bebe8304",
+    "window_start": "2026-12-22T17:58:24.838493+00:00",
+    "window_end": "2027-01-05T17:58:24.838493+00:00",
     "schema_version": 2,
-    "count_change": "shrank",
-    "previous_selected_events": 8,
+    "count_change": "grew",
+    "previous_selected_events": 6,
     "event_delta": {
       "basis": "previous_accepted_snapshot",
       "counts": {
-        "added": 0,
+        "added": 3,
         "removed": 0,
         "cancelled": 0,
-        "out_of_window": 2,
+        "out_of_window": 0,
         "time_rescheduled": 0,
         "venue_disclosed": 0,
         "venue_withheld": 0,
@@ -132,17 +132,18 @@
         "score_changed": 0,
         "updated": 0,
         "unchanged": 6,
-        "previous_events": 8,
-        "current_events": 6
+        "previous_events": 6,
+        "current_events": 9
       },
       "categories": {
-        "added": [],
+        "added": [
+          "9b3931e9b06ce158ce51",
+          "c12ac565c5f11442fd3d",
+          "ed59cb3d4e18eb068aa9"
+        ],
         "removed": [],
         "cancelled": [],
-        "out_of_window": [
-          "c0e96379870d397cc180",
-          "f9f68c2f055239655c9c"
-        ],
+        "out_of_window": [],
         "time_rescheduled": [],
         "venue_disclosed": [],
         "venue_withheld": [],
@@ -174,6 +175,15 @@
           "fingerprint_after": "b0f6b852bb560908d8e36f00731867ce225c07df929d9ee2c763c81d3b08172c"
         },
         {
+          "id": "9b3931e9b06ce158ce51",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "841bfca85629f010e9d0265c2b6e3ed5198d08604d7525801a6dccc92b7a0c5e"
+        },
+        {
           "id": "a3107cf82d6577a948c0",
           "kind": "unchanged",
           "categories": [],
@@ -188,13 +198,13 @@
           "fingerprint_after": "1a415aa342fd749ffa311f7ddab82aa94669c2a6c51a31f8a586a06335ec9bd8"
         },
         {
-          "id": "c0e96379870d397cc180",
-          "kind": "out_of_window",
+          "id": "c12ac565c5f11442fd3d",
+          "kind": "added",
           "categories": [
-            "out_of_window"
+            "added"
           ],
-          "fingerprint_before": "7da5644672cf09625c8e22d077f2a238514ba0768fdc33c132c4f7f52633dd69",
-          "fingerprint_after": null
+          "fingerprint_before": null,
+          "fingerprint_after": "483b6dfc1e05378681c9146ef2fc47752936406e3297dbb9e4ec297fc2d9b2cd"
         },
         {
           "id": "cce2594c95060721e219",
@@ -204,13 +214,13 @@
           "fingerprint_after": "09281239192dbb3eb93fbca695bbae392b027c9e1165b10150b99944e077cbab"
         },
         {
-          "id": "f9f68c2f055239655c9c",
-          "kind": "out_of_window",
+          "id": "ed59cb3d4e18eb068aa9",
+          "kind": "added",
           "categories": [
-            "out_of_window"
+            "added"
           ],
-          "fingerprint_before": "4a12f31f702ebb31c01f0ede96f873f1772b49f68528c442f54711dacfd47ee9",
-          "fingerprint_after": null
+          "fingerprint_before": null,
+          "fingerprint_after": "48d1f099456cf9d901d0e67e979d5cae646cd237a4f4ffc52973e432b4d25f09"
         }
       ]
     }
@@ -407,14 +417,110 @@
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
       "schema_version": 2
+    },
+    {
+      "id": "ed59cb3d4e18eb068aa9",
+      "uid": "1f2f30af91eec444a6e4d3001375ca4410162026_1:42:45_AM@campusgroups.com",
+      "sequence": 2,
+      "title": "Women's Basketball vs. Hofstra",
+      "description": "Come join the Seawolves as they take on Hofstra at Stony Brook Arena!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=386705",
+      "club": "Stony Brook Athletics",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-03T18:00:00+00:00",
+      "ends_at": "2027-01-03T21:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=386705",
+      "source": "sbengaged",
+      "source_updated_at": "2026-10-19T16:56:23+00:00",
+      "food_probability": 0.138338,
+      "score": 0.0622521,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.138338,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
+    },
+    {
+      "id": "9b3931e9b06ce158ce51",
+      "uid": "607b5877e78630d4223a39a6b6d2266b10162026_1:25:33_AM@campusgroups.com",
+      "sequence": 1,
+      "title": "Ice Hockey Practice",
+      "description": "Ice Hockey Practices \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=384147",
+      "club": "Ice Hockey",
+      "location": "The Rinx, 660 Terry Road, Hauppauge, NY 11788, United States",
+      "location_visibility": "public",
+      "starts_at": "2027-01-04T17:20:00+00:00",
+      "ends_at": "2027-01-04T18:20:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=384147",
+      "source": "sbengaged",
+      "source_updated_at": "2026-10-16T05:25:33+00:00",
+      "food_probability": 0.213694,
+      "score": 0.0961623,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.213694,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
+    },
+    {
+      "id": "c12ac565c5f11442fd3d",
+      "uid": "d1d683774b724d5d4fd9fc2389a4910212152026_2:06:59_PM@campusgroups.com",
+      "sequence": 1,
+      "title": "Gallery Winter Open Hours",
+      "description": "Welcome to SBU's contemporary art gallery, until Jan 21st, we'll be open Tues/Thurs. \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394114",
+      "club": "Paul W. Zuccaire Gallery",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-05T17:00:00+00:00",
+      "ends_at": "2027-01-05T21:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394114",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-15T19:10:52+00:00",
+      "food_probability": 0.091892,
+      "score": 0.0413514,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.091892,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
     }
   ],
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
-    "source_sha256": "7918974882d8eaa61dc57216185b0d03e10805000e15083501c760fc79913171",
-    "source_etag": "\"3ce8871cb1684be0933ecdba908cad4f\"",
-    "source_last_modified": "Sun, 20 Dec 2026 01:03:00 GMT",
+    "source_sha256": "4eea45a943b8de26e7270c47dd1af8863184364ea440eec7028b5483bebe8304",
+    "source_etag": "\"e3b52a60ab2b42fce6707171fb21722b\"",
+    "source_last_modified": "Tue, 22 Dec 2026 01:05:05 GMT",
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   }
 }

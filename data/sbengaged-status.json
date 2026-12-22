@@ -1,31 +1,31 @@
 {
   "schema_version": 2,
-  "last_attempt_at": "2026-12-21T20:13:59.944981+00:00",
+  "last_attempt_at": "2026-12-22T17:58:24.838493+00:00",
   "success": true,
-  "last_successful_fetch_at": "2026-12-21T20:13:59.944981+00:00",
-  "count_change": "not_modified",
+  "last_successful_fetch_at": "2026-12-22T17:58:24.838493+00:00",
+  "count_change": "grew",
   "previous_selected_events": 6,
-  "selected_events": 6,
+  "selected_events": 9,
   "pending_count_change": null,
   "state": "fresh",
-  "not_modified": true,
+  "not_modified": false,
   "conditional_request": true,
-  "etag": "\"3ce8871cb1684be0933ecdba908cad4f\"",
-  "last_modified": "Sun, 20 Dec 2026 01:03:00 GMT",
+  "etag": "\"e3b52a60ab2b42fce6707171fb21722b\"",
+  "last_modified": "Tue, 22 Dec 2026 01:05:05 GMT",
   "attempts": 1,
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
-    "source_sha256": "7918974882d8eaa61dc57216185b0d03e10805000e15083501c760fc79913171",
-    "source_etag": "\"3ce8871cb1684be0933ecdba908cad4f\"",
-    "source_last_modified": "Sun, 20 Dec 2026 01:03:00 GMT",
+    "source_sha256": "4eea45a943b8de26e7270c47dd1af8863184364ea440eec7028b5483bebe8304",
+    "source_etag": "\"e3b52a60ab2b42fce6707171fb21722b\"",
+    "source_last_modified": "Tue, 22 Dec 2026 01:05:05 GMT",
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   },
   "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
-  "refresh_attempt_id": "a21163f12f1a30c3f33146e7f0e00b7d5f7a319d3ca92f532c38225b257a98b5",
-  "accepted_snapshot_id": "844bdbba101d8194b1ae89d96250532ac78a2aaf58b35b9283609e821efa25a4",
-  "selected_at_last_success": 6,
-  "selected_in_last_attempt": 6,
+  "refresh_attempt_id": "f67b6c17b7c4eadce5e33f54a5b2f4dab59c87a19a7c6627ccc822a3fc842a1b",
+  "accepted_snapshot_id": "ce50ae9d528579bc37c61e71a20c98f5716b8c9fa26efe95e766056469e4a18a",
+  "selected_at_last_success": 9,
+  "selected_in_last_attempt": 9,
   "refresh_history": [
     {
       "refresh_attempt_id": "2dd736f1af2c0b95c87a3ef699f510466184700622ce05ea6676312af8add071",
@@ -168,13 +168,25 @@
       "source_sha256": "7918974882d8eaa61dc57216185b0d03e10805000e15083501c760fc79913171",
       "rejection_reasons": [],
       "accepted_snapshot_id": "844bdbba101d8194b1ae89d96250532ac78a2aaf58b35b9283609e821efa25a4"
+    },
+    {
+      "refresh_attempt_id": "f67b6c17b7c4eadce5e33f54a5b2f4dab59c87a19a7c6627ccc822a3fc842a1b",
+      "attempted_at": "2026-12-22T17:58:24.838493+00:00",
+      "outcome": "success",
+      "state": "fresh",
+      "count_change": "grew",
+      "selected_events": 9,
+      "previous_selected_events": 6,
+      "source_sha256": "4eea45a943b8de26e7270c47dd1af8863184364ea440eec7028b5483bebe8304",
+      "rejection_reasons": [],
+      "accepted_snapshot_id": "ce50ae9d528579bc37c61e71a20c98f5716b8c9fa26efe95e766056469e4a18a"
     }
   ],
   "error": null,
   "publication": {
     "snapshot_path": "data/sbengaged-events.json",
-    "snapshot_sha256": "599580c6fb7d08b561d8a0392408e02ab19385ee3442ff5cbb27bb0a40a8a591",
-    "accepted_snapshot_id": "844bdbba101d8194b1ae89d96250532ac78a2aaf58b35b9283609e821efa25a4",
-    "refresh_attempt_id": "a21163f12f1a30c3f33146e7f0e00b7d5f7a319d3ca92f532c38225b257a98b5"
+    "snapshot_sha256": "0799338e295a8d8d4f44c8f0235467fb98dabb1abd93d420269822b8330d147a",
+    "accepted_snapshot_id": "ce50ae9d528579bc37c61e71a20c98f5716b8c9fa26efe95e766056469e4a18a",
+    "refresh_attempt_id": "f67b6c17b7c4eadce5e33f54a5b2f4dab59c87a19a7c6627ccc822a3fc842a1b"
   }
 }
