@@ -112,12 +112,15 @@ def quality_score(text: str) -> tuple[float, list[str]]:
         w = CUISINE_WEIGHTS[m.group(0)]
         score = max(score, 0.35 + 0.65 * w)
         hits.append(m.group(0))
-    for m in MEAL_RE.finditer(t):
-        score += MEAL_WORDS[m.group(0)]
-        hits.append(m.group(0))
-    for m in SNACK_RE.finditer(t):
-        score += SNACK_WORDS[m.group(0)]
-        hits.append(m.group(0))
+    # Each distinct meal/snack signal counts once: a title and
+    # description both saying "dinner" describe one meal, not two.
+    # Distinct signals still stack (dinner plus catered plus buffet).
+    meal_hits = {m.group(0) for m in MEAL_RE.finditer(t)}
+    score += sum(MEAL_WORDS[word] for word in meal_hits)
+    hits.extend(meal_hits)
+    snack_hits = {m.group(0) for m in SNACK_RE.finditer(t)}
+    score += sum(SNACK_WORDS[word] for word in snack_hits)
+    hits.extend(snack_hits)
     return min(max(score, 0.05), 1.5), sorted(set(hits))
 
 
