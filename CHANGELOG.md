@@ -190,6 +190,17 @@
     public snapshot.
 
 ### Fixed
+- Quality score counts each meal/snack signal once
+  (`src/radar/features.py`, `src/radar/experiments.py`,
+  `tests/test_quality_score_repeats.py`, `digest.md`): cuisine
+  keywords already counted once and the returned keyword list was
+  already deduplicated, but meal words added and snack words
+  subtracted on every repeat, so a title and description both
+  saying "dinner" scored as two dinners. Each distinct meal or
+  snack keyword now counts once, distinct signals still stack, and
+  the experiments ablation mirror follows the same rule so it stays
+  comparable to the production score. The committed fixture digest
+  is regenerated under the corrected ranking.
 - Watchlist alerts match whole words, not substrings
   (`src/radar/watchlist.py`, `tests/test_watchlist_matching.py`): a
   favorite used to match anywhere inside a longer word, so "tea"
