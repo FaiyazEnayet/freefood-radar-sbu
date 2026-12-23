@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "classification": "public_source_snapshot",
-  "fetched_at": "2026-12-22T17:58:24.838493+00:00",
-  "accepted_snapshot_id": "ce50ae9d528579bc37c61e71a20c98f5716b8c9fa26efe95e766056469e4a18a",
-  "refresh_attempt_id": "f67b6c17b7c4eadce5e33f54a5b2f4dab59c87a19a7c6627ccc822a3fc842a1b",
+  "fetched_at": "2026-12-23T17:53:55.862033+00:00",
+  "accepted_snapshot_id": "4507b47491167c3e795d593a3269248188fad6e7b356a2a1134203c39f0483b3",
+  "refresh_attempt_id": "afdc3703a91cf5eaf332a1c63a5c32f9b593fabe523bac8d882620cf12928aba",
   "source": {
     "name": "SB Engaged public calendar",
     "url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
     "listing_url": "https://sbengaged.stonybrook.edu/events",
     "final_url": "https://static-prod-us-east-1.campusgroups.com:443/ical/stonybrook/ical_stonybrook.ics",
-    "etag": "\"e3b52a60ab2b42fce6707171fb21722b\"",
-    "last_modified": "Tue, 22 Dec 2026 01:05:05 GMT",
+    "etag": "\"c15fc79adae226609f2f6ed294a196ec\"",
+    "last_modified": "Tue, 22 Dec 2026 19:01:37 GMT",
     "not_modified": false,
     "conditional_request": true,
     "attempts": 1
@@ -71,8 +71,8 @@
       },
       "python_version": "3.12.16",
       "ranking_sha256": "a905dc6385b9a748a1601213a5d1b293de246f881c7abdc9591429f1415df80e",
-      "model_artifact_sha256": "f9e4cc80e3a8b581e5151b10d1452090d14e6cd253964a971ddbd126510a7448",
-      "provenance_id": "181c8028f195f3dc75577854434048472118dcd2dacc2d8c5112d90c8b663933",
+      "model_artifact_sha256": "8aecffed6a87ac3f1ec5088953e834f2dd8f9c5ca077bafe588f810a7d3373fe",
+      "provenance_id": "4427c7309aeb6f6d3f3eb7702767cffb5f17ef398ad8756f7e33d5ef21b4a7f4",
       "probe_predictions": {
         "Free pizza at the club meeting, all welcome.": [
           0.4350355504390328,
@@ -93,14 +93,14 @@
         "n_total": 160
       }
     },
-    "provenance_id": "181c8028f195f3dc75577854434048472118dcd2dacc2d8c5112d90c8b663933",
+    "provenance_id": "4427c7309aeb6f6d3f3eb7702767cffb5f17ef398ad8756f7e33d5ef21b4a7f4",
     "validation": "Historical labeled-text evaluation is not validated live-feed precision/recall",
     "estimate_notice": "Snapshot scores are unverified model estimates (classifier signal combined with deterministic text evidence), not confirmed free-food listings",
     "schema_version": 2
   },
   "diagnostics": {
-    "source_components": 7087,
-    "unique_uids": 7087,
+    "source_components": 7048,
+    "unique_uids": 7048,
     "cancelled": 0,
     "invalid_records": 0,
     "invalid_uid_records": 0,
@@ -108,18 +108,18 @@
     "unorderable_records": 0,
     "unsupported_recurrence": 0,
     "unknown_duration_events": 0,
-    "out_of_window": 7078,
-    "selected_events": 9,
-    "source_sha256": "4eea45a943b8de26e7270c47dd1af8863184364ea440eec7028b5483bebe8304",
-    "window_start": "2026-12-22T17:58:24.838493+00:00",
-    "window_end": "2027-01-05T17:58:24.838493+00:00",
+    "out_of_window": 7035,
+    "selected_events": 13,
+    "source_sha256": "30caf3127d7d34a085cd5c77bf8eb009dffd635bcfae9848ae9bcf4d072db7aa",
+    "window_start": "2026-12-23T17:53:55.862033+00:00",
+    "window_end": "2027-01-06T17:53:55.862033+00:00",
     "schema_version": 2,
     "count_change": "grew",
-    "previous_selected_events": 6,
+    "previous_selected_events": 9,
     "event_delta": {
       "basis": "previous_accepted_snapshot",
       "counts": {
-        "added": 3,
+        "added": 4,
         "removed": 0,
         "cancelled": 0,
         "out_of_window": 0,
@@ -131,15 +131,16 @@
         "description_updated": 0,
         "score_changed": 0,
         "updated": 0,
-        "unchanged": 6,
-        "previous_events": 6,
-        "current_events": 9
+        "unchanged": 9,
+        "previous_events": 9,
+        "current_events": 13
       },
       "categories": {
         "added": [
-          "9b3931e9b06ce158ce51",
-          "c12ac565c5f11442fd3d",
-          "ed59cb3d4e18eb068aa9"
+          "2b51a23355efcefe549b",
+          "59e2e39bbf509cd2f278",
+          "e302f768c4613d5e21bd",
+          "e8c63919e4a5b4aa807a"
         ],
         "removed": [],
         "cancelled": [],
@@ -175,12 +176,28 @@
           "fingerprint_after": "b0f6b852bb560908d8e36f00731867ce225c07df929d9ee2c763c81d3b08172c"
         },
         {
-          "id": "9b3931e9b06ce158ce51",
+          "id": "2b51a23355efcefe549b",
           "kind": "added",
           "categories": [
             "added"
           ],
           "fingerprint_before": null,
+          "fingerprint_after": "fcf70a638d4b36c64f4cf64a552d3bcbe79cb3ae928b216bcc5c5c8664893756"
+        },
+        {
+          "id": "59e2e39bbf509cd2f278",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "d1c696926a18bee780043c2d932aec468b532af70d7b799279d604057cf33b6f"
+        },
+        {
+          "id": "9b3931e9b06ce158ce51",
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "841bfca85629f010e9d0265c2b6e3ed5198d08604d7525801a6dccc92b7a0c5e",
           "fingerprint_after": "841bfca85629f010e9d0265c2b6e3ed5198d08604d7525801a6dccc92b7a0c5e"
         },
         {
@@ -199,11 +216,9 @@
         },
         {
           "id": "c12ac565c5f11442fd3d",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "483b6dfc1e05378681c9146ef2fc47752936406e3297dbb9e4ec297fc2d9b2cd",
           "fingerprint_after": "483b6dfc1e05378681c9146ef2fc47752936406e3297dbb9e4ec297fc2d9b2cd"
         },
         {
@@ -214,12 +229,28 @@
           "fingerprint_after": "09281239192dbb3eb93fbca695bbae392b027c9e1165b10150b99944e077cbab"
         },
         {
-          "id": "ed59cb3d4e18eb068aa9",
+          "id": "e302f768c4613d5e21bd",
           "kind": "added",
           "categories": [
             "added"
           ],
           "fingerprint_before": null,
+          "fingerprint_after": "cc7c8eeb78ebdf8e158e401ce48bdc73379a533cf333321209dae704e5b379f2"
+        },
+        {
+          "id": "e8c63919e4a5b4aa807a",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "741b00656c5f13d9cba27b93f1d1f323682073372720f87d146024d0403555f1"
+        },
+        {
+          "id": "ed59cb3d4e18eb068aa9",
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "48d1f099456cf9d901d0e67e979d5cae646cd237a4f4ffc52973e432b4d25f09",
           "fingerprint_after": "48d1f099456cf9d901d0e67e979d5cae646cd237a4f4ffc52973e432b4d25f09"
         }
       ]
@@ -513,14 +544,145 @@
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
       "schema_version": 2
+    },
+    {
+      "id": "e8c63919e4a5b4aa807a",
+      "uid": "f49f7bdfb3160abb169d1254bf3cea6b12212026_12:54:09_PM@campusgroups.com",
+      "sequence": 6,
+      "title": "Cereal and Coffee Bar",
+      "description": "Start your day with something sweet, cozy, and refreshing! Join us for Cereal & Coffee Bar, a fun and relaxing gathering where you can enjoy a variety of your favorite cereals, delicious toppings, and freshly brewed coffee. Whether you're looking to grab a quick breakfast, take a break from your busy schedule, or connect with friends and fellow community members, this event offers the perfect opportunity to unwind and enjoy some good company. Stop by, create your own cereal combination, customize your coffee, and enjoy a morning filled with good food, great conversations, and positive vibes!\nDress Code: Casual (jeans ok)\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394246",
+      "club": "Schomburg West Apartments",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-05T19:00:00+00:00",
+      "ends_at": "2027-01-05T21:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394246",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-21T18:32:36+00:00",
+      "food_probability": 0.183519,
+      "score": 0.123875325,
+      "food_keywords": [
+        "coffee"
+      ],
+      "food_verified": false,
+      "offer_likelihood": 0.183519,
+      "evidence_categories": [
+        "indirect_mention",
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
+    },
+    {
+      "id": "e302f768c4613d5e21bd",
+      "uid": "cd0849caa7b21e57cba0c8b3368f4dbe11222026_11:55:22_PM@campusgroups.com",
+      "sequence": 1,
+      "title": "New Year Social",
+      "description": "Join RA Audrey in your PJs for a New Year's social to discuss our New Year's resolutions and spend time together during winter break!\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393485",
+      "club": "Keller Residence Hall",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-06T01:00:00+00:00",
+      "ends_at": "2027-01-06T02:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393485",
+      "source": "sbengaged",
+      "source_updated_at": "2026-11-23T05:00:17+00:00",
+      "food_probability": 0.158795,
+      "score": 0.07145775,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.158795,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
+    },
+    {
+      "id": "59e2e39bbf509cd2f278",
+      "uid": "99f4ceac094b043a634d5bfdccb2d97510162026_1:25:34_AM@campusgroups.com",
+      "sequence": 1,
+      "title": "Ice Hockey Practice",
+      "description": "DI Ice Hockey club practices\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=384191",
+      "club": "Ice Hockey",
+      "location": "The Rinx, 660 Terry Road, Hauppauge, NY 11788, United States",
+      "location_visibility": "public",
+      "starts_at": "2027-01-06T03:00:00+00:00",
+      "ends_at": "2027-01-06T04:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=384191",
+      "source": "sbengaged",
+      "source_updated_at": "2026-10-16T05:25:34+00:00",
+      "food_probability": 0.219359,
+      "score": 0.09871155,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.219359,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
+    },
+    {
+      "id": "2b51a23355efcefe549b",
+      "uid": "42730363261913a4fa73264de1553a8a10162026_1:03:14_AM@campusgroups.com",
+      "sequence": 1,
+      "title": "HIV Testing and PrEP Consultations",
+      "description": "Free and Confidential HIV testing and PrEP Consultations. \nLearn about if PrEP is right for you, and how to get connected to providers and medication!  \n\nAppointments are required: Call or Text 631-559-6138\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=383291",
+      "club": "Center for Prevention and Outreach",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-06T17:00:00+00:00",
+      "ends_at": "2027-01-06T22:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=383291",
+      "source": "sbengaged",
+      "source_updated_at": "2026-10-16T05:03:14+00:00",
+      "food_probability": 0.150223,
+      "score": 0.06760035,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.150223,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
     }
   ],
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
-    "source_sha256": "4eea45a943b8de26e7270c47dd1af8863184364ea440eec7028b5483bebe8304",
-    "source_etag": "\"e3b52a60ab2b42fce6707171fb21722b\"",
-    "source_last_modified": "Tue, 22 Dec 2026 01:05:05 GMT",
+    "source_sha256": "30caf3127d7d34a085cd5c77bf8eb009dffd635bcfae9848ae9bcf4d072db7aa",
+    "source_etag": "\"c15fc79adae226609f2f6ed294a196ec\"",
+    "source_last_modified": "Tue, 22 Dec 2026 19:01:37 GMT",
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   }
 }
