@@ -190,6 +190,21 @@
     public snapshot.
 
 ### Fixed
+- Negated offers stated after the food words no longer rank as
+  offers (`src/radar/features.py`,
+  `tests/test_negated_offer_wording.py`): the evidence layer caught
+  "no free pizza" and "food will not be provided", but the same
+  negation after a specific food noun slipped through, so "Free
+  pizza will not be served", "Free boba will not be provided",
+  "Free coffee is not available", "Free donuts won't be served",
+  and "We are no longer offering free pizza" all scored as explicit
+  complimentary offers at 0.9 and ranked in the digest. Post-position
+  and "no longer offering" negations now classify as negated
+  evidence (likelihood 0.05, under the ranking threshold however
+  confident the classifier is), evidence spans quote the negation
+  instead of labeling it an offer, and genuine offers including
+  "not just" phrasing and a negated cover charge in a separate
+  clause still score as offers.
 - Quality score counts each meal/snack signal once
   (`src/radar/features.py`, `src/radar/experiments.py`,
   `tests/test_quality_score_repeats.py`, `digest.md`): cuisine

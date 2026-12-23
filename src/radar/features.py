@@ -187,11 +187,22 @@ BRING_YOUR_OWN_RE = re.compile(
     r"\bbring your own\b|\bbyob?\b|\bpack your own\b"
     r"|\bbring a (bagged )?lunch\b",
 )
+_NEGATED_NOUN = (r"(food|pizza|lunch|dinner|brunch|breakfast|snacks?|"
+                 r"refreshments|coffee|boba|donuts|doughnuts|bagels|wings|"
+                 r"ice cream|meals?|drinks?|beverages)")
 NEGATED_OFFER_RE = re.compile(
-    r"\bno (food|refreshments|snacks?|pizza|lunch|dinner|breakfast|"
-    r"drinks?|beverages|meals?)\b"
-    r"|\b(food|refreshments|snacks?|lunch|dinner)\b[^.;]{0,20}"
-    r"\bnot (be )?(served|provided|included|available)\b",
+    r"\bno " + _NEGATED_NOUN + r"\b"
+    # Negation after the food words negates just as surely as negation
+    # before them: "free pizza will not be served", "boba won't be
+    # provided", "complimentary lunch will no longer be provided".
+    # The clause bound keeps a negation in the next clause from
+    # reaching back, and "not just/only" is emphasis, not negation.
+    r"|\b" + _NEGATED_NOUN + r"\b[^.;,]{0,20}?"
+    r"\b(will not|won't|is not|isn't|are not|aren't|was not|were not|"
+    r"will no longer|no longer|not)\b(?!\s+(just|only)\b)"
+    r"[^.;,]{0,15}?\b(served|provided|included|available|offered|free)\b"
+    r"|\bno longer\b[^.;,]{0,30}?\b(free|complimentary)\b"
+    r"[^.;,]{0,15}?\b" + _NEGATED_NOUN + r"\b",
 )
 _ROLE = (r"(members?|officers?|majors?|seniors?|juniors?|sophomores?|"
          r"first[- ]years?|grad(uate)? students?|faculty|staff|residents?|"
@@ -248,6 +259,12 @@ _NEGATION_WORD_RE = re.compile(
 _CLAUSE_BOUNDARIES = ".;!?,\n"
 
 
+_NO_LONGER_OFFER_RE = re.compile(
+    r"\bno longer\s+(offering|serving|providing|giving|having)\s+$",
+    re.IGNORECASE,
+)
+
+
 def _negation_start(text: str, start: int, window: int = 16) -> int | None:
     """Start of a negation word scoping over the match at `start`.
 
@@ -256,6 +273,18 @@ def _negation_start(text: str, start: int, window: int = 16) -> int | None:
     next ("No cover charge, free pizza" stays an offer). Returns None
     when no negation word scopes over the match.
     """
+    # "We are no longer offering free pizza": the negation sits just
+    # past the short window, but the offering verb ties it directly
+    # to the match, so it scopes over the offer.
+    wide_begin = max(0, start - 40)
+    wide = text[wide_begin:start]
+    cut = max(wide.rfind(c) for c in _CLAUSE_BOUNDARIES)
+    if cut >= 0:
+        wide_begin += cut + 1
+        wide = wide[cut + 1:]
+    no_longer = _NO_LONGER_OFFER_RE.search(wide)
+    if no_longer is not None:
+        return wide_begin + no_longer.start()
     begin = max(0, start - window)
     segment = text[begin:start]
     cut = max(segment.rfind(c) for c in _CLAUSE_BOUNDARIES)
@@ -281,17 +310,39 @@ def _question_end(text: str, end: int) -> int | None:
     return None
 
 
+_POST_NEGATION_RE = re.compile(
+    r"\s*(will not|won't|is not|isn't|are not|aren't|was not|were not|"
+    r"will no longer|no longer|not)\b(?!\s+(just|only)\b)"
+    r"[^.;,]{0,15}?\b(served|provided|included|available|offered)\b",
+    re.IGNORECASE,
+)
+
+
+def _post_negation_end(text: str, end: int) -> int | None:
+    """End offset just past a negation stated after the match, or None.
+
+    "Free pizza will not be served" negates the offer after naming
+    it. Only a negation that follows the match immediately, inside
+    the same clause, counts: "Free pizza, not wings, will be served"
+    and "Free pizza not just for members" stay offers.
+    """
+    match = _POST_NEGATION_RE.match(text, end)
+    return match.end() if match is not None else None
+
+
 def _offer_match_kinds(text: str) -> tuple[bool, bool, bool]:
     """Classify offer-pattern matches as genuine, negated, or questioned.
 
-    A match scoped by a negation word ("no free pizza") is negated
+    A match scoped by a negation word ("no free pizza", "free pizza
+    will not be served", "no longer offering free pizza") is negated
     evidence, not an offer. A match phrased as a question ("Free
     food?") states nothing, so it counts as neither.
     """
     genuine = negated = questioned = False
     for regex in (FREE_RE, EXPLICIT_OFFER_RE):
         for m in regex.finditer(text):
-            if _negation_start(text, m.start()) is not None:
+            if (_negation_start(text, m.start()) is not None
+                    or _post_negation_end(text, m.end()) is not None):
                 negated = True
             elif _question_end(text, m.end()) is not None:
                 questioned = True
@@ -473,6 +524,12 @@ def _spans_for_field(text: str, field: str) -> tuple[EvidenceSpan, ...]:
                 candidates.append(EvidenceSpan(
                     "negation", NEGATED_OFFER, text[neg:m.end()],
                     neg, m.end(), field))
+                continue
+            post_neg = _post_negation_end(text, m.end())
+            if post_neg is not None:
+                candidates.append(EvidenceSpan(
+                    "negation", NEGATED_OFFER, text[m.start():post_neg],
+                    m.start(), post_neg, field))
                 continue
             qend = _question_end(text, m.end())
             if qend is not None:
