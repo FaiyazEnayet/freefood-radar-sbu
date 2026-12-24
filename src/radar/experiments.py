@@ -377,13 +377,18 @@ def _quality_without(text: str, disabled: set[str]) -> float:
     score = 0.45
     if "cuisine" not in disabled:
         for match in features.FOOD_RE.finditer(t):
-            score = max(score, 0.35 + 0.65 * features.CUISINE_WEIGHTS[match.group(0)])
+            keyword = features.canonical_variant(
+                features.CUISINE_VARIANTS, match.group(0))
+            score = max(score, 0.35 + 0.65 * features.CUISINE_WEIGHTS[keyword])
     if "meal" not in disabled:
-        # Mirror quality_score: each distinct signal counts once.
-        score += sum(features.MEAL_WORDS[word]
-                     for word in {m.group(0) for m in features.MEAL_RE.finditer(t)})
-        score += sum(features.SNACK_WORDS[word]
-                     for word in {m.group(0) for m in features.SNACK_RE.finditer(t)})
+        # Mirror quality_score: each distinct signal counts once, in
+        # singular or plural form alike.
+        score += sum(features.MEAL_WORDS[word] for word in {
+            features.canonical_variant(features.MEAL_VARIANTS, m.group(0))
+            for m in features.MEAL_RE.finditer(t)})
+        score += sum(features.SNACK_WORDS[word] for word in {
+            features.canonical_variant(features.SNACK_VARIANTS, m.group(0))
+            for m in features.SNACK_RE.finditer(t)})
     return min(max(score, 0.05), 1.5)
 
 
