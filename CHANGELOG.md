@@ -190,6 +190,32 @@
     public snapshot.
 
 ### Fixed
+- A free offer of any known food now reads as an explicit offer
+  (`src/radar/features.py`, `src/radar/experiments.py`, `digest.md`,
+  `tests/test_free_cuisine_offer_evidence.py`): the quality score
+  knew 33 cuisine keywords, but the offer patterns named only a
+  handful, so "Free tacos for everyone", "Free sushi night", and
+  "Free bagels in the lobby" classified as a bare mention with
+  insufficient evidence and stayed under the ranking threshold
+  however confident the classifier was. Only 6 of the 33 keywords
+  read as an explicit offer in "free <food>" wording. The offer,
+  complimentary, and negation patterns now derive from the same
+  cuisine vocabulary as the quality score, matched as whole words
+  in singular and plural form, so "free taco", "lunch will be
+  provided", "complimentary tacos", and "no tacos" all read
+  correctly, while "subs" inside "substance", "wings" inside
+  "drawings", and "soda" inside "sodality" no longer score as food.
+  The ambiguous singulars chip, wing, and sub are excluded from the
+  offer patterns, so a free chip design workshop, a free wing of
+  the museum, and a free sub for the teacher are not offers, while
+  free chips, wings, and subs still are.
+  Measured on the repository data: explicit evidence on labeled
+  positives rises from 19 of 80 to 41 of 80 with none appearing on
+  the 80 negatives, and on the seed events from 10 of 48 to 24 of
+  48; the regenerated fixture digest now ranks 24 seed events
+  instead of 10. The derived offer patterns join the ranking
+  config, so the ranking hash recorded in a snapshot names the new
+  recipe.
 - Negated offers stated after the food words no longer rank as
   offers (`src/radar/features.py`,
   `tests/test_negated_offer_wording.py`): the evidence layer caught

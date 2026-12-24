@@ -68,18 +68,106 @@ MEAL_WORDS = {"dinner": 0.25, "lunch": 0.25, "brunch": 0.20, "catered": 0.25,
 SNACK_WORDS = {"light refreshments": -0.25, "snacks": -0.15,
                "refreshments will be served": -0.10, "light snacks": -0.20}
 
-FREE_FOOD_PATTERNS = [
-    "free food", "free pizza", "free lunch", "free dinner", "free brunch",
-    "free snacks", "free boba", "free coffee", "free donuts", "free ice cream",
-    "food will be provided", "food provided", "lunch provided",
-    "dinner provided", "refreshments provided", "pizza will be served",
-    "free wings",
-]
 
-FOOD_RE = re.compile("|".join(sorted(CUISINE_WEIGHTS, key=len, reverse=True)))
-MEAL_RE = re.compile("|".join(sorted(MEAL_WORDS, key=len, reverse=True)))
-SNACK_RE = re.compile("|".join(sorted(SNACK_WORDS, key=len, reverse=True)))
-FREE_RE = re.compile("|".join(sorted(FREE_FOOD_PATTERNS, key=len, reverse=True)))
+def _word_variants(phrase: str) -> set[str]:
+    """Singular and plural forms of a keyword phrase.
+
+    Only the last word inflects: "spring rolls" also matches "spring
+    roll", "cookies" also matches "cookie", and "pizza" also matches
+    "pizzas". A trailing verb form ("catered", "refreshments will be
+    served") has no plural and yields only itself.
+    """
+    words = phrase.split()
+    last = words[-1]
+    variants = {phrase}
+    if last.endswith("ies"):
+        variants.add(" ".join(words[:-1] + [last[:-3] + "ie"]))
+    elif last.endswith(("ches", "shes", "sses", "xes", "zes")):
+        variants.add(" ".join(words[:-1] + [last[:-2]]))
+    elif last.endswith("s"):
+        variants.add(" ".join(words[:-1] + [last[:-1]]))
+    elif not last.endswith("ed"):
+        plural = last + ("es" if last.endswith(("ch", "sh", "s", "x", "z"))
+                         else "s")
+        variants.add(" ".join(words[:-1] + [plural]))
+    return variants
+
+
+def _variant_map(keywords) -> dict[str, str]:
+    """Every singular/plural variant mapped back to its keyword."""
+    variants: dict[str, str] = {}
+    for keyword in keywords:
+        for variant in _word_variants(keyword):
+            variants.setdefault(variant, keyword)
+    return variants
+
+
+# One food vocabulary drives the quality score, the mention check,
+# and the offer patterns below, in singular and plural form apart
+# from the ambiguous singulars named further down. A fork
+# that adds a cuisine keyword here gets its quality weight, its
+# "free <food>" offer wording, and its negation wording together,
+# instead of a food the score values but the evidence layer cannot
+# read as an offer.
+CUISINE_VARIANTS = _variant_map(CUISINE_WEIGHTS)
+MEAL_VARIANTS = _variant_map(MEAL_WORDS)
+SNACK_VARIANTS = _variant_map(SNACK_WORDS)
+
+# Generic food nouns that carry no cuisine weight but still name an
+# offer in "free breakfast", "lunch will be provided", and the like.
+GENERIC_OFFER_NOUNS = (
+    "food", "lunch", "dinner", "brunch", "breakfast", "snack",
+    "snacks", "meal", "meals", "refreshment", "refreshments",
+    "drink", "drinks", "beverage", "beverages",
+)
+
+# Singular forms whose common non-food senses would fabricate an
+# offer: a chip design workshop, a wing of the museum, and a sub for
+# the teacher are not food. The plurals (chips, wings, subs) keep
+# their offer reading, and the singulars still count toward the
+# quality score, where a bare mention is all they claim.
+AMBIGUOUS_SINGULAR_OFFER_NOUNS = frozenset({"chip", "wing", "sub"})
+
+_OFFER_NOUNS = sorted(
+    (set(CUISINE_VARIANTS) | set(GENERIC_OFFER_NOUNS))
+    - AMBIGUOUS_SINGULAR_OFFER_NOUNS
+)
+
+# Explicit-offer phrasings derived from the vocabulary above: a food
+# named as free, provided, or to be served is a stated offer, the
+# same reading "free pizza" and "food provided" always had, now for
+# every food the score knows. Negation, pricing, and bring-your-own
+# wording still contradict it in analyze_evidence.
+FREE_FOOD_PATTERNS = sorted(
+    {f"free {noun}" for noun in _OFFER_NOUNS}
+    | {f"{noun} provided" for noun in _OFFER_NOUNS}
+    | {f"{noun} will be provided" for noun in _OFFER_NOUNS}
+    | {f"{noun} will be served" for noun in _OFFER_NOUNS}
+)
+
+
+def _phrase_pattern(phrase: str) -> str:
+    """Regex for a keyword phrase, allowing hyphens between words."""
+    return r"[\s-]".join(re.escape(word) for word in phrase.split())
+
+
+def _alternation(phrases) -> str:
+    return "|".join(_phrase_pattern(p)
+                    for p in sorted(phrases, key=len, reverse=True))
+
+
+def canonical_variant(variants: dict[str, str], matched: str) -> str:
+    """The keyword a matched variant belongs to ("taco" -> "tacos")."""
+    return variants[" ".join(matched.lower().replace("-", " ").split())]
+
+
+# Whole words only: "subs" inside "substance", "wings" inside
+# "drawings", and "soda" inside "sodality" are not food, and a
+# singular "taco" is the same signal as "tacos".
+FOOD_RE = re.compile(r"\b(?:" + _alternation(CUISINE_VARIANTS) + r")\b")
+MEAL_RE = re.compile(r"\b(?:" + _alternation(MEAL_VARIANTS) + r")\b")
+SNACK_RE = re.compile(r"\b(?:" + _alternation(SNACK_VARIANTS) + r")\b")
+FREE_RE = re.compile(r"\b(?:" + _alternation(FREE_FOOD_PATTERNS) + r")\b")
 
 # The digest ranking threshold, defined once here so it is versioned
 # with the rest of the ranking recipe instead of floating as a bare
@@ -109,16 +197,19 @@ def quality_score(text: str) -> tuple[float, list[str]]:
     score = 0.45  # prior: an average free-food mention
     hits: list[str] = []
     for m in FOOD_RE.finditer(t):
-        w = CUISINE_WEIGHTS[m.group(0)]
+        keyword = canonical_variant(CUISINE_VARIANTS, m.group(0))
+        w = CUISINE_WEIGHTS[keyword]
         score = max(score, 0.35 + 0.65 * w)
-        hits.append(m.group(0))
+        hits.append(keyword)
     # Each distinct meal/snack signal counts once: a title and
     # description both saying "dinner" describe one meal, not two.
     # Distinct signals still stack (dinner plus catered plus buffet).
-    meal_hits = {m.group(0) for m in MEAL_RE.finditer(t)}
+    meal_hits = {canonical_variant(MEAL_VARIANTS, m.group(0))
+                 for m in MEAL_RE.finditer(t)}
     score += sum(MEAL_WORDS[word] for word in meal_hits)
     hits.extend(meal_hits)
-    snack_hits = {m.group(0) for m in SNACK_RE.finditer(t)}
+    snack_hits = {canonical_variant(SNACK_VARIANTS, m.group(0))
+                  for m in SNACK_RE.finditer(t)}
     score += sum(SNACK_WORDS[word] for word in snack_hits)
     hits.extend(snack_hits)
     return min(max(score, 0.05), 1.5), sorted(set(hits))
@@ -126,7 +217,8 @@ def quality_score(text: str) -> tuple[float, list[str]]:
 
 def free_food_keywords(text: str) -> list[str]:
     t = text.lower()
-    return sorted({m.group(0) for m in FREE_RE.finditer(t)})
+    return sorted({" ".join(m.group(0).replace("-", " ").split())
+                   for m in FREE_RE.finditer(t)})
 
 
 def heuristic_ranking_score(probability: float, text: str) -> tuple[float, float, list[str]]:
@@ -172,8 +264,10 @@ CAVEAT_CATEGORIES = (
 # Categories that directly contradict a complimentary offer.
 HARD_NEGATIVE_CATEGORIES = (PRICED_SALE, BRING_YOUR_OWN, NEGATED_OFFER)
 
-_FOOD_NOUN = (r"(food|pizza|lunch|dinner|brunch|breakfast|snacks?|"
-              r"refreshments|coffee|drinks?|beverages|bagels|donuts)")
+# The same offer vocabulary as FREE_FOOD_PATTERNS, so "complimentary
+# tacos" and "tacos on us" read as offers just as "complimentary
+# lunch" and "brunch is on us" always did.
+_FOOD_NOUN = r"(?:" + _alternation(_OFFER_NOUNS) + r")"
 
 EXPLICIT_OFFER_RE = re.compile(
     r"\bcomplimentary\b[^.;]{0,40}\b" + _FOOD_NOUN + r"\b"
@@ -187,9 +281,9 @@ BRING_YOUR_OWN_RE = re.compile(
     r"\bbring your own\b|\bbyob?\b|\bpack your own\b"
     r"|\bbring a (bagged )?lunch\b",
 )
-_NEGATED_NOUN = (r"(food|pizza|lunch|dinner|brunch|breakfast|snacks?|"
-                 r"refreshments|coffee|boba|donuts|doughnuts|bagels|wings|"
-                 r"ice cream|meals?|drinks?|beverages)")
+# Negation covers the same vocabulary: "no tacos" and "tacos will
+# not be served" contradict an offer as plainly as "no pizza" did.
+_NEGATED_NOUN = _FOOD_NOUN
 NEGATED_OFFER_RE = re.compile(
     r"\bno " + _NEGATED_NOUN + r"\b"
     # Negation after the food words negates just as surely as negation
@@ -225,8 +319,8 @@ LIMITED_QUANTITY_RE = re.compile(
     r"|\bonly \d+ (spots|seats|servings|portions)\b",
 )
 GENERIC_FOOD_RE = re.compile(
-    r"\b(food|refreshments|snacks?|lunch|dinner|breakfast|brunch|meals?|"
-    r"drinks?|beverages|coffee)\b",
+    r"\b(food|refreshments?|snacks?|lunch|dinner|breakfast|brunch|meals?|"
+    r"drinks?|beverages?|coffee)\b",
 )
 
 # Case-insensitive copies of the evidence patterns, for span
@@ -378,6 +472,10 @@ RANKING_CONFIG = {
     "cuisine_weights": CUISINE_WEIGHTS,
     "meal_words": MEAL_WORDS,
     "snack_words": SNACK_WORDS,
+    # The derived offer phrasings are part of the recipe: changing
+    # the vocabulary changes which listings read as explicit offers,
+    # so the hash recorded in a snapshot must change with it.
+    "free_food_patterns": FREE_FOOD_PATTERNS,
 }
 
 
