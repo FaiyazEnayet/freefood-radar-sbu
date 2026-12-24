@@ -13,7 +13,10 @@ words ("subs" in "substance", "wings" in "drawings", "soda" in
 
 The offer, complimentary, and negation patterns now derive from the
 same cuisine vocabulary as the quality score, matched as whole words
-in singular and plural form. On the repository labeled set, explicit
+in singular and plural form, except the ambiguous singulars chip,
+wing, and sub, whose non-food senses (a chip design workshop, a wing
+of the museum, a sub for the teacher) must not read as offers while
+their plurals still do. On the repository labeled set, explicit
 evidence on positive examples rises from 19 of 80 to 41 of 80 with
 no explicit evidence appearing on the 80 negatives; on the seed
 events it rises from 10 of 48 to 24 of 48.
@@ -52,9 +55,14 @@ FREE_OFFERS = [f"Free {food} for everyone at noon."
 ]
 
 # Wording that must not become an offer: priced, negated, bring your
-# own, free admission with food merely mentioned, and food keywords
-# hiding inside unrelated words.
+# own, free admission with food merely mentioned, food keywords
+# hiding inside unrelated words, and the ambiguous singulars chip,
+# wing, and sub in their non-food senses (their plurals stay offers,
+# covered by FREE_OFFERS above).
 NOT_OFFERS = [
+    "Free chip design workshop",
+    "Free wing of the museum",
+    "Free sub for the teacher",
     "Tacos for sale at the food truck, $5 each.",
     "No free tacos tonight.",
     "Free tacos will not be served.",

@@ -103,7 +103,8 @@ def _variant_map(keywords) -> dict[str, str]:
 
 
 # One food vocabulary drives the quality score, the mention check,
-# and the offer patterns below, in singular and plural form. A fork
+# and the offer patterns below, in singular and plural form apart
+# from the ambiguous singulars named further down. A fork
 # that adds a cuisine keyword here gets its quality weight, its
 # "free <food>" offer wording, and its negation wording together,
 # instead of a food the score values but the evidence layer cannot
@@ -120,7 +121,17 @@ GENERIC_OFFER_NOUNS = (
     "drink", "drinks", "beverage", "beverages",
 )
 
-_OFFER_NOUNS = sorted(set(CUISINE_VARIANTS) | set(GENERIC_OFFER_NOUNS))
+# Singular forms whose common non-food senses would fabricate an
+# offer: a chip design workshop, a wing of the museum, and a sub for
+# the teacher are not food. The plurals (chips, wings, subs) keep
+# their offer reading, and the singulars still count toward the
+# quality score, where a bare mention is all they claim.
+AMBIGUOUS_SINGULAR_OFFER_NOUNS = frozenset({"chip", "wing", "sub"})
+
+_OFFER_NOUNS = sorted(
+    (set(CUISINE_VARIANTS) | set(GENERIC_OFFER_NOUNS))
+    - AMBIGUOUS_SINGULAR_OFFER_NOUNS
+)
 
 # Explicit-offer phrasings derived from the vocabulary above: a food
 # named as free, provided, or to be served is a stated offer, the

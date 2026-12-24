@@ -205,6 +205,10 @@
   provided", "complimentary tacos", and "no tacos" all read
   correctly, while "subs" inside "substance", "wings" inside
   "drawings", and "soda" inside "sodality" no longer score as food.
+  The ambiguous singulars chip, wing, and sub are excluded from the
+  offer patterns, so a free chip design workshop, a free wing of
+  the museum, and a free sub for the teacher are not offers, while
+  free chips, wings, and subs still are.
   Measured on the repository data: explicit evidence on labeled
   positives rises from 19 of 80 to 41 of 80 with none appearing on
   the 80 negatives, and on the seed events from 10 of 48 to 24 of
