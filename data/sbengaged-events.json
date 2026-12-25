@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "classification": "public_source_snapshot",
-  "fetched_at": "2026-12-24T17:43:30.092080+00:00",
-  "accepted_snapshot_id": "0d9f5a1345d9d6c0ec697b1edfd0ee5dd8608ce92359973b6cd4cf1372022446",
-  "refresh_attempt_id": "8c5a3202d998467473cd1e74d2fad3da10b673eb7ff9286a3d05d58458929064",
+  "fetched_at": "2026-12-25T17:44:09.205756+00:00",
+  "accepted_snapshot_id": "b5b7e94c2b892ba69b05d78aeb90e04ca9f5a27122ac25357fe8fcbbf67cf7ea",
+  "refresh_attempt_id": "3ee90d1d40b919d9f04270a6179b8cf865378bbc902c958a70ff2f9712cbd14c",
   "source": {
     "name": "SB Engaged public calendar",
     "url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
     "listing_url": "https://sbengaged.stonybrook.edu/events",
     "final_url": "https://static-prod-us-east-1.campusgroups.com:443/ical/stonybrook/ical_stonybrook.ics",
-    "etag": "\"9203d0e21912be0ccaa519d61ccfb529\"",
-    "last_modified": "Wed, 23 Dec 2026 23:01:25 GMT",
+    "etag": "\"d307aa747d7e708de42291a697cb6d4f\"",
+    "last_modified": "Thu, 24 Dec 2026 17:43:05 GMT",
     "not_modified": false,
     "conditional_request": true,
     "attempts": 1
@@ -71,8 +71,8 @@
       },
       "python_version": "3.12.16",
       "ranking_sha256": "ff8593bc1bdb135120f9b0da3818718729b56195871e32a4ca3b066171474b5b",
-      "model_artifact_sha256": "a81fb2cf63f29b3886cda7c8cbbd26451c9504689434dd40ef855edf1a97c743",
-      "provenance_id": "5109c906aa052acd81bd30b9a4ff837e2bd59371397b44f1f7e87abebbd15d13",
+      "model_artifact_sha256": "c99fcd37b8b19579bf4328d468e435eb55de9b4a94858bf4e7a1db1bd6a5c831",
+      "provenance_id": "5fc8ec131fb5c2f72fc332edac68267b3baf290a6cad86359842a2982520a6b7",
       "probe_predictions": {
         "Free pizza at the club meeting, all welcome.": [
           0.4350355504390328,
@@ -93,14 +93,14 @@
         "n_total": 160
       }
     },
-    "provenance_id": "5109c906aa052acd81bd30b9a4ff837e2bd59371397b44f1f7e87abebbd15d13",
+    "provenance_id": "5fc8ec131fb5c2f72fc332edac68267b3baf290a6cad86359842a2982520a6b7",
     "validation": "Historical labeled-text evaluation is not validated live-feed precision/recall",
     "estimate_notice": "Snapshot scores are unverified model estimates (classifier signal combined with deterministic text evidence), not confirmed free-food listings",
     "schema_version": 2
   },
   "diagnostics": {
-    "source_components": 7002,
-    "unique_uids": 7002,
+    "source_components": 6943,
+    "unique_uids": 6943,
     "cancelled": 0,
     "invalid_records": 0,
     "invalid_uid_records": 0,
@@ -108,21 +108,21 @@
     "unorderable_records": 0,
     "unsupported_recurrence": 0,
     "unknown_duration_events": 0,
-    "out_of_window": 6987,
-    "selected_events": 15,
-    "source_sha256": "f285aedbadd7bb01a2582d99875f7663d9e076d08a616ed895b9190184a5115a",
-    "window_start": "2026-12-24T17:43:30.092080+00:00",
-    "window_end": "2027-01-07T17:43:30.092080+00:00",
+    "out_of_window": 6926,
+    "selected_events": 17,
+    "source_sha256": "8452d76bad43cb6a96f5be5e60d6a9ef935bbf2ff469caf6710d5292776fa44f",
+    "window_start": "2026-12-25T17:44:09.205756+00:00",
+    "window_end": "2027-01-08T17:44:09.205756+00:00",
     "schema_version": 2,
     "count_change": "grew",
-    "previous_selected_events": 13,
+    "previous_selected_events": 15,
     "event_delta": {
       "basis": "previous_accepted_snapshot",
       "counts": {
-        "added": 2,
+        "added": 3,
         "removed": 0,
         "cancelled": 0,
-        "out_of_window": 0,
+        "out_of_window": 1,
         "time_rescheduled": 0,
         "venue_disclosed": 0,
         "venue_withheld": 0,
@@ -131,18 +131,21 @@
         "description_updated": 0,
         "score_changed": 0,
         "updated": 0,
-        "unchanged": 13,
-        "previous_events": 13,
-        "current_events": 15
+        "unchanged": 14,
+        "previous_events": 15,
+        "current_events": 17
       },
       "categories": {
         "added": [
-          "0bda212f4462c66e005d",
-          "961bbb48fb244865b03c"
+          "07cbcf4857fc06af4550",
+          "a0be34c0a1c9619968b9",
+          "e80bedae3e84fb6620ea"
         ],
         "removed": [],
         "cancelled": [],
-        "out_of_window": [],
+        "out_of_window": [
+          "02e44db3add74666b0ac"
+        ],
         "time_rescheduled": [],
         "venue_disclosed": [],
         "venue_withheld": [],
@@ -154,10 +157,21 @@
       "transitions": [
         {
           "id": "02e44db3add74666b0ac",
-          "kind": "unchanged",
-          "categories": [],
+          "kind": "out_of_window",
+          "categories": [
+            "out_of_window"
+          ],
           "fingerprint_before": "d9fd8e31d08e7c94452a9007210d877be7fe7e4f7a13c6c02ff50e44e1dd6054",
-          "fingerprint_after": "d9fd8e31d08e7c94452a9007210d877be7fe7e4f7a13c6c02ff50e44e1dd6054"
+          "fingerprint_after": null
+        },
+        {
+          "id": "07cbcf4857fc06af4550",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "10dc74ddb9923059e7272e0017b8fe5aabf6562a8b7b15113c901fec162b0164"
         },
         {
           "id": "08903324fb7dbf453049",
@@ -168,11 +182,9 @@
         },
         {
           "id": "0bda212f4462c66e005d",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "766dd3209ec2cf703b674cc5201dea719eb7b172cbfa6452aed502750d38ef82",
           "fingerprint_after": "766dd3209ec2cf703b674cc5201dea719eb7b172cbfa6452aed502750d38ef82"
         },
         {
@@ -198,11 +210,9 @@
         },
         {
           "id": "961bbb48fb244865b03c",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "1e5cb1245324125cf367cb2e26031df349befe46f7ad604f149e8d948fdf5d4b",
           "fingerprint_after": "1e5cb1245324125cf367cb2e26031df349befe46f7ad604f149e8d948fdf5d4b"
         },
         {
@@ -211,6 +221,15 @@
           "categories": [],
           "fingerprint_before": "841bfca85629f010e9d0265c2b6e3ed5198d08604d7525801a6dccc92b7a0c5e",
           "fingerprint_after": "841bfca85629f010e9d0265c2b6e3ed5198d08604d7525801a6dccc92b7a0c5e"
+        },
+        {
+          "id": "a0be34c0a1c9619968b9",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "9aa7a08bd6316c6fc81e18c87829014cad8a4510ce440e7f4137d889b1b00dba"
         },
         {
           "id": "a3107cf82d6577a948c0",
@@ -246,6 +265,15 @@
           "categories": [],
           "fingerprint_before": "cc7c8eeb78ebdf8e158e401ce48bdc73379a533cf333321209dae704e5b379f2",
           "fingerprint_after": "cc7c8eeb78ebdf8e158e401ce48bdc73379a533cf333321209dae704e5b379f2"
+        },
+        {
+          "id": "e80bedae3e84fb6620ea",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "259aab87a3890e6f8c843b24bff4ece6536c6aa83c7f6fa04d6b7396831e04f6"
         },
         {
           "id": "e8c63919e4a5b4aa807a",
@@ -320,38 +348,6 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.231497,
-      "evidence_categories": [
-        "insufficient_evidence"
-      ],
-      "access_caveats": [],
-      "eligibility": "unspecified",
-      "evidence_status": "insufficient_evidence",
-      "evidence_spans": [],
-      "schema_version": 2
-    },
-    {
-      "id": "02e44db3add74666b0ac",
-      "uid": "18e87679cf64a3cc1186b3137b0eabe311242026_7:53:07_AM@campusgroups.com",
-      "sequence": 6,
-      "title": "Keystone Quaker and Storm Collegiate Classic",
-      "description": "In this two tournaments, the team will compete with 50 teams in order to raise their national ranking , in December\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393570",
-      "club": "The Bowling Club",
-      "location": "",
-      "location_visibility": "withheld_by_source",
-      "starts_at": "2026-12-19T11:00:00+00:00",
-      "ends_at": "2026-12-24T23:00:00+00:00",
-      "all_day": false,
-      "timezone": "America/New_York",
-      "floating_time_assumed": false,
-      "duration_unknown": false,
-      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393570",
-      "source": "sbengaged",
-      "source_updated_at": "2026-11-30T15:01:24+00:00",
-      "food_probability": 0.137223,
-      "score": 0.06175035000000001,
-      "food_keywords": [],
-      "food_verified": false,
-      "offer_likelihood": 0.137223,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -750,14 +746,110 @@
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
       "schema_version": 2
+    },
+    {
+      "id": "07cbcf4857fc06af4550",
+      "uid": "f602b584674a945eaaaa2f9dbed66def1282026_11:21:54_AM@campusgroups.com",
+      "sequence": 1,
+      "title": "Visa Ready: Navigating Visa Applications, Renewals & Travel with Confidence",
+      "description": "Join Travis Feuerbacher of ZF Visa and Immigration, a former U.S. Department of State Consular Officer, for practical tips on the student visa application process, completing the DS-160, visa interviews, renewals, and international travel. The session includes a live Q&A and is open to all incoming and continuing F-1 and J-1 students.\n\n\nClick to Register!\n\nMeeting Link: https://stonybrook.zoom.us/meeting/register/K59zZXTpQXqUhcR_ERXd0g#/registration\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=393981",
+      "club": "Office of Global Affairs",
+      "location": "Online Event",
+      "location_visibility": "public",
+      "starts_at": "2027-01-08T01:00:00+00:00",
+      "ends_at": "2027-01-08T02:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=393981",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-08T16:26:43+00:00",
+      "food_probability": 0.129838,
+      "score": 0.0584271,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.129838,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
+    },
+    {
+      "id": "e80bedae3e84fb6620ea",
+      "uid": "0b15f5c57ae722061b9807a5f94ff12e10162026_1:25:34_AM@campusgroups.com",
+      "sequence": 1,
+      "title": "Ice Hockey Practice",
+      "description": "DI Ice Hockey club practices\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=384192",
+      "club": "Ice Hockey",
+      "location": "The Rinx, 660 Terry Road, Hauppauge, NY 11788, United States",
+      "location_visibility": "public",
+      "starts_at": "2027-01-08T03:00:00+00:00",
+      "ends_at": "2027-01-08T04:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=384192",
+      "source": "sbengaged",
+      "source_updated_at": "2026-10-16T05:25:34+00:00",
+      "food_probability": 0.219359,
+      "score": 0.09871155,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.219359,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
+    },
+    {
+      "id": "a0be34c0a1c9619968b9",
+      "uid": "f60fcc4e0cee7d70ba9271db0022dac2912026_8:15:57_PM@campusgroups.com",
+      "sequence": 10,
+      "title": "⛷️ Ski & Snowboard Club: Winter Break Trip to Palisades Lake Tahoe 🏂",
+      "description": "⛷️ Ski & Snowboard Club: Winter Break Trip to Palisades Lake Tahoe 🏂\n\nGet ready to kick off the new year on the slopes! ❄️🏔️ Join the Ski & Snowboard Club for an unforgettable 7-day Winter Break trip to Palisades Lake Tahoe from January 8–14th!\n\nWhether you’re an experienced skier or snowboarder or hitting the slopes for the first time, this trip is a great opportunity to ride, explore, and spend Winter Break with the club. Expect 5 days of skiing & snowboarding, breathtaking mountain views, good vibes, and an unforgettable trip with friends!\n\n📍 Location: Palisades Lake Tahoe\n📅 Dates: January 8–14th\n⛷️🏂 Trip Length: 7 Days\n\n*Registering On SBEngaged For This Event Does Not Secure Your Spot* \n\nMore details about Transportation, Lodging, Mountain(s), Pricing, and Registration will be announced soon on our Instagram, GroupMe, and Discord. Stay tuned and get ready for Tahoe! 🌲❄️🏔️\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=382835",
+      "club": "Ski and Snowboard Club at Stony Brook",
+      "location": "Palisades Lake Tahoe, 1960 Olympic Valley Road, Olympic Valley, CA 96146, United States",
+      "location_visibility": "public",
+      "starts_at": "2027-01-08T11:00:00+00:00",
+      "ends_at": "2027-01-14T23:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=382835",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-02T19:32:58+00:00",
+      "food_probability": 0.139898,
+      "score": 0.0629541,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.139898,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "schema_version": 2
     }
   ],
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
-    "source_sha256": "f285aedbadd7bb01a2582d99875f7663d9e076d08a616ed895b9190184a5115a",
-    "source_etag": "\"9203d0e21912be0ccaa519d61ccfb529\"",
-    "source_last_modified": "Wed, 23 Dec 2026 23:01:25 GMT",
+    "source_sha256": "8452d76bad43cb6a96f5be5e60d6a9ef935bbf2ff469caf6710d5292776fa44f",
+    "source_etag": "\"d307aa747d7e708de42291a697cb6d4f\"",
+    "source_last_modified": "Thu, 24 Dec 2026 17:43:05 GMT",
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   }
 }
