@@ -30,6 +30,10 @@ class Event:
     # Literal evidence spans (features.EvidenceSpan dicts) quoting the
     # title/description at recorded character offsets; empty until scored.
     evidence_spans: list[dict] = field(default_factory=list)
+    # Dietary and allergen evidence (radar.dietary.analyze_dietary):
+    # stated, contradicted, and unknown kept apart, with literal
+    # spans. Empty until scored; unknown never means suitable.
+    dietary_evidence: dict = field(default_factory=dict)
 
     def text(self) -> str:
         return f"{self.title}\n{self.description}".strip()

@@ -39,12 +39,41 @@ def _plain(value) -> str:
     return BeautifulSoup(str(value or ""), "html.parser").get_text(" ", strip=True)
 
 
-def _date(value) -> tuple[datetime, bool, bool]:
+def _local_time_status(value: datetime) -> str | None:
+    """Classify a zoned local time around a daylight-saving transition.
+
+    A wall time inside the spring-forward gap does not exist, and a
+    wall time in the fall-back overlap happens twice. ZoneInfo
+    silently picks an offset for both, which moves a gap time by an
+    hour and guesses which overlap occurrence was meant. Round-tripping
+    each fold through UTC tells the two apart: both folds valid means
+    ambiguous, neither valid means nonexistent.
+    """
+    if not isinstance(value.tzinfo, ZoneInfo):
+        return None
+    folds = [value.replace(fold=fold) for fold in (0, 1)]
+    if folds[0].utcoffset() == folds[1].utcoffset():
+        return None
+    valid = []
+    for fold in folds:
+        round_trip = fold.astimezone(timezone.utc).astimezone(value.tzinfo)
+        valid.append(round_trip.replace(tzinfo=None)
+                     == value.replace(tzinfo=None)
+                     and round_trip.utcoffset() == fold.utcoffset())
+    if all(valid):
+        return "ambiguous"
+    if not any(valid):
+        return "nonexistent"
+    return None
+
+
+def _date(value) -> tuple[datetime, bool, bool, str | None]:
     if isinstance(value, datetime):
         floating = value.tzinfo is None
-        return value.replace(tzinfo=NY) if floating else value, False, floating
+        resolved = value.replace(tzinfo=NY) if floating else value
+        return resolved, False, floating, _local_time_status(resolved)
     if isinstance(value, date):
-        return datetime.combine(value, time.min, NY), True, False
+        return datetime.combine(value, time.min, NY), True, False, None
     raise ValueError("missing or invalid DTSTART")
 
 
@@ -70,6 +99,7 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
     newest = {}
     no_uid = 0
     unorderable = 0
+    revision_ties = 0
     recurrence = None
     for item in components:
         uid = str(item.get("UID", "")).strip()
@@ -107,21 +137,46 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
             # another variant; it is dropped and counted, never guessed.
             unorderable += 1
             continue
+        if sequence < 0:
+            # SEQUENCE is a non-negative revision counter (RFC 5545
+            # section 3.8.7.4); a negative value cannot be ordered
+            # against real revisions and is dropped, not coerced.
+            unorderable += 1
+            continue
         modified = item.decoded("LAST-MODIFIED", datetime.min.replace(tzinfo=timezone.utc))
-        if not isinstance(modified, datetime):
+        if not isinstance(modified, datetime) or modified.tzinfo is None:
+            # LAST-MODIFIED is defined in UTC. A floating value is
+            # malformed, so it earns no ordering credit instead of
+            # being silently read as UTC.
             modified = datetime.min.replace(tzinfo=timezone.utc)
-        modified = modified.replace(tzinfo=timezone.utc) if modified.tzinfo is None else modified
         # Revision precedence follows iTIP message sequencing (RFC 5546
         # section 2.1.5, rule 2): within one identity, the highest SEQUENCE
         # obsoletes every lower revision, because SEQUENCE is the revision
         # counter (RFC 5545 section 3.8.7.4), incremented on every
         # significant change, cancellations included (RFC 5546 section
         # 2.1.4). LAST-MODIFIED is only a secondary key here; an exact tie
-        # keeps the first occurrence, so a later exact duplicate (a
-        # retransmission, not a revision) cannot override it.
+        # An exact tie with identical content is a retransmission and
+        # collapses to one record. An exact tie with different content
+        # is a conflict the ordering keys cannot settle; keeping
+        # whichever arrived first would make the snapshot depend on
+        # feed order. An explicit cancellation wins such a tie, so a
+        # cancelled listing is never reanimated by ordering luck, and
+        # any other conflict breaks deterministically on the content
+        # hash. Either way the conflict is counted in diagnostics.
         key = (sequence, modified)
+        content_hash = sha256(item.to_ical()).hexdigest()
         if identity not in newest or key > newest[identity][0]:
-            newest[identity] = (key, item)
+            newest[identity] = (key, item, content_hash)
+        elif key == newest[identity][0] and content_hash != newest[identity][2]:
+            revision_ties += 1
+            cancelled_now = str(item.get("STATUS", "")).upper() == "CANCELLED"
+            cancelled_kept = str(
+                newest[identity][1].get("STATUS", "")).upper() == "CANCELLED"
+            if cancelled_now and not cancelled_kept:
+                newest[identity] = (key, item, content_hash)
+            elif cancelled_now == cancelled_kept \
+                    and content_hash > newest[identity][2]:
+                newest[identity] = (key, item, content_hash)
     if recurrence is not None:
         (ruid, rrid), prop = recurrence
         where = f"UID {ruid}" if ruid else "a component without a UID"
@@ -137,7 +192,7 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
     invalid_uid = 0
     unknown_duration = 0
     until = now + timedelta(days=days)
-    for (uid, _instance), ((sequence, _modified), item) in newest.items():
+    for (uid, _instance), ((sequence, _modified), item, _hash) in newest.items():
         if str(item.get("STATUS", "")).upper() == "CANCELLED":
             cancelled += 1
             # Record which identity the source explicitly cancelled, as
@@ -147,14 +202,26 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
             cancelled_event_ids.append(sha256(uid.encode()).hexdigest()[:20])
             continue
         try:
-            start, all_day, floating = _date(item.decoded("DTSTART"))
+            start, all_day, floating, start_status = _date(
+                item.decoded("DTSTART"))
+            if start_status == "nonexistent":
+                raise ValueError(
+                    "DTSTART is a local time that does not exist "
+                    "(daylight-saving gap)")
+            ambiguous_local_time = start_status == "ambiguous"
             has_dtend = item.get("DTEND") is not None
             has_duration = item.get("DURATION") is not None
             if has_dtend and has_duration:
                 raise ValueError("DTEND and DURATION must not both be present")
             if has_dtend:
                 end_value = item.decoded("DTEND", None)
-                end = _date(end_value)[0]
+                end, _end_all_day, _end_floating, end_status = _date(
+                    end_value)
+                if end_status == "nonexistent":
+                    raise ValueError(
+                        "DTEND is a local time that does not exist "
+                        "(daylight-saving gap)")
+                ambiguous_local_time = ambiguous_local_time or end_status == "ambiguous"
                 if all_day and isinstance(end_value, date) and not isinstance(end_value, datetime):
                     # A date DTEND is an exclusive end: it must be strictly
                     # later than the DTSTART date, not equal to it.
@@ -208,6 +275,7 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
             location_visibility="withheld_by_source" if withheld else ("public" if location else "not_listed"),
             starts_at=start.isoformat(), ends_at=end.isoformat() if end else None,
             all_day=all_day, timezone="America/New_York", floating_time_assumed=floating,
+            ambiguous_local_time=ambiguous_local_time,
             duration_unknown=duration_unknown,
             url=url, source="sbengaged", source_updated_at=updated.isoformat() if isinstance(updated, datetime) else None,
             food_probability=None, score=None, food_keywords=[], food_verified=False,
@@ -229,6 +297,7 @@ def parse_calendar(raw: bytes, now: datetime, days: int = 14) -> tuple[list[dict
         invalid_records=invalid_records, invalid_uid_records=invalid_uid,
         no_uid_records=no_uid, unorderable_records=unorderable,
         unsupported_recurrence=0, unknown_duration_events=unknown_duration,
+        revision_tie_conflicts=revision_ties,
         out_of_window=out_of_window, selected_events=len(events),
         source_sha256=sha256(raw).hexdigest(),
         window_start=now.isoformat(), window_end=until.isoformat(),
