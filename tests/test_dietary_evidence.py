@@ -399,3 +399,57 @@ def test_questioned_or_hedged_claims_are_unknown():
 def test_not_free_from_is_a_warning_not_a_claim():
     found = allergens("Social", "Not peanut-free snacks.")
     assert found["peanut"]["status"] == "may_contain"
+
+
+def test_questioned_allergen_claims_are_unknown():
+    evidence = analyze_dietary("Lunch", "Is the pizza peanut-free?")
+    assert "peanut" not in evidence["allergens"]
+    verdict = evaluate_dietary(evidence, avoid_allergens=["peanut"])
+    assert verdict["verdict"] == "unknown"
+    asked_contains = analyze_dietary("Lunch", "Does this contain peanuts?")
+    assert "peanut" not in asked_contains["allergens"]
+
+
+def test_hedged_allergen_contains_and_may_contain():
+    assert "peanut" not in allergens("Social", "Maybe contains peanuts.")
+    assert "peanut" not in allergens("Social", "Maybe peanut-free snacks.")
+    may = allergens("Social", "Might contain traces of peanuts.")
+    assert may["peanut"]["status"] == "may_contain"
+
+
+def test_no_gluten_does_not_mark_wheat_free_from():
+    for text in (
+        "No gluten in the sauce.",
+        "Without gluten ingredients.",
+        "Does not contain gluten.",
+    ):
+        evidence = analyze_dietary("Dinner", text)
+        assert "wheat" not in evidence["allergens"], text
+        verdict = evaluate_dietary(evidence, avoid_allergens=["wheat"])
+        assert verdict["verdict"] == "unknown", text
+
+
+def test_hyphenated_nut_butter_is_not_dairy():
+    found = allergens("Social", "Free peanut-butter sandwiches.")
+    assert found["peanut"]["status"] == "stated_contains"
+    assert found.get("milk", {}).get("status") != "stated_contains"
+    almond = allergens("Social", "Free almond-butter toast.")
+    assert almond["tree_nut"]["status"] == "stated_contains"
+    assert almond.get("milk", {}).get("status") != "stated_contains"
+    gallery = allergens("Social", "Peanut-gallery comments, free soda.")
+    assert "peanut" not in gallery
+
+
+def test_allergen_scope_resolution_is_order_independent():
+    first = allergens("Lunch", "Peanut-free options. Peanut-free snacks.")
+    second = allergens("Lunch", "Peanut-free snacks. Peanut-free options.")
+    assert first["peanut"]["scope"] == "options"
+    assert second["peanut"]["scope"] == "options"
+    verdict_a = evaluate_dietary(
+        analyze_dietary("Lunch", "Peanut-free options. Peanut-free snacks."),
+        avoid_allergens=["peanut"])
+    verdict_b = evaluate_dietary(
+        analyze_dietary("Lunch", "Peanut-free snacks. Peanut-free options."),
+        avoid_allergens=["peanut"])
+    assert verdict_a["verdict"] == "unknown"
+    assert verdict_b["verdict"] == "unknown"
