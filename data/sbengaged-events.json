@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "classification": "public_source_snapshot",
-  "fetched_at": "2026-12-27T17:23:06.615014+00:00",
-  "accepted_snapshot_id": "5f52a4c2c7bd0dccf51318100282e2f24f6548aae1ac9ae7f7d0999669318261",
-  "refresh_attempt_id": "7ba54bd91409629fa3df4a5d97422f9761d776fc5a93de3e431d87bf563d858e",
+  "fetched_at": "2026-12-28T10:35:38.047796+00:00",
+  "accepted_snapshot_id": "c19163a2aec10c583e7ec815611b8fede59c006748b8b7a7327970656f19d962",
+  "refresh_attempt_id": "bd4d1f3c2feb3a1ac73c1a22b567fdbb4b564eae20b77759b46e74d7fec3c195",
   "source": {
     "name": "SB Engaged public calendar",
     "url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
     "listing_url": "https://sbengaged.stonybrook.edu/events",
     "final_url": "https://static-prod-us-east-1.campusgroups.com:443/ical/stonybrook/ical_stonybrook.ics",
-    "etag": "\"b51df6459beb339c67011b7560c0f0bc\"",
-    "last_modified": "Sun, 27 Dec 2026 04:50:21 GMT",
+    "etag": "\"34df55736025f5f253eefbf95b02ae35\"",
+    "last_modified": "Mon, 28 Dec 2026 04:19:16 GMT",
     "not_modified": false,
     "conditional_request": true,
     "attempts": 1
@@ -51,6 +51,8 @@
       }
     },
     "config_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
+    "dietary_evidence_version": 1,
+    "dietary_config_sha256": "80811a8b0e6ecb9903375cd9404c078b17ef8587f99faa343206e7d7dc0765e5",
     "provenance": {
       "config_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
       "labeled_sha256": "d98c22bae122721aa940826d90df4fd0d42880346de59c8d021a2cfc48ef75fe",
@@ -70,9 +72,9 @@
         "tzdata": "2026.6"
       },
       "python_version": "3.12.16",
-      "ranking_sha256": "ff8593bc1bdb135120f9b0da3818718729b56195871e32a4ca3b066171474b5b",
-      "model_artifact_sha256": "e7e3223ab876b15ebfbe1fdc3ca2757fce528a7d69d958ce47e39fe13a36861a",
-      "provenance_id": "cb8f147c12b43fe288721142f0cd46344450baf0d6b7ac67e62b1b06d5df924c",
+      "ranking_sha256": "b43da82ebf903b972ee6cef2c1a9dcd554faa61ac194cd2d777afe20565e1b51",
+      "model_artifact_sha256": "d68202f62249e8dedf29aea4fde565645b15ef1c4d8fa1fd388462f8c47545dd",
+      "provenance_id": "f13a2ace8d621efca0aaff66af52d760136877a146842a895f2686d4c1251b92",
       "probe_predictions": {
         "Free pizza at the club meeting, all welcome.": [
           0.4350355504390328,
@@ -80,7 +82,7 @@
         ],
         "Midterm review session in the library, bring your notes.": [
           0.9707344051776321,
-          0.029265594822367885
+          0.029265594822367864
         ]
       },
       "evaluation": {
@@ -93,14 +95,14 @@
         "n_total": 160
       }
     },
-    "provenance_id": "cb8f147c12b43fe288721142f0cd46344450baf0d6b7ac67e62b1b06d5df924c",
+    "provenance_id": "f13a2ace8d621efca0aaff66af52d760136877a146842a895f2686d4c1251b92",
     "validation": "Historical labeled-text evaluation is not validated live-feed precision/recall",
     "estimate_notice": "Snapshot scores are unverified model estimates (classifier signal combined with deterministic text evidence), not confirmed free-food listings",
     "schema_version": 2
   },
   "diagnostics": {
-    "source_components": 6840,
-    "unique_uids": 6840,
+    "source_components": 6729,
+    "unique_uids": 6729,
     "cancelled": 0,
     "invalid_records": 0,
     "invalid_uid_records": 0,
@@ -108,18 +110,19 @@
     "unorderable_records": 0,
     "unsupported_recurrence": 0,
     "unknown_duration_events": 0,
-    "out_of_window": 6820,
+    "revision_tie_conflicts": 0,
+    "out_of_window": 6709,
     "selected_events": 20,
-    "source_sha256": "5623efae711181a96f5f83b007c55b0ca047e610c5ecc5bb12ac72404502af32",
-    "window_start": "2026-12-27T17:23:06.615014+00:00",
-    "window_end": "2027-01-10T17:23:06.615014+00:00",
+    "source_sha256": "c96d867aae3350b2be26ec896d7653a3c89de4e342111a389d54e364cddd11e8",
+    "window_start": "2026-12-28T10:35:38.047796+00:00",
+    "window_end": "2027-01-11T10:35:38.047796+00:00",
     "schema_version": 2,
-    "count_change": "grew",
-    "previous_selected_events": 18,
+    "count_change": "stable",
+    "previous_selected_events": 20,
     "event_delta": {
       "basis": "previous_accepted_snapshot",
       "counts": {
-        "added": 2,
+        "added": 0,
         "removed": 0,
         "cancelled": 0,
         "out_of_window": 0,
@@ -131,15 +134,12 @@
         "description_updated": 0,
         "score_changed": 0,
         "updated": 0,
-        "unchanged": 18,
-        "previous_events": 18,
+        "unchanged": 20,
+        "previous_events": 20,
         "current_events": 20
       },
       "categories": {
-        "added": [
-          "1d9d7a7dfb228e5e52b3",
-          "678c7a3387a8768f4a8f"
-        ],
+        "added": [],
         "removed": [],
         "cancelled": [],
         "out_of_window": [],
@@ -175,11 +175,9 @@
         },
         {
           "id": "1d9d7a7dfb228e5e52b3",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "5b54eeebb9050dfab5191ee4edbac899783ab2a2fcb17cf647bcb89673f2c64b",
           "fingerprint_after": "5b54eeebb9050dfab5191ee4edbac899783ab2a2fcb17cf647bcb89673f2c64b"
         },
         {
@@ -205,11 +203,9 @@
         },
         {
           "id": "678c7a3387a8768f4a8f",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "7109eff30a3b21797cc4d61ea4739979f02bddaeb9a03608e17a7ea6b4701b70",
           "fingerprint_after": "7109eff30a3b21797cc4d61ea4739979f02bddaeb9a03608e17a7ea6b4701b70"
         },
         {
@@ -314,6 +310,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=390834",
       "source": "sbengaged",
@@ -330,6 +327,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -346,6 +370,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=390957",
       "source": "sbengaged",
@@ -362,6 +387,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -378,6 +430,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=386689",
       "source": "sbengaged",
@@ -394,6 +447,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -410,6 +490,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=386703",
       "source": "sbengaged",
@@ -426,6 +507,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -442,6 +550,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=392587",
       "source": "sbengaged",
@@ -458,6 +567,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -474,6 +610,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=386705",
       "source": "sbengaged",
@@ -490,6 +627,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -506,6 +670,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=384147",
       "source": "sbengaged",
@@ -522,6 +687,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -538,6 +730,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=394114",
       "source": "sbengaged",
@@ -554,6 +747,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -570,6 +790,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=394246",
       "source": "sbengaged",
@@ -589,6 +810,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -605,6 +853,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=393485",
       "source": "sbengaged",
@@ -621,6 +870,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -637,6 +913,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=384191",
       "source": "sbengaged",
@@ -653,6 +930,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -669,6 +973,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=383291",
       "source": "sbengaged",
@@ -685,6 +990,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -701,6 +1033,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=386652",
       "source": "sbengaged",
@@ -720,6 +1053,115 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {
+          "milk": {
+            "status": "likely_contains",
+            "certainty": "typical_recipe",
+            "scope": "unspecified",
+            "spans": [
+              {
+                "field": "title",
+                "start": 10,
+                "end": 16,
+                "text": "Cookie",
+                "signal": "cookie"
+              },
+              {
+                "field": "description",
+                "start": 84,
+                "end": 90,
+                "text": "cookie",
+                "signal": "cookie"
+              },
+              {
+                "field": "description",
+                "start": 134,
+                "end": 141,
+                "text": "cookies",
+                "signal": "cookies"
+              }
+            ]
+          },
+          "egg": {
+            "status": "likely_contains",
+            "certainty": "typical_recipe",
+            "scope": "unspecified",
+            "spans": [
+              {
+                "field": "title",
+                "start": 10,
+                "end": 16,
+                "text": "Cookie",
+                "signal": "cookie"
+              },
+              {
+                "field": "description",
+                "start": 84,
+                "end": 90,
+                "text": "cookie",
+                "signal": "cookie"
+              },
+              {
+                "field": "description",
+                "start": 134,
+                "end": 141,
+                "text": "cookies",
+                "signal": "cookies"
+              }
+            ]
+          },
+          "wheat": {
+            "status": "likely_contains",
+            "certainty": "typical_recipe",
+            "scope": "unspecified",
+            "spans": [
+              {
+                "field": "title",
+                "start": 10,
+                "end": 16,
+                "text": "Cookie",
+                "signal": "cookie"
+              },
+              {
+                "field": "description",
+                "start": 84,
+                "end": 90,
+                "text": "cookie",
+                "signal": "cookie"
+              },
+              {
+                "field": "description",
+                "start": 134,
+                "end": 141,
+                "text": "cookies",
+                "signal": "cookies"
+              }
+            ]
+          }
+        },
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -736,6 +1178,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=394115",
       "source": "sbengaged",
@@ -752,6 +1195,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -768,6 +1238,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=393981",
       "source": "sbengaged",
@@ -784,6 +1255,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -800,6 +1298,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=384192",
       "source": "sbengaged",
@@ -816,6 +1315,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -832,6 +1358,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=382835",
       "source": "sbengaged",
@@ -848,6 +1375,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -864,6 +1418,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=379752",
       "source": "sbengaged",
@@ -891,6 +1446,33 @@
           "field": "description"
         }
       ],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -907,6 +1489,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=390560",
       "source": "sbengaged",
@@ -923,6 +1506,33 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     },
     {
@@ -939,6 +1549,7 @@
       "all_day": false,
       "timezone": "America/New_York",
       "floating_time_assumed": false,
+      "ambiguous_local_time": false,
       "duration_unknown": false,
       "url": "https://sbengaged.stonybrook.edu/rsvp?id=392990",
       "source": "sbengaged",
@@ -955,15 +1566,42 @@
       "eligibility": "unspecified",
       "evidence_status": "insufficient_evidence",
       "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
       "schema_version": 2
     }
   ],
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
-    "source_sha256": "5623efae711181a96f5f83b007c55b0ca047e610c5ecc5bb12ac72404502af32",
-    "source_etag": "\"b51df6459beb339c67011b7560c0f0bc\"",
-    "source_last_modified": "Sun, 27 Dec 2026 04:50:21 GMT",
+    "source_sha256": "c96d867aae3350b2be26ec896d7653a3c89de4e342111a389d54e364cddd11e8",
+    "source_etag": "\"34df55736025f5f253eefbf95b02ae35\"",
+    "source_last_modified": "Mon, 28 Dec 2026 04:19:16 GMT",
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   }
 }
