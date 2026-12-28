@@ -31,6 +31,10 @@ configured to serve docs/ may publish the new HTML through its existing settings
 - Includes not-ended public occurrences starting before a rolling 14-day cutoff.
 - Uses UTC/TZID timestamps and displays America/New_York. All-day events retain
   their date semantics. Floating times, if received, are flagged as assumed NY.
+  A local time inside the spring-forward gap does not exist and is an
+  invalid record rather than a silently shifted one; a fall-back
+  overlap time keeps its first occurrence and carries an
+  `ambiguous_local_time` flag.
 - Deduplicates by source UID, retaining the newest revision. A
   cancelled newest record removes its older occurrence. The precedence
   rule follows iTIP message sequencing (RFC 5546 section 2.1.5): within
@@ -39,9 +43,13 @@ configured to serve docs/ may publish the new HTML through its existing settings
   incremented on every significant change, cancellations included
   (RFC 5546 section 2.1.4); so a cancellation with a higher SEQUENCE
   wins even when its LAST-MODIFIED is older than the active record's.
-  LAST-MODIFIED is the secondary key and the first occurrence wins an
-  exact tie, so a later exact duplicate cannot override an earlier
-  record. (iTIP names DTSTAMP as its own final tie-break; the
+  LAST-MODIFIED is the secondary key. An exact tie with identical
+  content is a retransmission and collapses to one record; an exact
+  tie with conflicting content resolves without depending on feed
+  order, with an explicit cancellation winning and any other conflict
+  breaking deterministically on content hash, counted in diagnostics
+  as `revision_tie_conflicts`. (iTIP names DTSTAMP as its own final
+  tie-break; the
   publisher stamps DTSTAMP at feed export time rather than per
   revision, so this parser keeps LAST-MODIFIED as its secondary key.)
   Event identity is the source UID: a changed UID is a distinct listing,

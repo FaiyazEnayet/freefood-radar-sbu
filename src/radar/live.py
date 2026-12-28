@@ -457,6 +457,7 @@ def score_snapshot(events: list[dict], root: Path, use_cache: bool = True,
     """
     import sklearn
     from .classifier import load_labeled
+    from .dietary import DIETARY_VERSION, dietary_config_hash
     from .models import Event
     from .digest import score_events
     config = config if config is not None else MODEL_CONFIG
@@ -498,11 +499,14 @@ def score_snapshot(events: list[dict], root: Path, use_cache: bool = True,
                    access_caveats=prediction.access_caveats,
                    eligibility=prediction.eligibility,
                    evidence_status=prediction.evidence_status,
-                   evidence_spans=prediction.evidence_spans)
+                   evidence_spans=prediction.evidence_spans,
+                   dietary_evidence=prediction.dietary_evidence)
     return dict(recipe="Repository TF-IDF + logistic regression + sigmoid calibration, cv=3",
                 seed=split["seed"], training_rows=training_rows, labeled_rows=len(labeled),
                 labeled_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), sklearn_version=sklearn.__version__,
                 config=config, config_sha256=model_config_hash(config),
+                dietary_evidence_version=DIETARY_VERSION,
+                dietary_config_sha256=dietary_config_hash(),
                 provenance=provenance, provenance_id=provenance["provenance_id"],
                 validation="Historical labeled-text evaluation is not validated live-feed precision/recall",
                 estimate_notice="Snapshot scores are unverified model estimates (classifier signal combined with deterministic text evidence), not confirmed free-food listings")

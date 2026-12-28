@@ -159,7 +159,7 @@ def test_recurrence_set_property_fails_closed(prop):
 
 
 # --- UID + sequence precedence (frozen: SEQUENCE primary, LAST-MODIFIED
-# secondary, first occurrence wins an exact tie) ---
+# secondary, exact ties resolve without feed order) ---
 
 def test_sequence_beats_last_modified_in_either_feed_order():
     active = vevent(extra="SEQUENCE:5\r\nLAST-MODIFIED:20261015T000000Z\r\n")
@@ -170,14 +170,19 @@ def test_sequence_beats_last_modified_in_either_feed_order():
         assert len(rows) == 1 and stats["cancelled"] == 0
 
 
-def test_exact_tie_keeps_the_first_occurrence():
+def test_exact_tie_cancellation_wins_regardless_of_feed_order():
+    # Identical SEQUENCE and LAST-MODIFIED with conflicting content
+    # cannot be ordered by the revision keys. Keeping the first
+    # occurrence made the outcome depend on feed order, so an
+    # explicit cancellation wins the tie in both orders and the
+    # conflict is counted.
     active = vevent(extra="SEQUENCE:3\r\nLAST-MODIFIED:20261016T000000Z\r\n")
     cancelled = vevent(extra="SEQUENCE:3\r\nLAST-MODIFIED:20261016T000000Z\r\n"
                              "STATUS:CANCELLED\r\n")
-    rows, _ = parse_calendar(calendar(active, cancelled), NOW)
-    assert len(rows) == 1
-    rows, stats = parse_calendar(calendar(cancelled, active), NOW)
-    assert rows == [] and stats["cancelled"] == 1
+    for feed in (calendar(active, cancelled), calendar(cancelled, active)):
+        rows, stats = parse_calendar(feed, NOW)
+        assert rows == [] and stats["cancelled"] == 1
+        assert stats["revision_tie_conflicts"] == 1
 
 
 def test_cancelled_newest_is_not_resurrected_by_older_active():

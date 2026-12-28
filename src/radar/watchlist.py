@@ -11,6 +11,11 @@ does not alert on swings. Phrases match across punctuation and
 hyphens ("bubble tea" finds "bubble-teas"), and a singular favorite
 matches its plural in the text and the other way round, so "taco"
 finds "tacos" and "wings" finds "wing".
+
+Dietary requirements filter alerts through radar.dietary: a required
+pattern or an avoided allergen passes only on an explicit statement
+in the listing. Unknown dietary evidence is held out unless the
+caller explicitly opts to include it, and a conflict never alerts.
 """
 
 from __future__ import annotations
@@ -18,6 +23,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .dietary import analyze_dietary, evaluate_dietary
 from .models import Event
 
 
@@ -91,22 +97,51 @@ def load_favorites(path: str | None = None) -> list[str]:
 
 
 def check(events: list[Event], favorites: list[str],
-          min_prob: float = 0.5) -> list[Alert]:
+          min_prob: float = 0.5, require_patterns=(),
+          avoid_allergens=(), include_unknown_dietary: bool = False
+          ) -> list[Alert]:
     alerts: list[Alert] = []
     prepared = [(fav, _tokens(fav)) for fav in _unique_favorites(favorites)]
+    dietary_required = bool(require_patterns or avoid_allergens)
+    if dietary_required:
+        # Validate requirement names up front, even with no events:
+        # a misspelled requirement must fail loudly, not alert on
+        # everything or nothing by accident.
+        evaluate_dietary({}, require_patterns, avoid_allergens)
     for ev in events:
         if ev.food_probability < min_prob:
+            continue
+        dietary_note = ""
+        if dietary_required:
+            evidence = ev.dietary_evidence or analyze_dietary(
+                ev.title, ev.description)
+            verdict = evaluate_dietary(
+                evidence, require_patterns, avoid_allergens)
+            if verdict["verdict"] == "conflicts":
+                continue
+            if verdict["verdict"] == "unknown" \
+                    and not include_unknown_dietary:
+                continue
+            dietary_note = "; dietary: " + verdict["verdict"].replace(
+                "_", " ")
+        when = ev.starts_at.strftime("%a %I:%M %p") if ev.starts_at else "TBA"
+        if not prepared and dietary_required:
+            alerts.append(Alert(
+                food="dietary match", event=ev,
+                reason=f"dietary requirements met by the listing "
+                       f"({ev.club}, {when}, confidence "
+                       f"{ev.food_probability:.0%}{dietary_note})"))
             continue
         text_tokens = _tokens(ev.text())
         for fav, fav_tokens in prepared:
             if _mentions(text_tokens, fav_tokens):
-                when = ev.starts_at.strftime("%a %I:%M %p") if ev.starts_at else "TBA"
                 alerts.append(
                     Alert(
                         food=fav,
                         event=ev,
                         reason=f"'{fav}' mentioned ({ev.club}, {when}, "
-                               f"confidence {ev.food_probability:.0%})",
+                               f"confidence {ev.food_probability:.0%}"
+                               f"{dietary_note})",
                     )
                 )
     # Best match per (food, event) first, then by heuristic ranking score.

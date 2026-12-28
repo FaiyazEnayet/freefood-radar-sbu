@@ -28,11 +28,12 @@ Each recommendation puts the essentials side by side: predicted food relevance, 
 - Search official public events, inspect source descriptions and open organizer event links.
 - Filter model food candidates, all public events or locally saved events, with date filters and pagination.
 - Track source freshness, withheld locations and historical model evaluation at a glance.
+- Read dietary and allergen evidence exactly as the listing states it: vegan, vegetarian, halal, kosher, gluten-free, dairy-free and nut-free options, plus the nine major allergens, each marked stated, contradicted, likely from a named dish, or not stated at all. Unknown never means suitable, and every claim quotes the listing text behind it.
 - See verified building locations on a map: one pin per building, with that building's events in the popup. Only buildings on a verified list get pins; events with withheld, online, or unmatched locations stay in the list without a pin.
 
 ## Method
 
-The public ICS calendar is filtered to events that have not ended in a rolling 14-day window. UID, modification and cancellation handling produce a dated source snapshot. The TF-IDF/logistic classifier supplies the probabilities, and transparent food-quality weights turn them into a clear, inspectable heuristic ranking score.
+The public ICS calendar is filtered to events that have not ended in a rolling 14-day window. UID, modification and cancellation handling produce a dated source snapshot. The TF-IDF/logistic classifier supplies the probabilities, and transparent food-quality weights turn them into a clear, inspectable heuristic ranking score. A separate dietary evidence layer (`src/radar/dietary.py`) reads the same listing text with three-valued logic: a pattern or allergen is stated, contradicted, or unknown, scope is kept apart ("vegan options" is not "all food is vegan"), typical-recipe allergen inference is labelled as inference and yields to explicit text, and a requirement matches only on an explicit statement.
 
 ## Evidence at a glance
 
@@ -90,6 +91,7 @@ The chart shows how the model ranks the current public feed. Model probability a
 - Coverage is the public calendar: private events and locations behind university sign-in sit outside that public scope.
 - The classifier is trained on a compact SBU-style labeled set; live-feed food outcomes are the next dataset to evaluate it against.
 - A downloaded HTML is a dated snapshot, so it shows the feed as of its refresh time. If a refresh fails, the snapshot keeps the last good source data and displays the failure, and the event list stays entirely source-based.
+- Dietary and allergen status comes from listing text only. Most listings state nothing, which the record reports as unknown rather than suitable, and preparation or cross-contact can only be confirmed with the organizer.
 
 ## License
 

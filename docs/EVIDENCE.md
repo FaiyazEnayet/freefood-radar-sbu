@@ -59,6 +59,27 @@ Rules: positive and negative evidence together abstain with status
 the combined likelihood is capped at 0.45 and never crosses the 0.5
 ranking threshold, however confident the classifier is.
 
+The dietary layer in `src/radar/dietary.py` applies the same
+discipline to dietary patterns (vegan, vegetarian, plant-based,
+halal, kosher, gluten-free, dairy-free, nut-free) and the nine major
+allergens. Each entry is `stated_available`, `stated_all`,
+`stated_unavailable`, or `conflicting` for patterns, and
+`stated_contains`, `likely_contains`, `may_contain`,
+`stated_free_from`, `implied_absent`, or `conflicting` for allergens,
+with anything the listing does not mention named in an explicit
+unknown list. Scope is preserved, so options stated for some food
+never become a claim about all of it; plant-based never satisfies
+vegan; nut-free wording never names a specific allergen; and
+typical-recipe inference (pizza and wheat) is labelled as inference
+and overridden by explicit text. A requirement in
+`evaluate_dietary` matches only on an explicit statement, unknown
+yields an unknown verdict, and the snapshot schema rejects any
+status outside the enumerated set, including any wording that calls
+a listing safe. Every entry carries literal spans quoting the title
+or description, and the schema checks each quote at its recorded
+offsets. Dietary precision against organizer-confirmed menus is
+unmeasured; the layer reports what listings state, nothing more.
+
 The refresh in `src/radar/live.py` classifies each selected-event
 count against the last good snapshot: `initial`, `stable`, `grew`,
 `shrank`, `verified_empty`, `empty_suspect`,

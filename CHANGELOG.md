@@ -3,6 +3,49 @@
 ## Unreleased
 
 ### Added
+- Dietary and allergen evidence layer with explicit uncertainty
+  (`src/radar/dietary.py`, `src/radar/digest.py`, `src/radar/live.py`,
+  `src/radar/models.py`, `src/radar/schema.py`,
+  `src/radar/watchlist.py`, `tests/test_dietary_evidence.py`):
+  - Every scored event now carries `dietary_evidence`: eight dietary
+    patterns (vegan, vegetarian, plant-based, halal, kosher,
+    gluten-free, dairy-free, nut-free) and the nine major allergens,
+    each stated, contradicted, or named in an explicit unknown list.
+    Unknown never means suitable. Scope is preserved, so "vegan
+    options" never becomes a claim about all food, plant-based never
+    satisfies vegan, and nut-free wording never names a specific
+    allergen. Typical-recipe allergen inference (pizza and wheat) is
+    labelled as inference and yields to explicit text, and every
+    entry quotes the listing at recorded character offsets, which the
+    snapshot schema verifies against the source text. The schema
+    rejects any status outside the enumerated set, including any
+    wording that calls a listing safe.
+  - `evaluate_dietary` matches a requirement only on an explicit
+    statement, returns unknown for unstated evidence, and conflicts
+    on stated or likely allergen presence. The watchlist accepts
+    dietary requirements and holds unknown evidence out unless the
+    caller opts in; the digest prints stated dietary evidence with
+    the not-stated remainder named. The dietary vocabulary hash joins
+    the ranking recipe hash, so a snapshot names the exact vocabulary
+    that produced its dietary record.
+- Audit fixes found alongside the dietary layer:
+  - The snapshot schema capped the ranking score at 1, but the score
+    is offer likelihood times a quality weight of up to 1.5, so a
+    catered pizza buffet at about 1.41 was rejected outright and the
+    refresh stayed on the stale snapshot. The schema now bounds the
+    score at 1.5 while probabilities stay within 0 and 1.
+  - Local times inside the spring-forward gap are invalid records
+    instead of being silently shifted an hour, fall-back overlap
+    times carry an `ambiguous_local_time` flag, a negative SEQUENCE
+    is unorderable instead of coerced, a floating LAST-MODIFIED earns
+    no ordering credit instead of being read as UTC, and conflicting
+    revisions with identical ordering keys resolve without depending
+    on feed order (an explicit cancellation wins, other conflicts
+    break on content hash) with a `revision_tie_conflicts`
+    diagnostic.
+  - New tests: 50 cases (44 dietary, 6 parser audit regressions).
+    Full suite: 438 tests passing. The committed fixture digest is
+    regenerated with the new dietary evidence lines.
 - P5: status-driven, revision-consistent publication and historical
   refresh evidence (`src/radar/live.py`, `src/radar/schema.py`,
   `portfolio_ui/renderer.py`, `scripts/refresh_sbengaged.py`,

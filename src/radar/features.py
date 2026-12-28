@@ -26,6 +26,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .dietary import DIETARY_VERSION, dietary_config_hash
+
 # Cuisine / item keywords -> desirability weight. Higher = better spread.
 CUISINE_WEIGHTS = {
     "pizza": 1.00,
@@ -476,6 +478,12 @@ RANKING_CONFIG = {
     # the vocabulary changes which listings read as explicit offers,
     # so the hash recorded in a snapshot must change with it.
     "free_food_patterns": FREE_FOOD_PATTERNS,
+    # The dietary and allergen vocabulary scored alongside the ranking
+    # is part of the recipe too: changing what counts as a stated
+    # vegan option or a likely allergen changes the published record,
+    # so the snapshot hash must change with it.
+    "dietary_evidence": {"version": DIETARY_VERSION,
+                         "config_sha256": dietary_config_hash()},
 }
 
 

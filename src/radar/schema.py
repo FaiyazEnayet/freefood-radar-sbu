@@ -8,6 +8,17 @@ import math
 import re
 from copy import deepcopy
 
+from .dietary import (
+    ALLERGENS,
+    ALLERGEN_STATUSES,
+    CERTAINTIES,
+    DIETARY_VERSION,
+    NOTICE as DIETARY_NOTICE,
+    PATTERNS,
+    PATTERN_STATUSES,
+    SCOPES,
+)
+
 SCHEMA_VERSION = 2
 SNAPSHOT_CLASSIFICATION = "public_source_snapshot"
 EVENT_SOURCE = "sbengaged"
@@ -156,6 +167,89 @@ def _nonnegative_int(value, label, errors, *, nullable=False):
                       f"{label} must be a non-negative integer or null")
 
 
+def _dietary_evidence(event, label, errors):
+    """Validate dietary and allergen evidence against its source text.
+
+    The contract is the safety property in data form: every pattern
+    and allergen is either an entry with a recognized status or named
+    in the unknown list, never both and never neither, and every span
+    quotes the title or description exactly at its recorded offsets.
+    A status outside the enumerated set, including any wording that
+    calls a listing safe, is rejected.
+    """
+    value = event.get("dietary_evidence")
+    dlabel = f"{label}.dietary_evidence"
+    if not isinstance(value, dict):
+        errors.append(f"{dlabel} must be an object")
+        return
+    if value.get("version") != DIETARY_VERSION:
+        errors.append(f"{dlabel}.version must be {DIETARY_VERSION}")
+    if value.get("notice") != DIETARY_NOTICE:
+        errors.append(f"{dlabel}.notice must carry the uncertainty notice")
+    for section, names, statuses in (
+            ("patterns", PATTERNS, PATTERN_STATUSES),
+            ("allergens", ALLERGENS, ALLERGEN_STATUSES)):
+        entries = value.get(section)
+        unknown = value.get(f"unknown_{section}")
+        if not isinstance(entries, dict):
+            errors.append(f"{dlabel}.{section} must be an object")
+            continue
+        if not isinstance(unknown, list) or any(
+                not isinstance(item, str) for item in unknown):
+            errors.append(f"{dlabel}.unknown_{section} must be an array "
+                          "of strings")
+            unknown = []
+        if set(entries) & set(unknown):
+            errors.append(f"{dlabel}.{section} and unknown_{section} "
+                          "must not overlap")
+        if set(entries) | set(unknown) != set(names):
+            errors.append(f"{dlabel}.{section} plus unknown_{section} "
+                          "must name every recognized entry exactly once")
+        for name, entry in entries.items():
+            elabel = f"{dlabel}.{section}.{name}"
+            if name not in names:
+                errors.append(f"{elabel} is not recognized")
+                continue
+            if not isinstance(entry, dict):
+                errors.append(f"{elabel} must be an object")
+                continue
+            if entry.get("status") not in statuses:
+                errors.append(f"{elabel}.status is not recognized")
+            if entry.get("certainty") not in CERTAINTIES:
+                errors.append(f"{elabel}.certainty is not recognized")
+            if entry.get("scope") not in SCOPES:
+                errors.append(f"{elabel}.scope is not recognized")
+            spans = entry.get("spans")
+            if not isinstance(spans, list) or not spans:
+                errors.append(f"{elabel}.spans must be a non-empty array")
+                continue
+            for index, span in enumerate(spans):
+                slabel = f"{elabel}.spans[{index}]"
+                if not isinstance(span, dict):
+                    errors.append(f"{slabel} must be an object")
+                    continue
+                field = span.get("field")
+                if field not in ("title", "description"):
+                    errors.append(f"{slabel}.field is not recognized")
+                    continue
+                source = event.get(field)
+                start, end = span.get("start"), span.get("end")
+                if (isinstance(start, bool) or not isinstance(start, int)
+                        or isinstance(end, bool)
+                        or not isinstance(end, int)
+                        or not isinstance(source, str)
+                        or not 0 <= start < end <= len(source)):
+                    errors.append(f"{slabel} offsets do not fit the "
+                                  f"{field} text")
+                    continue
+                if source[start:end] != span.get("text"):
+                    errors.append(f"{slabel}.text does not quote the "
+                                  f"{field} at its recorded offsets")
+                if not isinstance(span.get("signal"), str) \
+                        or not span["signal"]:
+                    errors.append(f"{slabel}.signal must be a string")
+
+
 def _event(event, index, errors):
     label = f"events[{index}]"
     _v2_record(event, label, errors)
@@ -177,15 +271,32 @@ def _event(event, index, errors):
     for key in ("all_day", "floating_time_assumed", "duration_unknown", "food_verified"):
         if not isinstance(event.get(key), bool):
             errors.append(f"{label}.{key} must be boolean")
+    if "ambiguous_local_time" in event and not isinstance(
+            event["ambiguous_local_time"], bool):
+        errors.append(f"{label}.ambiguous_local_time must be boolean")
     if event.get("food_verified") is True:
         errors.append(f"{label}.food_verified cannot be asserted by a classifier")
-    for key in ("food_probability", "score", "offer_likelihood"):
+    for key in ("food_probability", "offer_likelihood"):
         number = event.get(key)
         if number is not None and (isinstance(number, bool) or not isinstance(number, (int, float))
                                    or not math.isfinite(number)):
             errors.append(f"{label}.{key} must be finite or null")
         elif number is not None and not 0 <= number <= 1:
             errors.append(f"{label}.{key} must be between 0 and 1")
+    # The ranking score is offer likelihood times a food-quality
+    # weight of up to 1.5 (radar.features.quality_score), so it is not
+    # a probability and legitimately exceeds 1 for exactly the
+    # strongest listings: a catered pizza buffet scores about 1.41.
+    # Capping it at 1 here rejected those snapshots outright and left
+    # the refresh publishing the stale snapshot until the event left
+    # the window.
+    score = event.get("score")
+    if score is not None and (isinstance(score, bool)
+                              or not isinstance(score, (int, float))
+                              or not math.isfinite(score)):
+        errors.append(f"{label}.score must be finite or null")
+    elif score is not None and not 0 <= score <= 1.5:
+        errors.append(f"{label}.score must be between 0 and 1.5")
     for key in ("food_keywords", "evidence_categories", "access_caveats"):
         if key in event and (not isinstance(event[key], list) or
                              any(not isinstance(item, str) for item in event[key])):
@@ -195,6 +306,8 @@ def _event(event, index, errors):
     if "evidence_status" in event and event["evidence_status"] not in {
             "scored", "uncertain", "insufficient_evidence", "unscored"}:
         errors.append(f"{label}.evidence_status is not recognized")
+    if "dietary_evidence" in event:
+        _dietary_evidence(event, label, errors)
     starts = _date(event.get("starts_at"), f"{label}.starts_at", errors)
     ends = _date(event.get("ends_at"), f"{label}.ends_at", errors, nullable=True)
     if starts is not None and ends is not None and ends < starts:
@@ -252,6 +365,9 @@ def _validate_snapshot_v2(snapshot):
             errors.append("diagnostics.count_change is not recognized")
         _nonnegative_int(diagnostics.get("previous_selected_events"),
                          "diagnostics.previous_selected_events", errors, nullable=True)
+        if "revision_tie_conflicts" in diagnostics:
+            _nonnegative_int(diagnostics.get("revision_tie_conflicts"),
+                             "diagnostics.revision_tie_conflicts", errors)
     model = snapshot.get("model")
     _v2_record(model, "model", errors)
     if isinstance(model, dict):

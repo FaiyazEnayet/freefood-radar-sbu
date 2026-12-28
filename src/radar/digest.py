@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from datetime import date, datetime
 
-from . import features
+from . import dietary, features
 from .features import RANK_MIN_PROB
 from .models import Event
 
@@ -36,6 +36,7 @@ def score_events(events: list[Event], model) -> list[Event]:
         ev.evidence_status = assessment.status
         ev.evidence_spans = [s.to_dict() for s in features.extract_evidence_spans(
             ev.title, ev.description)]
+        ev.dietary_evidence = dietary.analyze_dietary(ev.title, ev.description)
         ev_value, quality, kw = features.heuristic_ranking_score(likelihood, ev.text())
         ev.score = float(ev_value)
         ev.food_keywords = kw + features.free_food_keywords(ev.text())
@@ -67,6 +68,12 @@ def render_digest(events: list[Event], day: date | None = None) -> str:
         when = e.starts_at.strftime("%I:%M %p") if e.starts_at else "time TBA"
         where = e.location or "location TBA"
         kw = ", ".join(e.food_keywords[:5]) if e.food_keywords else "free food"
+        dietary_lines = dietary.dietary_summary(e.dietary_evidence or {})
+        dietary_note = ""
+        if dietary_lines:
+            dietary_note = ("\nDietary evidence from the listing: "
+                            + "; ".join(dietary_lines)
+                            + ". Anything not listed is not stated.")
         caveats = ""
         if e.access_caveats:
             caveats = f" · caveats: {', '.join(e.access_caveats)}"
@@ -76,7 +83,7 @@ def render_digest(events: list[Event], day: date | None = None) -> str:
             f"## {i}. {e.title}",
             f"**{e.club}** · {where} · {when} · "
             f"offer likelihood {e.food_probability:.0%} · ranking score {e.score:.2f}"
-            f"{caveats}",
+            f"{caveats}{dietary_note}",
             "",
             f"{e.description[:280]}",
             "",
