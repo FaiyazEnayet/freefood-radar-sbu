@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "last_attempt_at": "2026-12-28T10:35:38.047796+00:00",
+  "last_attempt_at": "2026-12-28T20:18:25.205202+00:00",
   "success": true,
-  "last_successful_fetch_at": "2026-12-28T10:35:38.047796+00:00",
-  "count_change": "stable",
+  "last_successful_fetch_at": "2026-12-28T20:18:25.205202+00:00",
+  "count_change": "not_modified",
   "previous_selected_events": 20,
   "selected_events": 20,
   "pending_count_change": null,
   "state": "fresh",
-  "not_modified": false,
+  "not_modified": true,
   "conditional_request": true,
   "etag": "\"34df55736025f5f253eefbf95b02ae35\"",
   "last_modified": "Mon, 28 Dec 2026 04:19:16 GMT",
@@ -22,7 +22,7 @@
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   },
   "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
-  "refresh_attempt_id": "bd4d1f3c2feb3a1ac73c1a22b567fdbb4b564eae20b77759b46e74d7fec3c195",
+  "refresh_attempt_id": "72efe16193280e60b09e8f2f70f2b13029083fcbfec01a2c7257f8b1ece58e5e",
   "accepted_snapshot_id": "c19163a2aec10c583e7ec815611b8fede59c006748b8b7a7327970656f19d962",
   "selected_at_last_success": 20,
   "selected_in_last_attempt": 20,
@@ -252,6 +252,18 @@
       "source_sha256": "c96d867aae3350b2be26ec896d7653a3c89de4e342111a389d54e364cddd11e8",
       "rejection_reasons": [],
       "accepted_snapshot_id": "c19163a2aec10c583e7ec815611b8fede59c006748b8b7a7327970656f19d962"
+    },
+    {
+      "refresh_attempt_id": "72efe16193280e60b09e8f2f70f2b13029083fcbfec01a2c7257f8b1ece58e5e",
+      "attempted_at": "2026-12-28T20:18:25.205202+00:00",
+      "outcome": "not_modified",
+      "state": "fresh",
+      "count_change": "not_modified",
+      "selected_events": 20,
+      "previous_selected_events": 20,
+      "source_sha256": "c96d867aae3350b2be26ec896d7653a3c89de4e342111a389d54e364cddd11e8",
+      "rejection_reasons": [],
+      "accepted_snapshot_id": "c19163a2aec10c583e7ec815611b8fede59c006748b8b7a7327970656f19d962"
     }
   ],
   "error": null,
@@ -259,6 +271,6 @@
     "snapshot_path": "data/sbengaged-events.json",
     "snapshot_sha256": "b6697943283838eaac59de05e0975564e6c00560f9e679cae3a46804175de169",
     "accepted_snapshot_id": "c19163a2aec10c583e7ec815611b8fede59c006748b8b7a7327970656f19d962",
-    "refresh_attempt_id": "bd4d1f3c2feb3a1ac73c1a22b567fdbb4b564eae20b77759b46e74d7fec3c195"
+    "refresh_attempt_id": "72efe16193280e60b09e8f2f70f2b13029083fcbfec01a2c7257f8b1ece58e5e"
   }
 }
