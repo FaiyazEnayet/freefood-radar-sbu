@@ -431,9 +431,10 @@ def _is_false_friend(text: str, term: str, match) -> bool:
     before = text[max(0, match.start() - 16):match.start()].lower()
     after = text[match.end():match.end() + 16].lower()
     if term == "butter" and re.search(
-            r"(peanut|almond|cashew|cocoa|shea)\s+$", before):
+            r"(peanut|almond|cashew|cocoa|shea)[\s-]+$", before):
         return True
-    if term in ("peanut", "peanuts") and after.startswith(" gallery"):
+    if term in ("peanut", "peanuts") and re.match(
+            r"[\s-]+gallery\b", after):
         return True
     if term in ("egg", "eggs") and re.match(r"\s+(hunt|drop|toss)\b", after):
         return True
@@ -456,6 +457,14 @@ def _allergen_signals(title: str, description: str,
                 continue
             before = _segment_before(text, match.start(), 72)
             after = _clause_after(text, match.end(), 48)
+            questioned = "?" in re.split(
+                r"[.;!\n]", text[match.end():match.end() + 48])[0]
+            if questioned:
+                # A questioned allergen mention states nothing:
+                # "Is the pizza peanut-free?" is unknown, not a claim.
+                continue
+            hedged = bool(_HEDGE_RE.search(
+                _segment_before(text, match.start(), 48)))
             span = _span(field, text, match.start(), match.end(), allergen)
             free_suffix = _FREE_FROM_AFTER_RE.search(after)
             allergen_vocabulary = [t for terms in _ALLERGEN_TERMS.values()
@@ -466,7 +475,7 @@ def _allergen_signals(title: str, description: str,
                 signals[allergen].append(_Signal(
                     "may_contain", "explicit", "unspecified", span))
                 continue
-            if free_suffix and _HEDGE_RE.search(before):
+            if free_suffix and hedged:
                 continue
             if free_suffix and term == "gluten":
                 # Gluten-free is a dietary pattern, resolved there.
@@ -489,7 +498,13 @@ def _allergen_signals(title: str, description: str,
                 signals[allergen].append(_Signal(
                     "may_contain", "explicit", "unspecified", span))
                 continue
+            if hedged:
+                continue
             if _negated_list(before, allergen_vocabulary):
+                if term == "gluten":
+                    # "No gluten" / "without gluten" is not a wheat
+                    # free-from claim.
+                    continue
                 scope = "options" if re.search(
                     r"\boptions?\b", after[:32], re.IGNORECASE) \
                     else "unspecified"
@@ -548,12 +563,29 @@ def _resolve_allergen(signals: list[_Signal]) -> dict | None:
     implied = by_status.get("implied_absent", [])
     global_free = [s for s in free if s.scope != "options"]
 
+    certainty_rank = {
+        "explicit": 0,
+        "named_ingredient": 1,
+        "logical_implication": 2,
+        "ambiguous_term": 3,
+        "typical_recipe": 4,
+    }
+    scope_rank = {
+        "all": 0,
+        "facility": 1,
+        "options": 2,
+        "unspecified": 3,
+    }
+
     def entry(status, chosen):
-        certainty = chosen[0].certainty
-        scope = chosen[0].scope
-        for signal in chosen:
-            if signal.scope in ("all", "facility"):
-                scope = signal.scope
+        certainty = min(
+            (s.certainty for s in chosen),
+            key=lambda c: certainty_rank.get(c, 99),
+        )
+        scope = min(
+            (s.scope for s in chosen),
+            key=lambda sc: scope_rank.get(sc, 99),
+        )
         return {"status": status, "certainty": certainty, "scope": scope,
                 "spans": _dedupe_spans([s.span for s in chosen])}
 
