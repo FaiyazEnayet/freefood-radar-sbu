@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "classification": "public_source_snapshot",
-  "fetched_at": "2026-12-28T10:35:38.047796+00:00",
-  "accepted_snapshot_id": "c19163a2aec10c583e7ec815611b8fede59c006748b8b7a7327970656f19d962",
-  "refresh_attempt_id": "bd4d1f3c2feb3a1ac73c1a22b567fdbb4b564eae20b77759b46e74d7fec3c195",
+  "fetched_at": "2026-12-29T18:49:52.979984+00:00",
+  "accepted_snapshot_id": "a0a6fababeed652e9761e0de3797a02b0f08ecfbd3785215d485745bcdedfa6a",
+  "refresh_attempt_id": "a980270147be9aa556b577fab80c5cf78acf71dbe27f931c286eebe859ff811b",
   "source": {
     "name": "SB Engaged public calendar",
     "url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
     "listing_url": "https://sbengaged.stonybrook.edu/events",
     "final_url": "https://static-prod-us-east-1.campusgroups.com:443/ical/stonybrook/ical_stonybrook.ics",
-    "etag": "\"34df55736025f5f253eefbf95b02ae35\"",
-    "last_modified": "Mon, 28 Dec 2026 04:19:16 GMT",
+    "etag": "\"9f0eaa44e5a39c086fc85bcd779717a1\"",
+    "last_modified": "Tue, 29 Dec 2026 06:41:57 GMT",
     "not_modified": false,
     "conditional_request": true,
     "attempts": 1
@@ -73,8 +73,8 @@
       },
       "python_version": "3.12.16",
       "ranking_sha256": "b43da82ebf903b972ee6cef2c1a9dcd554faa61ac194cd2d777afe20565e1b51",
-      "model_artifact_sha256": "d68202f62249e8dedf29aea4fde565645b15ef1c4d8fa1fd388462f8c47545dd",
-      "provenance_id": "f13a2ace8d621efca0aaff66af52d760136877a146842a895f2686d4c1251b92",
+      "model_artifact_sha256": "b585156d05c4418d82d011886911924f1af85fc1a10980ff35746b0d52c82504",
+      "provenance_id": "8684a214b31993d3fb24ab98270e641a57aa878b526ef0d5c0d74a6cbac809c4",
       "probe_predictions": {
         "Free pizza at the club meeting, all welcome.": [
           0.4350355504390328,
@@ -82,7 +82,7 @@
         ],
         "Midterm review session in the library, bring your notes.": [
           0.9707344051776321,
-          0.029265594822367864
+          0.029265594822367885
         ]
       },
       "evaluation": {
@@ -95,14 +95,14 @@
         "n_total": 160
       }
     },
-    "provenance_id": "f13a2ace8d621efca0aaff66af52d760136877a146842a895f2686d4c1251b92",
+    "provenance_id": "8684a214b31993d3fb24ab98270e641a57aa878b526ef0d5c0d74a6cbac809c4",
     "validation": "Historical labeled-text evaluation is not validated live-feed precision/recall",
     "estimate_notice": "Snapshot scores are unverified model estimates (classifier signal combined with deterministic text evidence), not confirmed free-food listings",
     "schema_version": 2
   },
   "diagnostics": {
-    "source_components": 6729,
-    "unique_uids": 6729,
+    "source_components": 6649,
+    "unique_uids": 6649,
     "cancelled": 0,
     "invalid_records": 0,
     "invalid_uid_records": 0,
@@ -111,18 +111,18 @@
     "unsupported_recurrence": 0,
     "unknown_duration_events": 0,
     "revision_tie_conflicts": 0,
-    "out_of_window": 6709,
-    "selected_events": 20,
-    "source_sha256": "c96d867aae3350b2be26ec896d7653a3c89de4e342111a389d54e364cddd11e8",
-    "window_start": "2026-12-28T10:35:38.047796+00:00",
-    "window_end": "2027-01-11T10:35:38.047796+00:00",
+    "out_of_window": 6621,
+    "selected_events": 28,
+    "source_sha256": "dd7f58070fc8c7c2e0541a891626de40e1172c5eff7d38a89772e222a6eb3e7a",
+    "window_start": "2026-12-29T18:49:52.979984+00:00",
+    "window_end": "2027-01-12T18:49:52.979984+00:00",
     "schema_version": 2,
-    "count_change": "stable",
+    "count_change": "grew",
     "previous_selected_events": 20,
     "event_delta": {
       "basis": "previous_accepted_snapshot",
       "counts": {
-        "added": 0,
+        "added": 8,
         "removed": 0,
         "cancelled": 0,
         "out_of_window": 0,
@@ -136,10 +136,19 @@
         "updated": 0,
         "unchanged": 20,
         "previous_events": 20,
-        "current_events": 20
+        "current_events": 28
       },
       "categories": {
-        "added": [],
+        "added": [
+          "06083dcd17018b22079d",
+          "29e8ec9393049d43d13e",
+          "375c858ba4be5d98a773",
+          "3e86f19502e3dadfa0cd",
+          "54e93e178f17ac79555c",
+          "5eb90ff7b4695fad5035",
+          "ae67df59de70db604ab7",
+          "ee2cd7e29f0e8fb6e787"
+        ],
         "removed": [],
         "cancelled": [],
         "out_of_window": [],
@@ -152,6 +161,15 @@
         "score_changed": []
       },
       "transitions": [
+        {
+          "id": "06083dcd17018b22079d",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "cf7fc36570ac09cbdcb3c45ca3ccf6914a39ec6dee4d85cca1bb7265ebab9153"
+        },
         {
           "id": "07cbcf4857fc06af4550",
           "kind": "unchanged",
@@ -188,6 +206,15 @@
           "fingerprint_after": "b0f6b852bb560908d8e36f00731867ce225c07df929d9ee2c763c81d3b08172c"
         },
         {
+          "id": "29e8ec9393049d43d13e",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "092556635c5baebc2a5c43249ae90f282065a413037456b392b3f195cd627340"
+        },
+        {
           "id": "2b51a23355efcefe549b",
           "kind": "unchanged",
           "categories": [],
@@ -195,11 +222,47 @@
           "fingerprint_after": "fcf70a638d4b36c64f4cf64a552d3bcbe79cb3ae928b216bcc5c5c8664893756"
         },
         {
+          "id": "375c858ba4be5d98a773",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "a2aa863ec99ac87f1e232be46e4e56fb0b2c929807639c3360c48333f3b62966"
+        },
+        {
+          "id": "3e86f19502e3dadfa0cd",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "4af4291dfb2a6de2b8a957f33136db7bb07e75a44ed6b49b6a4b7ae9aad90088"
+        },
+        {
+          "id": "54e93e178f17ac79555c",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "f29b16f7d8b7e9435f09cfadc1a938eaed3b2bae8acbedd96f738aa89ec8c198"
+        },
+        {
           "id": "59e2e39bbf509cd2f278",
           "kind": "unchanged",
           "categories": [],
           "fingerprint_before": "d1c696926a18bee780043c2d932aec468b532af70d7b799279d604057cf33b6f",
           "fingerprint_after": "d1c696926a18bee780043c2d932aec468b532af70d7b799279d604057cf33b6f"
+        },
+        {
+          "id": "5eb90ff7b4695fad5035",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "f83114803aca21d19c33da5b1e20e87ce2f142e1b42e4d202f801d847a870588"
         },
         {
           "id": "678c7a3387a8768f4a8f",
@@ -251,6 +314,15 @@
           "fingerprint_after": "1a415aa342fd749ffa311f7ddab82aa94669c2a6c51a31f8a586a06335ec9bd8"
         },
         {
+          "id": "ae67df59de70db604ab7",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "8425db4fc40e09b2186043f363b9dd6057fb653c0f4ab85642731f980b58e7f2"
+        },
+        {
           "id": "c12ac565c5f11442fd3d",
           "kind": "unchanged",
           "categories": [],
@@ -291,6 +363,15 @@
           "categories": [],
           "fingerprint_before": "48d1f099456cf9d901d0e67e979d5cae646cd237a4f4ffc52973e432b4d25f09",
           "fingerprint_after": "48d1f099456cf9d901d0e67e979d5cae646cd237a4f4ffc52973e432b4d25f09"
+        },
+        {
+          "id": "ee2cd7e29f0e8fb6e787",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "53b4e0396568a00bcc05b6b2731e3187931cbd855c452651fe6abe821d226b3b"
         }
       ]
     }
@@ -1594,14 +1675,494 @@
         "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
       },
       "schema_version": 2
+    },
+    {
+      "id": "3e86f19502e3dadfa0cd",
+      "uid": "132fc6669f353ea2783ec7a56423ff6812112026_12:22:59_PM@campusgroups.com",
+      "sequence": 3,
+      "title": "Winterfest: Looking Up: An Introduction to Birding and the Joy of Observation",
+      "description": "Join birding enthusiast Chelsea Barrett for an introduction to birdwatching. Learn to identify birds by sight and sound, discover Long Island birding hotspots, and explore bird behaviors and seasonal patterns. No experience necessary—just curiosity!\nDate: Monday, January 11th\nTime: 10:00 AM – 11:00 PM\nLocation: SAC 305\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394052",
+      "club": "Winterfest",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-11T15:00:00+00:00",
+      "ends_at": "2027-01-11T16:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394052",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-16T20:53:08+00:00",
+      "food_probability": 0.150991,
+      "score": 0.06794594999999999,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.150991,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "ae67df59de70db604ab7",
+      "uid": "1ed7b5179c9ec318c4074da5b215169a12102026_2:43:53_PM@campusgroups.com",
+      "sequence": 2,
+      "title": "Winterfest - A Winter for Seawolves",
+      "description": "Winterfest is our celebration of Seawolf creativity and ambitions. Our motto is\" By Seawolves for Seawolves.\"\nWinterfest is a curriculum of fun and engaging programs to enjoy during the Winter! The Winterfest program offers a wide variety of opportunities for Stony Brook University faculty, staff, students, and OLLI members to learn a new hobby or teach a talent. Explore new ideas without the stress of academics and meet new people. \n\nOur programs occur at the following days and times:\n\nJanuary 11th: 10am - 5pm\nJanuary 12th 10am - 5pm\nJanuary 13th: 10am - 5pm\nJanuary 14th: 10am - 5pm\nJanuary 15th: 10am - 5pm\nJanuary 19th: 10am - 5pm\nJanuary 20th: 10am - 5pm\nJanuary 21st: 10am - 5pm\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394023",
+      "club": "Winterfest",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-11T15:00:00+00:00",
+      "ends_at": "2027-01-21T22:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394023",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-11T16:35:55+00:00",
+      "food_probability": 0.131052,
+      "score": 0.0589734,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.131052,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "ee2cd7e29f0e8fb6e787",
+      "uid": "a65226cc1d882b44538c80e59d129d7812112026_1:19:01_PM@campusgroups.com",
+      "sequence": 1,
+      "title": "Winterfest: Hibernate & Restore: A Winter Yoga Experience",
+      "description": "Embrace the slower pace of winter with a gentle, restorative yoga practice designed to help you unwind, release tension, and recharge. Through mindful movement, calming breathwork, and guided relaxation, we'll explore the importance of rest and renewal during the colder months. All experience levels are welcome! Hosted by Nicole Paterson\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394059",
+      "club": "Winterfest",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-11T17:00:00+00:00",
+      "ends_at": "2027-01-11T18:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394059",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-11T18:26:58+00:00",
+      "food_probability": 0.101335,
+      "score": 0.045600749999999995,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.101335,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "54e93e178f17ac79555c",
+      "uid": "06fb2dd9118f36d1bf0dbc0f4a307de310162026_1:25:35_AM@campusgroups.com",
+      "sequence": 1,
+      "title": "Ice Hockey Practice",
+      "description": "Ice Hockey Practices \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=384148",
+      "club": "Ice Hockey",
+      "location": "The Rinx, 660 Terry Road, Hauppauge, NY 11788, United States",
+      "location_visibility": "public",
+      "starts_at": "2027-01-11T17:20:00+00:00",
+      "ends_at": "2027-01-11T18:20:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=384148",
+      "source": "sbengaged",
+      "source_updated_at": "2026-10-16T05:25:35+00:00",
+      "food_probability": 0.213694,
+      "score": 0.0961623,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.213694,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "06083dcd17018b22079d",
+      "uid": "0f0c1cebfff7e52cf8cb120f2af66a7f12112026_1:00:56_PM@campusgroups.com",
+      "sequence": 1,
+      "title": "Winterfest: Mindfulness with Healthier U",
+      "description": "Many health experts recognize the powerful connection between the mind and body. Mindfulness meditation is the practice of nonjudgmental self-awareness to help improve mood and anxiety. Hosted by Cathrine Duffy\nDate: Monday, January 11th\nTime: 2:00 PM – 3:00 PM\nLocation: SAC 302\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394058",
+      "club": "Winterfest",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-11T19:00:00+00:00",
+      "ends_at": "2027-01-11T20:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394058",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-11T18:10:38+00:00",
+      "food_probability": 0.247217,
+      "score": 0.11124765,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.247217,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "5eb90ff7b4695fad5035",
+      "uid": "f685980eb6dd6ed3ce27a516bab3351912142026_11:17:53_AM@campusgroups.com",
+      "sequence": 1,
+      "title": "Winterfest: A Hands-On Introduction to Restorative Dentistry",
+      "description": "Join this workshop with Hannah Gansky for a chance to work with work with dental wax and model teeth to recreate a damaged tooth, where you'll learn a little about tooth anatomy, get creative with shaping and rebuilding the tooth, and see how much precision goes into even the smallest details. No experience is needed! Join us in SAC 302 from 4-5pm\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394082",
+      "club": "Winterfest",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-11T21:00:00+00:00",
+      "ends_at": "2027-01-11T22:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394082",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-14T16:35:16+00:00",
+      "food_probability": 0.144922,
+      "score": 0.0652149,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.144922,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "29e8ec9393049d43d13e",
+      "uid": "624144f2fbcbf1d4379a4bad96984b6712142026_4:14:15_PM@campusgroups.com",
+      "sequence": 3,
+      "title": "Winterfest: Indian Classical Meets Pop",
+      "description": "Follow Nivedita Srinivasan's lead with a dance workout that blends Indian classical and pop. Learn Bharatanatyam footwork and posture. No dance experience needed. You’ll leave with a full-body workout, a new skill, and a short routine you can perform. Join us in the Student Union's Rehearsal Room \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394092",
+      "club": "Winterfest",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-12T17:00:00+00:00",
+      "ends_at": "2027-01-12T18:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394092",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-27T04:45:25+00:00",
+      "food_probability": 0.143666,
+      "score": 0.06464969999999999,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.143666,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "375c858ba4be5d98a773",
+      "uid": "ce3732df6a2e6af1e1ea1b7987ee628312152026_2:10:45_PM@campusgroups.com",
+      "sequence": 1,
+      "title": "Gallery Winter Open Hours",
+      "description": "Welcome to SBU's contemporary art gallery, until Jan 21st, we'll be open Tues/Thurs. \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394116",
+      "club": "Paul W. Zuccaire Gallery",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-12T17:00:00+00:00",
+      "ends_at": "2027-01-12T21:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394116",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-15T19:10:52+00:00",
+      "food_probability": 0.091892,
+      "score": 0.0413514,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.091892,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
     }
   ],
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
-    "source_sha256": "c96d867aae3350b2be26ec896d7653a3c89de4e342111a389d54e364cddd11e8",
-    "source_etag": "\"34df55736025f5f253eefbf95b02ae35\"",
-    "source_last_modified": "Mon, 28 Dec 2026 04:19:16 GMT",
+    "source_sha256": "dd7f58070fc8c7c2e0541a891626de40e1172c5eff7d38a89772e222a6eb3e7a",
+    "source_etag": "\"9f0eaa44e5a39c086fc85bcd779717a1\"",
+    "source_last_modified": "Tue, 29 Dec 2026 06:41:57 GMT",
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   }
 }
