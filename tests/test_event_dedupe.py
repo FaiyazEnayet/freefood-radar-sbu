@@ -47,14 +47,16 @@ def test_merges_near_duplicate_events_and_picks_richest_canonical() -> None:
     clusters = deduplicate_events(events, time_window_minutes=30, title_threshold=0.5)
     assert len(clusters) == 2
 
-    first = clusters[0]
-    assert first.canonical.event_id == "e2"
-    assert first.member_ids == ("e1", "e2")
-    assert first.sources == ("instagram", "sbengaged")
+    # Sorted by (canonical.start_epoch_minutes, canonical.event_id): e3 (1000), e2 (1015).
+    assert [c.canonical.event_id for c in clusters] == ["e3", "e2"]
 
-    second = clusters[1]
-    assert second.canonical.event_id == "e3"
-    assert second.member_ids == ("e3",)
+    solo = clusters[0]
+    assert solo.member_ids == ("e3",)
+
+    merged = clusters[1]
+    assert merged.canonical.event_id == "e2"
+    assert merged.member_ids == ("e1", "e2")
+    assert merged.sources == ("instagram", "sbengaged")
 
 
 def test_respects_time_window_and_location_mismatch() -> None:
