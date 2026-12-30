@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "classification": "public_source_snapshot",
-  "fetched_at": "2026-12-29T18:49:52.979984+00:00",
-  "accepted_snapshot_id": "a0a6fababeed652e9761e0de3797a02b0f08ecfbd3785215d485745bcdedfa6a",
-  "refresh_attempt_id": "a980270147be9aa556b577fab80c5cf78acf71dbe27f931c286eebe859ff811b",
+  "fetched_at": "2026-12-30T18:26:45.047093+00:00",
+  "accepted_snapshot_id": "91729f8308cff0f5d65aeef12e32376466005c0b25db0c85edb8a9fd5413d762",
+  "refresh_attempt_id": "ba91ed1899b78af2b0ba8dc3290f3da1637284f11ac8f12b0411fc990be55706",
   "source": {
     "name": "SB Engaged public calendar",
     "url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
     "listing_url": "https://sbengaged.stonybrook.edu/events",
     "final_url": "https://static-prod-us-east-1.campusgroups.com:443/ical/stonybrook/ical_stonybrook.ics",
-    "etag": "\"9f0eaa44e5a39c086fc85bcd779717a1\"",
-    "last_modified": "Tue, 29 Dec 2026 06:41:57 GMT",
+    "etag": "\"828d931f2e2bd897a97a0ba48b9e39f2\"",
+    "last_modified": "Wed, 30 Dec 2026 07:50:25 GMT",
     "not_modified": false,
     "conditional_request": true,
     "attempts": 1
@@ -73,8 +73,8 @@
       },
       "python_version": "3.12.16",
       "ranking_sha256": "b43da82ebf903b972ee6cef2c1a9dcd554faa61ac194cd2d777afe20565e1b51",
-      "model_artifact_sha256": "b585156d05c4418d82d011886911924f1af85fc1a10980ff35746b0d52c82504",
-      "provenance_id": "8684a214b31993d3fb24ab98270e641a57aa878b526ef0d5c0d74a6cbac809c4",
+      "model_artifact_sha256": "35021823f2c2f2ee2a485943c282b613dc0b414a7725fdc8ad8d922209c80592",
+      "provenance_id": "c36ab169e6c995f52d28609499e5ab97e4b999e434ffa6db8d2ba865a8b124b9",
       "probe_predictions": {
         "Free pizza at the club meeting, all welcome.": [
           0.4350355504390328,
@@ -82,7 +82,7 @@
         ],
         "Midterm review session in the library, bring your notes.": [
           0.9707344051776321,
-          0.029265594822367885
+          0.029265594822367864
         ]
       },
       "evaluation": {
@@ -95,14 +95,14 @@
         "n_total": 160
       }
     },
-    "provenance_id": "8684a214b31993d3fb24ab98270e641a57aa878b526ef0d5c0d74a6cbac809c4",
+    "provenance_id": "c36ab169e6c995f52d28609499e5ab97e4b999e434ffa6db8d2ba865a8b124b9",
     "validation": "Historical labeled-text evaluation is not validated live-feed precision/recall",
     "estimate_notice": "Snapshot scores are unverified model estimates (classifier signal combined with deterministic text evidence), not confirmed free-food listings",
     "schema_version": 2
   },
   "diagnostics": {
-    "source_components": 6649,
-    "unique_uids": 6649,
+    "source_components": 6523,
+    "unique_uids": 6523,
     "cancelled": 0,
     "invalid_records": 0,
     "invalid_uid_records": 0,
@@ -111,14 +111,14 @@
     "unsupported_recurrence": 0,
     "unknown_duration_events": 0,
     "revision_tie_conflicts": 0,
-    "out_of_window": 6621,
-    "selected_events": 28,
-    "source_sha256": "dd7f58070fc8c7c2e0541a891626de40e1172c5eff7d38a89772e222a6eb3e7a",
-    "window_start": "2026-12-29T18:49:52.979984+00:00",
-    "window_end": "2027-01-12T18:49:52.979984+00:00",
+    "out_of_window": 6487,
+    "selected_events": 36,
+    "source_sha256": "adbd3db6e32edb7093a99c45fa76328c91c3c118af4b8f5666e3e0c3a646ea03",
+    "window_start": "2026-12-30T18:26:45.047093+00:00",
+    "window_end": "2027-01-13T18:26:45.047093+00:00",
     "schema_version": 2,
     "count_change": "grew",
-    "previous_selected_events": 20,
+    "previous_selected_events": 28,
     "event_delta": {
       "basis": "previous_accepted_snapshot",
       "counts": {
@@ -134,20 +134,20 @@
         "description_updated": 0,
         "score_changed": 0,
         "updated": 0,
-        "unchanged": 20,
-        "previous_events": 20,
-        "current_events": 28
+        "unchanged": 28,
+        "previous_events": 28,
+        "current_events": 36
       },
       "categories": {
         "added": [
-          "06083dcd17018b22079d",
-          "29e8ec9393049d43d13e",
-          "375c858ba4be5d98a773",
-          "3e86f19502e3dadfa0cd",
-          "54e93e178f17ac79555c",
-          "5eb90ff7b4695fad5035",
-          "ae67df59de70db604ab7",
-          "ee2cd7e29f0e8fb6e787"
+          "1163ed1087a803c82421",
+          "410b849071ccd7c9fc39",
+          "5c975bfc0fbcc25a806a",
+          "6f54b3470a12ba20b750",
+          "72260aa9b2865d7d94dc",
+          "bfac890ce28513ac7f84",
+          "cda21ac708b9142942d8",
+          "cf35e3171f3ffc53b840"
         ],
         "removed": [],
         "cancelled": [],
@@ -163,11 +163,9 @@
       "transitions": [
         {
           "id": "06083dcd17018b22079d",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "cf7fc36570ac09cbdcb3c45ca3ccf6914a39ec6dee4d85cca1bb7265ebab9153",
           "fingerprint_after": "cf7fc36570ac09cbdcb3c45ca3ccf6914a39ec6dee4d85cca1bb7265ebab9153"
         },
         {
@@ -192,6 +190,15 @@
           "fingerprint_after": "766dd3209ec2cf703b674cc5201dea719eb7b172cbfa6452aed502750d38ef82"
         },
         {
+          "id": "1163ed1087a803c82421",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "5adfd897e9467f6949473e910674ea58550e69f506cac6eff79ed5bb3f7080b0"
+        },
+        {
           "id": "1d9d7a7dfb228e5e52b3",
           "kind": "unchanged",
           "categories": [],
@@ -207,11 +214,9 @@
         },
         {
           "id": "29e8ec9393049d43d13e",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "092556635c5baebc2a5c43249ae90f282065a413037456b392b3f195cd627340",
           "fingerprint_after": "092556635c5baebc2a5c43249ae90f282065a413037456b392b3f195cd627340"
         },
         {
@@ -223,29 +228,32 @@
         },
         {
           "id": "375c858ba4be5d98a773",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "a2aa863ec99ac87f1e232be46e4e56fb0b2c929807639c3360c48333f3b62966",
           "fingerprint_after": "a2aa863ec99ac87f1e232be46e4e56fb0b2c929807639c3360c48333f3b62966"
         },
         {
           "id": "3e86f19502e3dadfa0cd",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "4af4291dfb2a6de2b8a957f33136db7bb07e75a44ed6b49b6a4b7ae9aad90088",
           "fingerprint_after": "4af4291dfb2a6de2b8a957f33136db7bb07e75a44ed6b49b6a4b7ae9aad90088"
         },
         {
-          "id": "54e93e178f17ac79555c",
+          "id": "410b849071ccd7c9fc39",
           "kind": "added",
           "categories": [
             "added"
           ],
           "fingerprint_before": null,
+          "fingerprint_after": "e98f8cf42642ed8fa49cbbdc202f6c22303fb04138b3735471078dac1d0e8b92"
+        },
+        {
+          "id": "54e93e178f17ac79555c",
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "f29b16f7d8b7e9435f09cfadc1a938eaed3b2bae8acbedd96f738aa89ec8c198",
           "fingerprint_after": "f29b16f7d8b7e9435f09cfadc1a938eaed3b2bae8acbedd96f738aa89ec8c198"
         },
         {
@@ -256,12 +264,19 @@
           "fingerprint_after": "d1c696926a18bee780043c2d932aec468b532af70d7b799279d604057cf33b6f"
         },
         {
-          "id": "5eb90ff7b4695fad5035",
+          "id": "5c975bfc0fbcc25a806a",
           "kind": "added",
           "categories": [
             "added"
           ],
           "fingerprint_before": null,
+          "fingerprint_after": "359b69bcd6bf0c143f830eb79f84f6301706cfcdf872ce210d7a72b1b7b84f91"
+        },
+        {
+          "id": "5eb90ff7b4695fad5035",
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "f83114803aca21d19c33da5b1e20e87ce2f142e1b42e4d202f801d847a870588",
           "fingerprint_after": "f83114803aca21d19c33da5b1e20e87ce2f142e1b42e4d202f801d847a870588"
         },
         {
@@ -270,6 +285,24 @@
           "categories": [],
           "fingerprint_before": "7109eff30a3b21797cc4d61ea4739979f02bddaeb9a03608e17a7ea6b4701b70",
           "fingerprint_after": "7109eff30a3b21797cc4d61ea4739979f02bddaeb9a03608e17a7ea6b4701b70"
+        },
+        {
+          "id": "6f54b3470a12ba20b750",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "d11f7c5d0e649803e7e0cce7a5f3d9bf265423623c57a50449ba254e054af16c"
+        },
+        {
+          "id": "72260aa9b2865d7d94dc",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "50fb31eb3042f98ed0923bdaa58d0e10413e2619ab97250e7a47b3a511543d74"
         },
         {
           "id": "762275d4e0d478d80c81",
@@ -315,12 +348,19 @@
         },
         {
           "id": "ae67df59de70db604ab7",
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "8425db4fc40e09b2186043f363b9dd6057fb653c0f4ab85642731f980b58e7f2",
+          "fingerprint_after": "8425db4fc40e09b2186043f363b9dd6057fb653c0f4ab85642731f980b58e7f2"
+        },
+        {
+          "id": "bfac890ce28513ac7f84",
           "kind": "added",
           "categories": [
             "added"
           ],
           "fingerprint_before": null,
-          "fingerprint_after": "8425db4fc40e09b2186043f363b9dd6057fb653c0f4ab85642731f980b58e7f2"
+          "fingerprint_after": "db65e945fa7ab6c3870d341f2161bd2f60da920ecb0b8c28f876e56f5ffbaa9c"
         },
         {
           "id": "c12ac565c5f11442fd3d",
@@ -335,6 +375,24 @@
           "categories": [],
           "fingerprint_before": "09281239192dbb3eb93fbca695bbae392b027c9e1165b10150b99944e077cbab",
           "fingerprint_after": "09281239192dbb3eb93fbca695bbae392b027c9e1165b10150b99944e077cbab"
+        },
+        {
+          "id": "cda21ac708b9142942d8",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "c1d2fa56d4f6d7049b5dd240852d0cbe9022d5dd284e8f8290b0730bb6ef2378"
+        },
+        {
+          "id": "cf35e3171f3ffc53b840",
+          "kind": "added",
+          "categories": [
+            "added"
+          ],
+          "fingerprint_before": null,
+          "fingerprint_after": "7867a60ced7469afc2572386c83f8eb5a91bd4790ea6b68235881aa0c28411b0"
         },
         {
           "id": "e302f768c4613d5e21bd",
@@ -366,11 +424,9 @@
         },
         {
           "id": "ee2cd7e29f0e8fb6e787",
-          "kind": "added",
-          "categories": [
-            "added"
-          ],
-          "fingerprint_before": null,
+          "kind": "unchanged",
+          "categories": [],
+          "fingerprint_before": "53b4e0396568a00bcc05b6b2731e3187931cbd855c452651fe6abe821d226b3b",
           "fingerprint_after": "53b4e0396568a00bcc05b6b2731e3187931cbd855c452651fe6abe821d226b3b"
         }
       ]
@@ -1101,6 +1157,66 @@
       "schema_version": 2
     },
     {
+      "id": "1163ed1087a803c82421",
+      "uid": "a6858ad7e90106fefc635756890f081312182026_3:55:10_PM@campusgroups.com",
+      "sequence": 2,
+      "title": "Ice Hockey Practice",
+      "description": "Practice \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394210",
+      "club": "Ice Hockey",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-06T17:20:00+00:00",
+      "ends_at": "2027-01-06T18:20:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394210",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-29T19:46:53+00:00",
+      "food_probability": 0.200456,
+      "score": 0.0902052,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.200456,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
       "id": "0bda212f4462c66e005d",
       "uid": "500066a78a3c31ed07e82344e158ce6a10162026_1:39:57_AM@campusgroups.com",
       "sequence": 3,
@@ -1557,6 +1673,66 @@
       "schema_version": 2
     },
     {
+      "id": "410b849071ccd7c9fc39",
+      "uid": "a961106c159ff952248d691860822cb912182026_3:02:39_PM@campusgroups.com",
+      "sequence": 1,
+      "title": "Ice Hockey Game vs University of Rhode Island",
+      "description": "Home games vs University of Rhode\nDress Code: Casual (jeans ok)\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394204",
+      "club": "Ice Hockey",
+      "location": "The Rinx, 660 Terry Road, Hauppauge, NY 11788, United States",
+      "location_visibility": "public",
+      "starts_at": "2027-01-09T00:30:00+00:00",
+      "ends_at": "2027-01-09T03:30:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394204",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-29T19:43:57+00:00",
+      "food_probability": 0.223079,
+      "score": 0.10038555,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.223079,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
       "id": "1d9d7a7dfb228e5e52b3",
       "uid": "92b8b3a5a188686902001557f955441d10202026_11:01:24_AM@campusgroups.com",
       "sequence": 1,
@@ -1640,6 +1816,66 @@
       "food_keywords": [],
       "food_verified": false,
       "offer_likelihood": 0.153557,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "bfac890ce28513ac7f84",
+      "uid": "ea0f3c271cedeaf593eb1024f647e09512182026_3:22:07_PM@campusgroups.com",
+      "sequence": 1,
+      "title": "Ice Hockey Game vs University of Rhode Island",
+      "description": "Home Game vs Univ of Rhode Island 1/9/27 at 5:00 pm. \nDress Code: Casual (jeans ok)\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394206",
+      "club": "Ice Hockey",
+      "location": "The Rinx, 660 Terry Road, Hauppauge, NY 11788, United States",
+      "location_visibility": "public",
+      "starts_at": "2027-01-09T22:00:00+00:00",
+      "ends_at": "2027-01-10T01:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394206",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-29T19:46:07+00:00",
+      "food_probability": 0.236482,
+      "score": 0.1064169,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.236482,
       "evidence_categories": [
         "insufficient_evidence"
       ],
@@ -2155,14 +2391,314 @@
         "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
       },
       "schema_version": 2
+    },
+    {
+      "id": "cda21ac708b9142942d8",
+      "uid": "779ffca51a2b74e00579ff2cc59a52f112112026_12:31:47_PM@campusgroups.com",
+      "sequence": 1,
+      "title": "Winterfest: Gel Manicure 101",
+      "description": "Join Ruth Zhang to level up your nail game! Join me for a fun, hands-on workshop where you'll learn how to achieve a long-lasting gel manicure right at home. We’ll cover everything from nail prep and gel application to proper curing and safe removal. Whether you're a complete beginner or looking to perfect your technique, you'll leave with knowledge on how to get gorgeous nails and the skills to keep them looking fresh all season long!\nDate: Tuesday, January 12th\nTime: 2:00 PM – 4:00 PM\nLocation: SAC 305\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394054",
+      "club": "Winterfest",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-12T19:00:00+00:00",
+      "ends_at": "2027-01-12T20:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394054",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-11T17:38:10+00:00",
+      "food_probability": 0.147273,
+      "score": 0.06627285,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.147273,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "6f54b3470a12ba20b750",
+      "uid": "815a8edae0a87468e2d2f3837cda35e212112026_12:39:00_PM@campusgroups.com",
+      "sequence": 1,
+      "title": "Winterfest: The Art of Crossword Puzzle Construction",
+      "description": "Join a New York Times-published crossword constructor to explore the art of puzzle-making. Learn the tips and techniques behind creating quality crosswords and gain the skills to design puzzles of your own! Hosted by James \"Jem\" Burch\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394056",
+      "club": "Winterfest",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-12T21:00:00+00:00",
+      "ends_at": "2027-01-12T22:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394056",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-11T17:49:51+00:00",
+      "food_probability": 0.097488,
+      "score": 0.0438696,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.097488,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "72260aa9b2865d7d94dc",
+      "uid": "990d526c76554885bc63843852f5d4ce10162026_1:25:35_AM@campusgroups.com",
+      "sequence": 1,
+      "title": "Ice Hockey Practice",
+      "description": "DI Ice Hockey club practices\n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=384193",
+      "club": "Ice Hockey",
+      "location": "The Rinx, 660 Terry Road, Hauppauge, NY 11788, United States",
+      "location_visibility": "public",
+      "starts_at": "2027-01-13T03:00:00+00:00",
+      "ends_at": "2027-01-13T04:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=384193",
+      "source": "sbengaged",
+      "source_updated_at": "2026-10-16T05:25:36+00:00",
+      "food_probability": 0.219359,
+      "score": 0.09871155,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.219359,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "cf35e3171f3ffc53b840",
+      "uid": "dc9e224c4d250bbe1c1a77f38855720210162026_1:20:13_AM@campusgroups.com",
+      "sequence": 5,
+      "title": "UDA Nationals",
+      "description": "Every year, our team competes at a live-streamed national competition against other D1 dance teams. It takes place at the ESPN Arena in Orlando, Florida, and hosts hundreds of schools across the country. At this competition, we perform in the Pom and Jazz category. This event generates a lot of recognition for the school and, in turn, the University. \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=390012",
+      "club": "Dance Team",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-13T14:00:00+00:00",
+      "ends_at": "2027-01-18T05:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=390012",
+      "source": "sbengaged",
+      "source_updated_at": "2026-10-16T05:20:13+00:00",
+      "food_probability": 0.173594,
+      "score": 0.0781173,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.173594,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
+    },
+    {
+      "id": "5c975bfc0fbcc25a806a",
+      "uid": "ae4b487cddf50d862754b9ec9b38bcee12142026_11:50:34_AM@campusgroups.com",
+      "sequence": 2,
+      "title": "Winterfest: Circus Workshop",
+      "description": "Introducing a fun hands-on introduction to circus basics including diabolo, spinning plates, devil sticks, and juggling with balls, rings, scarves, clubs. All levels welcome! Join Valentine Rivain Sauvage in SAC 303 from 12-1pm for the workshop! \n---\nEvent Details: https://sbengaged.stonybrook.edu/rsvp?id=394083",
+      "club": "Winterfest",
+      "location": "",
+      "location_visibility": "withheld_by_source",
+      "starts_at": "2027-01-13T17:00:00+00:00",
+      "ends_at": "2027-01-13T18:00:00+00:00",
+      "all_day": false,
+      "timezone": "America/New_York",
+      "floating_time_assumed": false,
+      "ambiguous_local_time": false,
+      "duration_unknown": false,
+      "url": "https://sbengaged.stonybrook.edu/rsvp?id=394083",
+      "source": "sbengaged",
+      "source_updated_at": "2026-12-14T17:09:43+00:00",
+      "food_probability": 0.128544,
+      "score": 0.057844799999999995,
+      "food_keywords": [],
+      "food_verified": false,
+      "offer_likelihood": 0.128544,
+      "evidence_categories": [
+        "insufficient_evidence"
+      ],
+      "access_caveats": [],
+      "eligibility": "unspecified",
+      "evidence_status": "insufficient_evidence",
+      "evidence_spans": [],
+      "dietary_evidence": {
+        "version": 1,
+        "patterns": {},
+        "allergens": {},
+        "unknown_patterns": [
+          "vegan",
+          "vegetarian",
+          "plant_based",
+          "halal",
+          "kosher",
+          "gluten_free",
+          "dairy_free",
+          "nut_free"
+        ],
+        "unknown_allergens": [
+          "milk",
+          "egg",
+          "fish",
+          "shellfish",
+          "tree_nut",
+          "peanut",
+          "wheat",
+          "soy",
+          "sesame"
+        ],
+        "notice": "Dietary and allergen status is read from the event text only. Unknown means the listing does not say; it never means suitable or safe. Confirm preparation and cross-contact with the organizer."
+      },
+      "schema_version": 2
     }
   ],
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
-    "source_sha256": "dd7f58070fc8c7c2e0541a891626de40e1172c5eff7d38a89772e222a6eb3e7a",
-    "source_etag": "\"9f0eaa44e5a39c086fc85bcd779717a1\"",
-    "source_last_modified": "Tue, 29 Dec 2026 06:41:57 GMT",
+    "source_sha256": "adbd3db6e32edb7093a99c45fa76328c91c3c118af4b8f5666e3e0c3a646ea03",
+    "source_etag": "\"828d931f2e2bd897a97a0ba48b9e39f2\"",
+    "source_last_modified": "Wed, 30 Dec 2026 07:50:25 GMT",
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   }
 }
