@@ -83,7 +83,7 @@ The chart shows how the model ranks the current public feed. Model probability a
 
 ## Code and data
 
-`src/radar/scrapers/sbengaged.py` parses the public calendar. `live.py` validates and scores snapshots. `data/sbengaged-status.json` records refresh health. [Integration notes](SBENGAGED-INTEGRATION.md) document the contract and daily workflow.
+`src/radar/scrapers/sbengaged.py` parses the public calendar. `live.py` validates and scores snapshots. `data/sbengaged-status.json` records refresh health. [Integration notes](docs/SBENGAGED-INTEGRATION.md) document the contract and daily workflow.
 
 
 ## Limitations
