@@ -1,6 +1,6 @@
 """FR7: feed operations runbook and the offline contributor path.
 
-The runbook in SBENGAGED-INTEGRATION.md must cover the six operating
+The runbook in docs/SBENGAGED-INTEGRATION.md must cover the six operating
 topics a maintainer needs (daily schedule, failed builds, last good
 snapshots, source schema changes, data rights, model retraining
 decisions). A new contributor must be able to run the suite and refresh
@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / 'SBENGAGED-INTEGRATION.md'
+DOC = ROOT / 'docs' / 'SBENGAGED-INTEGRATION.md'
 FIXTURES = Path(__file__).resolve().parent / 'fixtures'
 NOW = datetime(2026, 10, 17, 12, tzinfo=timezone.utc)
 
@@ -26,7 +26,7 @@ NOW = datetime(2026, 10, 17, 12, tzinfo=timezone.utc)
 def runbook():
     text = DOC.read_text(encoding='utf8')
     marker = '## Operations runbook'
-    assert marker in text, 'SBENGAGED-INTEGRATION.md has no operations runbook'
+    assert marker in text, 'docs/SBENGAGED-INTEGRATION.md has no operations runbook'
     # Collapse line wrapping so phrase checks do not depend on column width.
     return re.sub(r'\s+', ' ', text.split(marker, 1)[1])
 

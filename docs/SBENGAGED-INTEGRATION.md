@@ -190,7 +190,7 @@ second identical observation confirms it, a verified-empty feed excepted.
 Generation relationships: `scripts/refresh_sbengaged.py` fetches the
 public feed and writes the snapshot and status; `portfolio_ui/renderer.py`
 renders `docs/dashboard.html` from those two files;
-`scripts/build_digest.py` writes the offline demo `digest.md` from the
+`scripts/build_digest.py` writes the offline demo `docs/digest.md` from the
 fixed fixture only. See docs/EVIDENCE.md for the full artifact map.
 
 Revision identity: every refresh attempt carries a `refresh_attempt_id`,

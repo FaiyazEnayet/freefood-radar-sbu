@@ -17,7 +17,7 @@ Provenance classes:
 
 | Claim | Recorded value | Provenance | Source |
 | :--- | :--- | :--- | :--- |
-| Production source is the public SB Engaged calendar; no login required | Public ICS feed advertised on the SB Engaged events page | observed | SBENGAGED-INTEGRATION.md |
+| Production source is the public SB Engaged calendar; no login required | Public ICS feed advertised on the SB Engaged events page | observed | docs/SBENGAGED-INTEGRATION.md |
 | Daily refresh at 11:17 UTC, plus manual refresh | Workflow schedule and run history | observed | .github/workflows/sbengaged.yml |
 | Historical labeled-text test, 40 held-out examples | Precision 89.5%, recall 85.0%, accuracy 87.5% | observed | models/metrics.json (seed 7; 120 train, 40 test of 160 labeled) |
 | Calibration curve (predicted probability vs observed rate, cross-validated on the labeled set) | Observed on labeled text only; does not establish calibration on feed text | observed | models/calibration.npz |
@@ -109,7 +109,7 @@ Not yet validated:
   yet.
 - Calibration on feed text: no outcomes recorded yet.
 - Cancelled-event monitoring and source freshness alerts: listed as
-  upcoming work in SBENGAGED-INTEGRATION.md.
+  upcoming work in docs/SBENGAGED-INTEGRATION.md.
 
 ## How the artifacts relate
 
@@ -118,7 +118,7 @@ Not yet validated:
 | data/sbengaged-events.json | Public SB Engaged ICS feed, rolling 14-day window | scripts/refresh_sbengaged.py (daily workflow) |
 | data/sbengaged-status.json | Same refresh run | scripts/refresh_sbengaged.py |
 | docs/dashboard.html | The two files above | portfolio_ui/renderer.py |
-| digest.md | Fixed fixture data/seed_events.json, offline only | scripts/build_digest.py |
+| docs/digest.md | Fixed fixture data/seed_events.json, offline only | scripts/build_digest.py |
 | docs/demo.gif | Fixed seeded fixture, offline only | scripts/make_demo_gif.py |
 | docs/results.png | Committed public feed snapshot data/sbengaged-events.json | scripts/make_results.py |
 
