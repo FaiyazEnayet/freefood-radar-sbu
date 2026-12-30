@@ -4,7 +4,7 @@ Offline only: the input is the fixed fixture data/seed_events.json,
 never a live feed.
 
 Run: PYTHONPATH=src .venv/bin/python scripts/build_digest.py
-Writes digest.md and prints the ranked list.
+Writes docs/digest.md and prints the ranked list.
 """
 
 import json
@@ -33,7 +33,7 @@ def main():
     events = load_seed_events()
     model = load_model()
     text, ranked = digest_mod.build_digest(events, model)
-    with open(os.path.join(ROOT, "digest.md"), "w") as f:
+    with open(os.path.join(ROOT, "docs", "digest.md"), "w") as f:
         f.write(text)
 
     print(f"{len(events)} candidates -> {len(ranked)} likely free-food events\n")
