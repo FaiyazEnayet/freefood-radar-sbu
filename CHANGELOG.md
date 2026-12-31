@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## [v1.1.0] - 2026-12-30
+
+### Added
+- Cross-source event deduplication and clustering module (#53).
+- Dietary and allergen evidence layer with explicit uncertainty (#51).
+- Organized docs under `docs/`, updated workflow author, and added digest preview to README (#55).
+
+### Fixed
+- Dietary allergen parsing edge cases with regression tests (#52).
+- Recognized free offers of known foods as explicit offers while excluding ambiguous singulars (#49).
+- Filtered out offers negated by listing wording (#47).
+- Improved rebase error handling in `sbengaged.yml`.
+
 ### Added
 - Dietary and allergen evidence layer with explicit uncertainty
   (`src/radar/dietary.py`, `src/radar/digest.py`, `src/radar/live.py`,
