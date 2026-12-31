@@ -130,7 +130,7 @@ def test_stage3_freefood_radar_15_committed_digest_matches_fixed_fixture_regener
     text, ranked = digest_mod.build_digest(
         events, model, day=date(2026, 10, 12))
     assert ranked, "fixed fixture must still rank events"
-    assert text == (ROOT / "digest.md").read_text()
+    assert text == (ROOT / "docs" / "digest.md").read_text()
 
 
 def test_stage3_freefood_radar_15_readme_links_evidence_record():

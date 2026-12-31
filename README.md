@@ -31,6 +31,18 @@ Each recommendation puts the essentials side by side: predicted food relevance, 
 - Read dietary and allergen evidence exactly as the listing states it: vegan, vegetarian, halal, kosher, gluten-free, dairy-free and nut-free options, plus the nine major allergens, each marked stated, contradicted, likely from a named dish, or not stated at all. Unknown never means suitable, and every claim quotes the listing text behind it.
 - See verified building locations on a map: one pin per building, with that building's events in the popup. Only buildings on a verified list get pins; events with withheld, online, or unmatched locations stay in the list without a pin.
 
+## Sample digest output
+
+Top 5 ranked entries captured directly from [docs/digest.md](docs/digest.md) (Monday, October 12, 2026, 24 events total, generated offline by `scripts/build_digest.py` from `data/seed_events.json`):
+
+| Rank | Event | Organizer | Location | Time | Offer likelihood | Score | Matched signals |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Community Dinner | Muslim Student Association | SAC Ballroom | 05:00 PM | 86% | 0.99 | `biryani, dinner, free biryani` |
+| 2 | Movie Night: Cinema Paradiso | Italian Club | Tabler | 06:00 PM | 89% | 0.94 | `dinner, dinner provided, pasta` |
+| 3 | Playtest Night | Game Dev Club | Engineering Building | 06:00 PM | 89% | 0.89 | `free pizza, pizza` |
+| 4 | Marathon Night | Board Game Club | SAC | 07:30 PM | 87% | 0.87 | `free pizza, pizza` |
+| 5 | GBM #6: Internship Panel | CS Club | SAC | 12:00 PM | 84% | 0.84 | `free pizza, pizza` |
+
 ## Method
 
 The public ICS calendar is filtered to events that have not ended in a rolling 14-day window. UID, modification and cancellation handling produce a dated source snapshot. The TF-IDF/logistic classifier supplies the probabilities, and transparent food-quality weights turn them into a clear, inspectable heuristic ranking score. A separate dietary evidence layer (`src/radar/dietary.py`) reads the same listing text with three-valued logic: a pattern or allergen is stated, contradicted, or unknown, scope is kept apart ("vegan options" is not "all food is vegan"), typical-recipe allergen inference is labelled as inference and yields to explicit text, and a requirement matches only on an explicit statement.
@@ -83,7 +95,7 @@ The chart shows how the model ranks the current public feed. Model probability a
 
 ## Code and data
 
-`src/radar/scrapers/sbengaged.py` parses the public calendar. `live.py` validates and scores snapshots. `data/sbengaged-status.json` records refresh health. [Integration notes](SBENGAGED-INTEGRATION.md) document the contract and daily workflow.
+`src/radar/scrapers/sbengaged.py` parses the public calendar. `live.py` validates and scores snapshots. `data/sbengaged-status.json` records refresh health. [Integration notes](docs/SBENGAGED-INTEGRATION.md) document the contract and daily workflow, and [docs/digest.md](docs/digest.md) holds the full offline ranked digest.
 
 
 ## Limitations
