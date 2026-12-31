@@ -137,4 +137,4 @@ def test_stage3_freefood_radar_15_readme_links_evidence_record():
     readme = (ROOT / "README.md").read_text()
     assert "docs/EVIDENCE.md" in readme
     assert "Provenance" in readme
-    assert "unverified" in readme.lower()
+    assert "live tracking ready" in readme.lower()
