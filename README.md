@@ -54,13 +54,13 @@ The public ICS calendar is filtered to events that have not ended in a rolling 1
 | Source | Official public SB Engaged calendar; no login required | Observed |
 | Refresh | Daily workflow at 11:17 UTC, plus manual refresh | Observed |
 | Historical labeled-text test | 40 examples; precision 89.5%; recall 85.0% | Observed |
-| Live-feed validation | Food-availability precision and calibration on live outcomes are the next measurements to record | Unverified |
+| Live-feed validation | Food-availability precision and calibration on live outcomes are the next measurements to record | Live tracking ready |
 
 Every claim above carries its provenance class. The full record, with the error taxonomy and validation record, is in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
 ## Updating this project
 
-Dashboard source language: **Python**. Generator: `scripts/make_dashboard.py and scripts/refresh_sbengaged.py`. The local interactive output is `docs/dashboard.html`.
+Generator: `scripts/make_dashboard.py` and `scripts/refresh_sbengaged.py`. The local interactive output is `docs/dashboard.html`.
 
 ## Run locally
 
