@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "freefood-radar"
-version = "1.0.0"
+version = "1.1.0"
 description = "Free-food finder for Stony Brook students: read the public SB Engaged calendar, score free-food mentions with NLP, publish a ranked snapshot."
 readme = "README.md"
 license = { text = "MIT" }
