@@ -1,44 +1,32 @@
 {
   "schema_version": 2,
-  "last_attempt_at": "2027-01-01T10:10:50.544304+00:00",
+  "last_attempt_at": "2027-01-01T18:51:30.804952+00:00",
   "success": true,
-  "last_successful_fetch_at": "2027-01-01T10:10:50.544304+00:00",
-  "count_change": "not_modified",
+  "last_successful_fetch_at": "2027-01-01T18:51:30.804952+00:00",
+  "count_change": "grew",
   "previous_selected_events": 40,
-  "selected_events": 40,
+  "selected_events": 43,
   "pending_count_change": null,
   "state": "fresh",
-  "not_modified": true,
+  "not_modified": false,
   "conditional_request": true,
-  "etag": "\"6aa368f8a85ea50d25ad3d324a93ab96\"",
-  "last_modified": "Wed, 30 Dec 2026 23:22:11 GMT",
+  "etag": "\"665575567e3a9f237e14aeb8e74eaf50\"",
+  "last_modified": "Fri, 01 Jan 2027 05:59:37 GMT",
   "attempts": 1,
   "lineage": {
     "schema_version": 2,
     "source_url": "https://sbengaged.stonybrook.edu/ical/stonybrook/ical_stonybrook.ics",
-    "source_sha256": "842e994036fbc6a68dee84da586701ac13baac9db4689632ed71ce8c69f3e340",
-    "source_etag": "\"6aa368f8a85ea50d25ad3d324a93ab96\"",
-    "source_last_modified": "Wed, 30 Dec 2026 23:22:11 GMT",
+    "source_sha256": "865793ddf53d1adba261d15f1932b670797ab0fecf6fe863a745e65f2bdd63db",
+    "source_etag": "\"665575567e3a9f237e14aeb8e74eaf50\"",
+    "source_last_modified": "Fri, 01 Jan 2027 05:59:37 GMT",
     "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f"
   },
   "model_sha256": "6f11374019b4a8bf50a1ab7c7e4f43770e2094f66bc73f61b4f666eb09e0599f",
-  "refresh_attempt_id": "3a085431f3c24703df7660ee8ed55bf59541ae4f880e5eddca0e9faaa69931da",
-  "accepted_snapshot_id": "6603c386f198db6abb6cbf300165e0ac876f218c5a2c018a22833d254063207c",
-  "selected_at_last_success": 40,
-  "selected_in_last_attempt": 40,
+  "refresh_attempt_id": "2c603c9bd8100f3960275f1c130a7ed92db37f3e7932c52b783e10688b02d644",
+  "accepted_snapshot_id": "d014aa6de4f2952170e91ecd26b10a9a461361c3d3dd78a4666945a3d0ec102d",
+  "selected_at_last_success": 43,
+  "selected_in_last_attempt": 43,
   "refresh_history": [
-    {
-      "refresh_attempt_id": "a3c47b20f04810f0822dbec67b7e15ff581a98038dba120c861f6ec7104da756",
-      "attempted_at": "2026-12-17T13:24:12.304215+00:00",
-      "outcome": "success",
-      "state": "fresh",
-      "count_change": "severe_shrink_confirmed",
-      "selected_events": 15,
-      "previous_selected_events": 186,
-      "source_sha256": "c1501f3e70207b6005af674fc1dbd149159a983873ccf5226d5cd4a2f70c313a",
-      "rejection_reasons": [],
-      "accepted_snapshot_id": "60d3d955769eacb6caf3ef71f82837707264349ab88f45347443dad78defd439"
-    },
     {
       "refresh_attempt_id": "c7f6418559e89636db02e8914ef486481217b7da1a3ae613df399f6af06d2db9",
       "attempted_at": "2026-12-17T17:13:00.126242+00:00",
@@ -266,13 +254,25 @@
       "source_sha256": "842e994036fbc6a68dee84da586701ac13baac9db4689632ed71ce8c69f3e340",
       "rejection_reasons": [],
       "accepted_snapshot_id": "6603c386f198db6abb6cbf300165e0ac876f218c5a2c018a22833d254063207c"
+    },
+    {
+      "refresh_attempt_id": "2c603c9bd8100f3960275f1c130a7ed92db37f3e7932c52b783e10688b02d644",
+      "attempted_at": "2027-01-01T18:51:30.804952+00:00",
+      "outcome": "success",
+      "state": "fresh",
+      "count_change": "grew",
+      "selected_events": 43,
+      "previous_selected_events": 40,
+      "source_sha256": "865793ddf53d1adba261d15f1932b670797ab0fecf6fe863a745e65f2bdd63db",
+      "rejection_reasons": [],
+      "accepted_snapshot_id": "d014aa6de4f2952170e91ecd26b10a9a461361c3d3dd78a4666945a3d0ec102d"
     }
   ],
   "error": null,
   "publication": {
     "snapshot_path": "data/sbengaged-events.json",
-    "snapshot_sha256": "ca167d3a701990cb13831b73b9ce6d607346b57966254580c00e0e83911aa2cb",
-    "accepted_snapshot_id": "6603c386f198db6abb6cbf300165e0ac876f218c5a2c018a22833d254063207c",
-    "refresh_attempt_id": "3a085431f3c24703df7660ee8ed55bf59541ae4f880e5eddca0e9faaa69931da"
+    "snapshot_sha256": "e4746321bb4ba1745ef2358e5fd06e395e4c80aab41e4b1a4a21f3f2de32f4f5",
+    "accepted_snapshot_id": "d014aa6de4f2952170e91ecd26b10a9a461361c3d3dd78a4666945a3d0ec102d",
+    "refresh_attempt_id": "2c603c9bd8100f3960275f1c130a7ed92db37f3e7932c52b783e10688b02d644"
   }
 }
