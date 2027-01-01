@@ -28,62 +28,6 @@
   "selected_in_last_attempt": 40,
   "refresh_history": [
     {
-      "refresh_attempt_id": "2dd736f1af2c0b95c87a3ef699f510466184700622ce05ea6676312af8add071",
-      "attempted_at": "2026-12-17T12:59:28.739638+00:00",
-      "outcome": "suspect",
-      "state": "stale",
-      "count_change": "severe_shrink_suspect",
-      "selected_events": 16,
-      "previous_selected_events": 186,
-      "source_sha256": "3cbd808c9a5e28fb916edd40ae64a551854f05816bf41d9e2c49e6b91d7fbd96",
-      "rejection_reasons": [
-        "Suspected source problem: severe_shrink_suspect (186 -> 16 selected events); keeping the last good snapshot until a repeat observation confirms it"
-      ],
-      "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586"
-    },
-    {
-      "refresh_attempt_id": "0a0e8190539c05568e4cea39f4f115b6f98eda05ac05bc8ba5cc56ba7e412ce3",
-      "attempted_at": "2026-12-17T13:01:35.980960+00:00",
-      "outcome": "suspect",
-      "state": "stale",
-      "count_change": "severe_shrink_suspect",
-      "selected_events": 15,
-      "previous_selected_events": 186,
-      "source_sha256": "c1501f3e70207b6005af674fc1dbd149159a983873ccf5226d5cd4a2f70c313a",
-      "rejection_reasons": [
-        "Suspected source problem: severe_shrink_suspect (186 -> 15 selected events); keeping the last good snapshot until a repeat observation confirms it"
-      ],
-      "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586"
-    },
-    {
-      "refresh_attempt_id": "9589e86ae5ebad4aa0f3e39f6e7722569c035c8c73058448ccd007d45287d031",
-      "attempted_at": "2026-12-17T13:02:44.575415+00:00",
-      "outcome": "suspect",
-      "state": "stale",
-      "count_change": "severe_shrink_suspect",
-      "selected_events": 16,
-      "previous_selected_events": 186,
-      "source_sha256": "3cbd808c9a5e28fb916edd40ae64a551854f05816bf41d9e2c49e6b91d7fbd96",
-      "rejection_reasons": [
-        "Suspected source problem: severe_shrink_suspect (186 -> 16 selected events); keeping the last good snapshot until a repeat observation confirms it"
-      ],
-      "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586"
-    },
-    {
-      "refresh_attempt_id": "610f87fa79f96ac67ccbab3486d0b76df1aafc671655559335609be12ca3fe66",
-      "attempted_at": "2026-12-17T13:03:59.308386+00:00",
-      "outcome": "suspect",
-      "state": "stale",
-      "count_change": "severe_shrink_suspect",
-      "selected_events": 15,
-      "previous_selected_events": 186,
-      "source_sha256": "c1501f3e70207b6005af674fc1dbd149159a983873ccf5226d5cd4a2f70c313a",
-      "rejection_reasons": [
-        "Suspected source problem: severe_shrink_suspect (186 -> 15 selected events); keeping the last good snapshot until a repeat observation confirms it"
-      ],
-      "accepted_snapshot_id": "ca16bfcb751b0e48e11dae3be315c3fd9f7e934183b34b82440f0fbd614fc586"
-    },
-    {
       "refresh_attempt_id": "1830ec36cb24c46d04140d5e3cc4a0cc906cf7f6fc475ba37879407facaede79",
       "attempted_at": "2026-12-17T13:22:00.324084+00:00",
       "outcome": "failed",

@@ -206,7 +206,7 @@ instead of published. Counts are three distinct fields:
 attempt never observed a count) in the status, plus
 `active_right_now_derived_from_snapshot` computed from the snapshot at
 render time. Each attempt appends one metadata-only entry to the bounded
-`refresh_history` in the status file (newest 180 kept), recording the
+`refresh_history` in the status file (newest 20 kept), recording the
 outcome, observed counts, source hash, state, rejection reasons, and the
 accepted snapshot ID, with unobserved values left null.
 `summarize_refresh_history` in `src/radar/live.py` reports rolling-window

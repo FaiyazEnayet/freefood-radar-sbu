@@ -36,7 +36,7 @@ HEX_64 = re.compile(r"^[0-9a-f]{64}$")
 # entry per attempt, newest last; at the daily refresh cadence the limit
 # keeps roughly six months of outcomes, which is the evidence base for
 # rolling-window change by weekday and guard false-alarm inspection.
-REFRESH_HISTORY_LIMIT = 180
+REFRESH_HISTORY_LIMIT = 20
 HISTORY_OUTCOMES = {"success", "not_modified", "suspect", "failed"}
 
 
